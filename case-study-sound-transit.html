@@ -3,8 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sound Transit Accessibility — Fiona Cohen</title>
+<title>Sound Transit case study page, working HTML</title>
+<meta name="claude:search" content="A portfolio case study page about an accessibility audit and remediation plan for a transit agency website. It has a headline, a role and team strip, six sections of text, box-and-arrow diagrams, square-grid visuals, and a tinted card about manual testing. Editorial look with a light background, dark text, and a red accent.">
 <link rel="stylesheet" href="system.css">
+<style>
+/* DRAFT components, still being designed and not final: card, squares, timeline, compare, staircase.
+   viz-* classes are shared helpers for the square grids and the before/after rows. */
+/* preview only: the pipeline now has five boxes instead of six */
+@media (min-width: 1181px) { .pipe.five { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1181px) { .pipe.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pipe-n.in .big { font-size: 46px; line-height: 1; letter-spacing: -0.03em; font-weight: 500; }
+.scope{display:grid;grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr) 88px minmax(0,1fr);column-gap:0;align-items:start}
+.scope .lbl{max-width:none}
+.scope .from .big{text-decoration:none;position:relative;display:inline-block}
+.scope .from .big::after{content:"";position:absolute;left:0;right:0;top:calc(50% + .6px);height:2.5px;background:currentColor}
+.scope .arrow{display:flex;align-items:center;justify-content:center;height:calc(clamp(40px,5vw,68px)*.95);color:var(--ink);padding:0;align-self:start;transform:translateX(var(--dx,0px))}
+.scope .arrow svg{width:clamp(24px,3vw,38px);height:clamp(24px,3vw,38px);display:block;margin-top:calc(clamp(40px,5vw,68px)*.95*.073)}
+@media (max-width:860px){
+.scope{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr) 56px minmax(0,1fr)}
+.scope .from{grid-column:auto}
+}
+@media (max-width:560px){
+.scope{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);row-gap:20px}
+.scope .from{grid-column:1/-1}
+.scope .arrow:not(.plus){display:none}
+}
+.impact-top{display:block;padding:0;margin-bottom:var(--s4,32px)}
+.impact-top .tl-row{display:block;padding:14px 0 6px;border-top:1px solid var(--rule)}
+.impact-top .tl-row:first-child{border-top:0;padding-top:0}
+.impact-top .key{margin:0 0 6px}
+.impact-top .tl-text{font-size:16px;line-height:1.6;font-weight:400;letter-spacing:normal;max-width:64ch}
+.impact-top .tl-row.impact .tl-text span{display:block;margin-top:.4em}
+@media (max-width:860px){.impact-top{margin-bottom:24px}}
+.f3sum{font-size:18px;line-height:1.45;margin:22px 0 0;max-width:64ch}
+.f3sum .u{color:var(--accent)}
+.f3def{font-size:16px;line-height:1.5;margin:8px 0 0;max-width:64ch}
+.f3lead{font-size:15px;line-height:1.4;color:var(--ink-2);margin:16px 0 0}
+.f3pages{display:flex;flex-wrap:wrap;gap:20px 22px;margin-top:24px}
+.f3pg{display:grid;grid-template-columns:repeat(4,12px);gap:3px}
+.f3pg i{display:block;width:12px;height:12px;background:var(--ink)}
+.f3pg i.r{background:var(--accent)}
+.f3tot{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:22px;align-items:baseline}
+.f3tot b{font-size:26px;line-height:1;letter-spacing:-.02em;font-weight:500;margin-right:6px}
+.f3tot .u b{color:var(--accent)}
+.f3key{margin:8px 0 0;font-size:15px;color:var(--ink-2);display:flex;align-items:center;gap:10px}
+.f3key i{display:inline-block;width:12px;height:12px;background:var(--accent);flex:none}
+.pipe-n.low { border-color: var(--ink-3); }
+#scope .diagram{border-top:0;border-bottom:0;padding:0}
+#scope .scope{border:1px solid var(--ink);padding:32px 28px 28px;background:var(--paper)}
+@media (max-width:560px){#scope .scope{padding:20px 16px}}
+@media (min-width:861px){.meta-strip>div:nth-child(1){grid-column:1/3}.meta-strip>div:nth-child(2){grid-column:3/5}.meta-strip>div:nth-child(3){grid-column:5/7}.meta-strip>div:nth-child(4){grid-column:7/13}}
+@media (max-width:860px){.meta-strip>div:nth-child(4){grid-column:1/-1}}
+@media (min-width: 1181px) { .pipe.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.viz{grid-column:1/-1}
+.viz-row{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:center}
+.viz-arrow{font-size:28px}
+.squares{display:grid;grid-template-columns:repeat(10,14px);gap:3px;margin-top:10px}
+.squares i{display:block;width:14px;height:14px;background:var(--ink);box-sizing:border-box}
+.squares i.a{background:var(--accent)}
+.squares i.t{background:var(--ink)}
+.viz-key p i.t{background:var(--ink)}
+.squares i.o{background:transparent;border:1px solid var(--ink-3)}
+.squares.one{grid-template-columns:repeat(1,14px)}
+.fig-title{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;max-width:60ch}
+.dd{display:flex;flex-wrap:wrap;gap:28px 24px;align-items:flex-end;margin-top:14px}
+.dd-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:10px}
+.dd-col .squares{grid-template-columns:repeat(4,14px);margin-top:0}
+.dd-col .dd-down{font-size:22px;line-height:1}
+.dd-col .dd-one{display:block;width:14px;height:14px;background:var(--accent)}
+.dd-keys{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:18px;font-size:15px}
+.dd-keys span{display:flex;align-items:center;gap:10px}
+.dd-keys i{display:inline-block;width:14px;height:14px;background:var(--ink)}
+.dd-keys i.a{background:var(--accent)}
+.viz-note{margin-top:10px;font-size:14px;line-height:1.4;color:var(--ink-2);max-width:30ch}
+.viz-key p{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:16px}
+.viz-key p i{display:inline-block;width:14px;height:14px;box-sizing:border-box;flex:none;background:var(--accent)}
+.viz-key p i.o{background:transparent;border:1px solid var(--ink-3)}
+.viz-key p.viz-note{display:block}
+.impact-evidence{grid-column:1 / -1;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:8px 0 0;padding:16px 0 0;border-top:1px solid var(--rule)}
+.impact-evidence li{font-size:16px;line-height:1.45}
+.impact-evidence b{font-weight:600}
+@media (max-width:860px){.impact-evidence{grid-template-columns:1fr;gap:12px}}
+.pipe-expl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 26px;margin:16px 0 4px}
+.pipe-expl h4{font-size:16px;font-weight:600;margin-bottom:6px}
+.pipe-expl p{font-size:14px;line-height:1.45;color:var(--ink-2)}
+@media (min-width:1181px){.pipe-expl{grid-template-columns:repeat(5,minmax(0,1fr))}.pipe-expl>div:first-child{grid-column:2}}
+@media (max-width:860px){.pipe-expl{grid-template-columns:1fr}}
+.pipe-expl details{border-top:1px solid var(--rule)}
+.pipe-expl summary{list-style:none;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:10px 0;display:flex;justify-content:space-between;color:var(--ink)}
+.pipe-expl summary::-webkit-details-marker{display:none}
+.pipe-expl summary::after{content:"+"}
+.pipe-expl details[open] summary::after{content:"\2212"}
+.pipe-expl details p{padding-bottom:8px}
+.pipe-expl .mn{display:none;font-style:normal}
+@media (max-width:860px){.pipe-expl .mn{display:inline}}
+@media (min-width:1181px){.pipe-expl>details:first-child{grid-column:2}}
+
+.tools3{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:24px 0}
+.tools3 h4{font-size:17px;font-weight:600;margin-bottom:6px}
+.tools3 p{font-size:16px;line-height:1.5}
+@media (max-width:860px){.tools3{grid-template-columns:1fr}}
+.timeline{padding:0}
+.tl2{--y:62px;position:relative;height:118px;margin:6px 10px 4px}
+@media (max-width:600px){.tl2{--y:104px;height:160px}}
+.tl2 .seg{position:absolute;top:var(--y);height:0}
+.tl2 .seg.a{left:0;width:66.667%;border-top:2px solid var(--ink)}
+.tl2 .seg.b{left:66.667%;width:33.333%;border-top:2px dashed var(--ink)}
+.tl2 .tick{position:absolute;top:calc(var(--y) - 5px);width:1px;height:12px;background:var(--ink)}
+.tl2 .dot{position:absolute;top:calc(var(--y) - 7px);width:16px;height:16px;margin-left:-8px;border-radius:50%;box-sizing:border-box}
+.tl2 .dot.fill{background:var(--ink)}
+.tl2 .dot.ring{background:var(--paper);border:2px solid var(--ink)}
+.tl2 .mo{position:absolute;top:calc(var(--y) + 18px);font-family:var(--mono);font-size:11px;color:var(--ink-3);transform:translateX(-50%)}
+.tl2 .mo.big{font-family:inherit;font-size:20px;font-weight:600;color:var(--ink);top:calc(var(--y) + 16px)}
+.tl2 .lab{position:absolute;top:0;font-size:17px;line-height:1.25}
+.tl2 .lab.a{left:0}
+.tl2 .lab.b{left:66.667%;padding-left:2px;font-weight:600;width:33.333%}
+.timeline-total{margin-top:14px;font-size:17px}
+.timeline-total b{font-size:24px;font-weight:500;letter-spacing:-0.02em;margin-right:6px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.compare-card{border:1px solid var(--ink);padding:12px 16px 12px;background:var(--paper)}
+.compare-card.bad{border:3px solid var(--ink)}
+.compare-tabs{display:flex;gap:4px;margin:10px 0 0}
+.compare-tabs span{width:64px;height:26px;border:1px solid var(--ink);border-bottom:0}
+.compare-tabs span.on{background:var(--ink)}
+.compare-result{margin-top:10px;font-size:22px;line-height:1.2;letter-spacing:-0.01em;font-weight:600;border-top:1px solid var(--ink);padding-top:8px}
+.staircase{display:flex;align-items:flex-end;gap:0}
+.staircase>div{flex:1;border:1px solid var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--paper);box-sizing:border-box}
+.staircase b{font-size:19px;font-weight:600;letter-spacing:-0.01em;line-height:1.15}
+.staircase .s1{min-height:90px}
+.staircase .s2{min-height:150px;margin-left:-1px}
+.staircase .s3{min-height:210px;margin-left:-1px;border:1.5px solid var(--accent);background:repeating-linear-gradient(-45deg,var(--dg-hatch) 0 2px,transparent 2px 7px),var(--paper)}
+.staircase .s3 b,.staircase .s3 .key{color:var(--accent)}
+@media (max-width:860px){.viz-arrow{flex-basis:100%;height:28px;line-height:28px}.viz-arrow{display:block}.viz-arrow::before{content:"\2193";display:block}.viz-arrow{font-size:0}.viz-arrow::before{font-size:28px}.compare{grid-template-columns:1fr}.staircase{flex-direction:column;align-items:stretch}.staircase .s1,.staircase .s2,.staircase .s3{min-height:0;margin-left:0}.timeline-bar .timeline-original,.timeline-bar .timeline-extension{flex:3;background:var(--ink-3);color:var(--paper);border:1px solid var(--ink-3);margin-left:-1px;display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:600}}
+.card{margin-top:0;padding:24px 24px 28px;background:color-mix(in srgb,var(--ink) 4%,var(--paper));border-left:6px solid var(--accent)}
+.card .card-eyebrow{margin-bottom:8px}
+.card h3{font-size:19px;line-height:1.25;font-weight:600;margin-bottom:10px;max-width:60ch}
+.card p{max-width:64ch}
+.cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:var(--s4)}
+.cards .card p{font-size:15px;line-height:1.5}
+.cards .card .pending{margin-bottom:14px;min-height:120px}
+.card-wide{grid-column:1/-1;margin-top:var(--s4)}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.note-manual{grid-column:1/-1;margin-top:var(--s5)}.note-manual .card-eyebrow{margin-bottom:8px}.note-manual h3{font-size:19px;line-height:1.25;font-weight:600;margin-bottom:10px;max-width:60ch}.note-manual p{max-width:64ch}.note-manual .viz{margin-top:var(--s3)}
+.card .viz{margin-top:18px;background:transparent;border-top:0;padding-top:0}
+.card > .viz:first-child{margin-top:0}
+</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -26,18 +170,16 @@
   <header class="cs-head grid">
     <p class="crumb key"><a href="index.html">← Index</a><span class="num">01 / 08</span></p>
     <div class="title">
-      <h1>Sound Transit Accessibility Strategy</h1>
-      <p class="descriptor">An accessibility audit and remediation strategy for a 5,000+ page public transit website</p>
-      <p class="thesis">Turning an unactionable accessibility audit into a strategy engineering could execute</p>
-      <p class="subhead">An 8-month engagement, extended beyond its original scope, reframing a stalled 5,000+ page accessibility backlog around systemic risk instead of ticket count.</p>
+      <p class="client-line">Sound Transit Accessibility Audit</p>
+      <h1>Turned thousands of stalled accessibility tickets into a three-phase plan engineering could act on.</h1>
     </div>
   </header>
 
   <dl class="meta-strip grid">
     <div><dt class="key">Client</dt><dd>Sound Transit</dd></div>
     <div><dt class="key">Role</dt><dd>Accessibility Lead</dd></div>
-    <div><dt class="key">Years</dt><dd>2024–2025</dd></div>
-    <div><dt class="key">Engagement</dt><dd>8 months, extended beyond original scope</dd></div>
+    <div><dt class="key">Timeline</dt><dd>9 months, 2025</dd></div>
+    <div><dt class="key">Team</dt><dd>Sophia (Project Manager), Nora (Web Accessibility Advisor), Elani (Business Strategy), Delaney (Junior Consultant)</dd></div>
   </dl>
 
   <div class="cs-body grid">
@@ -45,139 +187,166 @@
     <nav class="rail" aria-label="Case study sections">
       <span class="key">Contents</span>
       <ol>
-        <li><a href="#problem"><span class="num">01</span><span>The Problem</span></a></li>
-        <li><a href="#role"><span class="num">02</span><span>My Role</span></a></li>
-        <li><a href="#scope"><span class="num">03</span><span>Reframing the Scope</span></a></li>
-        <li><a href="#system"><span class="num">04</span><span>Building the System</span></a></li>
-        <li><a href="#defect"><span class="num">05</span><span>Defect Deep Dive</span></a></li>
-        <li><a href="#strategy"><span class="num">06</span><span>The Remediation Strategy</span></a></li>
-        <li><a href="#outcome"><span class="num">07</span><span>Outcome</span></a></li>
+        <li><a href="#need"><span class="num">01</span><span>The Need</span></a></li>
+        <li><a href="#scope"><span class="num">02</span><span>Scoping</span></a></li>
+        <li><a href="#tools"><span class="num">03</span><span>The Tools</span></a></li>
+        <li><a href="#findings"><span class="num">04</span><span>The Findings</span></a></li>
+        <li><a href="#plan"><span class="num">05</span><span>The Plan</span></a></li>
+        <li><a href="#training"><span class="num">06</span><span>Training</span></a></li>
       </ol>
       <div class="progress" aria-hidden="true"><i></i></div>
     </nav>
 
     <div class="content">
 
-      <div class="band">
-        <section class="sec" id="problem">
-          <div class="sec-label"><span class="num">01</span><h2>The Problem</h2></div>
-          <div class="prose">
-            <p>Sound Transit's site had already been through an accessibility audit before I joined — it produced thousands of Jira tickets and stalled there. Every ticket looked equally urgent, because the backlog treated each occurrence as its own problem, even when dozens traced back to one shared component. As a public transit agency, Sound Transit carries real ADA litigation exposure — this wasn't a polish project, it was risk management, and I was the person relied on to make sure that risk actually got closed, not just documented.</p>
-          </div>
-        </section>
-        <section class="sec" id="role">
-          <div class="sec-label"><span class="num">02</span><h2>My Role</h2></div>
-          <div class="prose">
-            <p>My title was Accessibility Lead, but the job was closer to design and technical strategist: I owned the call on what not to fix as much as what to fix — including telling the client that their existing plan, clear all 7,000+ tickets, was the wrong plan. I designed the audit methodology, built the software to run it at scale, analyzed the resulting data, authored the remediation strategy, and trained the developers who'd carry it forward without me. Every deliverable existed to support one decision: where the site's real risk actually lived, and what order of operations would retire the most of it fastest.</p>
-          </div>
-        </section>
-      </div>
+  <section class="impact-top" aria-label="Summary">
+    <div class="tl-row"><p class="key">Context</p><p class="tl-text">A 2024 Department of Justice rule required government websites like Sound Transit's to meet accessibility standards.</p></div>
+    <div class="tl-row impact"><p class="key">Impact</p><p class="tl-text">Sound Transit now has documented proof of a good-faith effort to meet accessibility requirements, which protects them if they are ever sued.<span>They extended the engagement from six months to nine, and their engineers added accessibility testing to CI.</span></p></div>
+  </section>
 
-      <section class="sec" style="border-top-color: var(--rule)">
-        <p class="statement-q">“I had to tell the client that their existing plan — clear all 7,000+ tickets — was the wrong plan.”</p>
+      <section class="sec" id="need">
+        <div class="sec-label"><span class="num">01</span><h2>The Need</h2></div>
+        <div class="prose">
+          <h3>The client needed an updated audit and a plan for acting on it.</h3>
+          <p>As the Seattle area's public transportation agency, Sound Transit needed to bring its website up to compliance. An earlier accessibility audit had produced thousands of Jira tickets, too many to clear, and the program stalled. My goal was developing a plan they could actually work through.</p>
+        </div>
       </section>
 
       <section class="sec" id="scope">
-        <div class="sec-label"><span class="num">03</span><h2>Reframing the Scope</h2></div>
+        <div class="sec-label"><span class="num">02</span><h2>Scoping</h2></div>
         <div class="prose">
-          <p>Auditing 5,000+ pages individually was the wrong unit of analysis — most of the site is generated from a small set of shared components and templates, so page-by-page tracking hides the real risk surface instead of revealing it. I scoped around two lenses instead: 160 highest-traffic pages, where rider impact concentrated, and 29 shared templates, the structural layer generating the rest of the site. Traffic told me what people used. Templates told me how the site was built. Where the interface demanded it, I broke scope down further still — route pages, for example, carried independent states (Schedule, Arrivals, Alerts, More Info) that each needed separate evaluation.</p>
+          <h3>I recognized that a 7,000+ page site was built from a small set of shared parts, so I scoped around that.</h3>
+          <p>Sound Transit's earlier audit treated every issue as unique, which is how they ended up with so many tickets: one broken component shows up as hundreds of separate issues. Knowing that, I chose to audit the 160 highest-traffic pages, where rider impact concentrated, and the 29 shared templates, which show how the site was built.</p>
         </div>
-        <aside class="aside">
-          <span class="key">Route page states</span>
-          Schedule · Arrivals · Alerts · More Info — each evaluated separately.
-        </aside>
         <figure class="diagram fig" data-fig="Fig. 1">
-          <span class="key">Fig. 1 — Unit of analysis</span>
-          <div class="scope">
-            <div class="from"><span class="big">5,000+</span><span class="lbl">Pages, audited one by one</span></div>
-            <div class="arrow" aria-hidden="true">→</div>
+                    <div class="scope">
+            <div class="from"><span class="big">7,000+</span><span class="lbl">Pages, audited one by one</span></div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M2 12H22M14 4L22 12L14 20"/></svg></div>
             <div class="to"><span class="big">160</span><span class="lbl">Highest-traffic pages — where rider impact concentrated</span></div>
+            <div class="arrow plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt"><path d="M2 12H22M12 2V22"/></svg></div>
             <div class="to"><span class="big">29</span><span class="lbl">Shared templates — the structural layer generating the rest of the site</span></div>
           </div>
-        </figure>
-        <figure class="fig span-main" data-fig="Fig. 2">
-          <div class="pending"><span class="key">Image pending — sound-transit-scoping-diagram.jpg</span></div>
-          <figcaption><span class="num">Fig. 2</span><span><b>Scoping diagram.</b> Not in the archive yet.</span></figcaption>
+        <figcaption><span class="num">Fig. 1</span><span><b>Unit of analysis.</b></span></figcaption>
         </figure>
       </section>
 
-      <section class="sec" id="system">
-        <div class="sec-label"><span class="num">04</span><h2>Building the System</h2></div>
-        <figure class="fig dg pipe-fig" data-fig="Fig. 3">
-          <div class="pipe" role="list" aria-label="Audit pipeline">
-            <div class="pipe-n in" role="listitem"><span class="num">In</span><b>URLs</b><span class="pd">The list of pages to test</span></div>
-            <div class="pipe-n" role="listitem"><span class="num">01</span><b>Audit</b><span class="tool">Audit app</span><span class="pd">Turns URLs into structured findings</span></div>
-            <div class="pipe-n" role="listitem"><span class="num">02</span><b>Aggregate</b><span class="tool">Aggregator</span><span class="pd">Normalizes results across testing sources</span></div>
-            <div class="pipe-n hi" role="listitem"><span class="num">03</span><b>Deduplicate</b><span class="tool">Deduplicator — the pivotal piece</span><span class="pd">Collapses occurrences into root causes: a component failing on 100 pages becomes one systemic issue, not 100 tickets</span></div>
-            <div class="pipe-n" role="listitem"><span class="num">04</span><b>Analyze</b><span class="tool">Analytics</span><span class="pd">Makes the dataset queryable</span></div>
-            <div class="pipe-n out" role="listitem"><span class="num">Out</span><b class="big">~80%</b><span class="pd">of all issues traced back to shared components</span></div>
-          </div>
-          <p class="dg-legend"><span><i class="l-act"></i>Tool I designed and built</span><span><i class="l-hatch"></i>Where 100 tickets become one issue</span></p>
-          <figcaption><span class="num">Fig. 3</span><span><b>The audit pipeline.</b> Four reusable tools between a list of URLs and the finding that shaped the remediation strategy.</span></figcaption>
-        </figure>
+      <section class="sec" id="tools">
+        <div class="sec-label"><span class="num">03</span><h2>The Tools</h2></div>
         <div class="prose">
-          <p>Manual testing dropped straight into Jira couldn't produce the structured data a real strategy needs — it could only produce more tickets. So I designed a four-part, reusable system: URLs → Audit → Aggregate → Deduplicate → Analyze. An audit app turned URLs into structured findings. An aggregator normalized results across testing sources. A deduplicator — the pivotal piece — collapsed occurrences into root causes, so a component failing on 100 pages became one systemic issue, not 100 tickets. Analytics made the dataset queryable, which is how I found the number that shaped everything after: roughly 80% of all issues traced back to shared components.</p>
-          <p>I wasn't automating accessibility judgment — I was automating the work around it, so manual testing time went to the ambiguous cases that actually needed a human.</p>
+          <h3>I built tools that collected the audit data, removed the duplicates, and turned what was left into actionable insights.</h3>
+          <p>To run the audit at scale and make sense of the results, I built reusable applications for audit collection, deduplication, and analytics.</p>
         </div>
+        <figure class="fig dg pipe-fig" data-fig="Fig. 2">
+          <div class="pipe five" role="list" aria-label="Audit pipeline">
+            <div class="pipe-n in" role="listitem"><span class="num">Input</span><b>URLs</b><span class="pd">The list of pages to test</span></div>
+            <div class="pipe-n" role="listitem"><span class="num">01</span><b>Audit</b><span class="pd">Turns URLs into structured findings</span></div>
+            <div class="pipe-n" role="listitem"><span class="num">02</span><b>Deduplicate</b><span class="pd">Collapses occurrences into root causes: a component failing on 100 pages becomes one systemic issue, not 100 tickets</span></div>
+            <div class="pipe-n" role="listitem"><span class="num">03</span><b>Analyze</b><span class="pd">Makes the dataset queryable</span></div>
+            <div class="pipe-n out" role="listitem"><span class="num">Output</span><b>Insights</b><span class="pd">Where the most problems were and what they connected to</span></div>
+          </div>
+          <div class="pipe-expl"><details><summary><span>Read more<em class="mn"> · Audit app</em></span></summary><p>I built an app that runs an accessibility audit on any public-facing URL and returns a report, and can run many URLs at once. It's built on pa11y, an open-source testing tool, with Puppeteer.</p></details><details><summary><span>Read more<em class="mn"> · Deduplicator</em></span></summary><p>The audits produced many duplicate results, so I worked out how to find and remove them reliably every time, and showed each step clearly so it was obvious no data was being deleted. A component failing on 100 pages became one issue instead of 100 tickets.</p></details><details><summary><span>Read more<em class="mn"> · Analytics</em></span></summary><p>An analytics portal then pulled user stories and numbers out of the data, turning raw, highly technical results into something a person could read, without losing the issues underneath that still needed to be fixed.</p></details></div>
+          <figcaption><span class="num">Fig. 2</span><span><b>The audit pipeline.</b> Reusable tools between a list of URLs and the finding that shaped the remediation strategy.</span></figcaption>
+        </figure>
+        <div class="card card-wide">
+<figure class="fig dg viz" data-fig="Fig. 3">
+          <p class="key card-eyebrow">Quick note on deduplicating</p>
+          <h3>Deduplicating means counting an issue once, however many pages it appears on.</h3>
+          <div class="f3pages" role="img" aria-label="Eight example pages. A red square in the same place on different pages is the same failing component."><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <p class="f3sum"><strong>Without</strong> deduplicating, there are <strong>14</strong> unique issues. <strong>With</strong> deduplicating, there are only <strong class="u">2</strong> shared issues.</p>
+          <p class="f3lead">The example above shows 8 pages. Each 4 by 5 grid represents one webpage.</p>
+          <p class="f3key"><i></i>A shared-component issue. Same place on the page means the same component.</p>
+          <figcaption><span class="num">Fig. 3</span><span><b>Deduplication, by example.</b> The same failing component on several pages, counted as one issue.</span></figcaption>
+        </figure>
+        </div>
+        <!-- IMAGE PLACEHOLDERS (hidden until the real images exist):
         <figure class="fig span-a" data-fig="Fig. 4">
-          <div class="pending"><span class="key">Image pending — sound-transit-audit-app.jpg</span></div>
-          <figcaption><span class="num">Fig. 4</span><span><b>Audit app.</b> Not in the archive yet.</span></figcaption>
+          <div class="pending"><span class="key">Image pending — the audit tool and a report</span></div>
+          <figcaption><span class="num">Fig. 4</span><span><b>Audit collection.</b> Not in the archive yet.</span></figcaption>
         </figure>
         <figure class="fig span-b" data-fig="Fig. 5">
-          <div class="pending"><span class="key">Image pending — sound-transit-deduplicator-before-after.jpg</span></div>
-          <figcaption><span class="num">Fig. 5</span><span><b>Deduplicator, before and after.</b> Not in the archive yet.</span></figcaption>
+          <div class="pending"><span class="key">Image pending — the deduplicator, before and after</span></div>
+          <figcaption><span class="num">Fig. 5</span><span><b>Deduplication, before and after.</b> Not in the archive yet.</span></figcaption>
         </figure>
-      </section>
-
-      <section class="sec" id="defect">
-        <div class="sec-label"><span class="num">05</span><h2>Defect Deep Dive</h2></div>
-        <div class="prose">
-          <h3>The Route-Page Tabs</h3>
-          <p>A tab component on route pages looked and worked fine visually — the kind of thing an automated scanner passes clean. Under screen-reader testing, activating a tab triggered a page refresh that broke the interaction entirely; a screen-reader user couldn't move between tabs the way the interface implied they could. I documented the actual behavior, diagnosed why the pattern broke, and used it to teach the dev team correct ARIA behavior going forward. A visually functional interface can still be completely unusable — the clearest proof in the engagement that automated scanning alone wasn't enough.</p>
-        </div>
         <figure class="fig span-main" data-fig="Fig. 6">
-          <div class="pending"><span class="key">Image pending — sound-transit-tab-defect.jpg</span></div>
-          <figcaption><span class="num">Fig. 6</span><span><b>Route-page tab defect.</b> Not in the archive yet.</span></figcaption>
+          <div class="pending"><span class="key">Image pending — the analytics portal</span></div>
+          <figcaption><span class="num">Fig. 6</span><span><b>Analytics portal.</b> Not in the archive yet.</span></figcaption>
+        </figure>
+        -->
+        <div class="card card-wide">
+          <p class="key card-eyebrow">Quick note on manual testing</p>
+          <h3>Pairing automated tools with manual testing caught issues the scans missed.</h3>
+          <p>Automated scans can't catch everything, so I automated the routine checks, defined clear testing protocols, and taught a junior consultant on the team to do manual testing and use a screen reader. The tabs on route pages are one example: the pages passed automated scans, but for keyboard or screen reader users, activating a tab refreshed the page, so users couldn't get to Schedule.</p>
+          <figure class="fig dg viz" data-fig="Fig. 4">
+          <div class="compare" role="img" aria-label="The route page tabs passed the automated scan, but keyboard and screen reader users couldn't get to Schedule">
+            <div class="compare-card"><span class="key">Automatic scan passes</span><div class="compare-tabs"><span class="on"></span><span></span><span></span></div><div class="compare-result">Misses key bug</div><p class="viz-note">Users can get to the Schedule tab</p></div>
+            <div class="compare-card bad"><span class="key">Keyboard navigation fails</span><div class="compare-tabs"><span></span><span class="on"></span><span></span></div><div class="compare-result">Catches key bug</div><p class="viz-note">Users can't get to the Schedule tab</p></div>
+          </div>
+          <figcaption><span class="num">Fig. 4</span><span><b>JavaScript tabs on route pages.</b> The automated scan passed the interaction, but testing with a keyboard showed users couldn't reach the Schedule tab.</span></figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <section class="sec" id="findings">
+        <div class="sec-label"><span class="num">04</span><h2>The Findings</h2></div>
+        <div class="prose">
+          <h3>Analysis showed that shared components alone accounted for about 80% of issues.</h3>
+          <p>Because each one propagates across so many pages, a much smaller number of fixes would resolve the majority of issues. Instead of thousands of tickets, I was now able to begin formulating a plan Sound Transit could actually effect.</p>
+        </div>
+              <figure class="fig dg viz" data-fig="Fig. 5">
+          <div class="viz-row" role="img" aria-label="About 80 of every 100 issues traced back to shared components">
+            <div><span class="key">Every 100 issues</span><div class="squares"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div></div>
+            <div class="viz-key"><p><i class="a"></i><b>80%</b> traced back to shared components</p><p><i class="t"></i><b>16%</b> came from page templates</p><p><i class="o"></i>The rest were isolated issues</p><p class="viz-note">Squares are schematic.</p></div>
+          </div>
+          <figcaption><span class="num">Fig. 5</span><span><b>What the data showed.</b> Every 100 issues, grouped by where the fix belongs. The plan follows the same order: shared components, then templates, then isolated issues.</span></figcaption>
         </figure>
       </section>
 
-      <section class="sec" id="strategy">
-        <div class="sec-label"><span class="num">06</span><h2>The Remediation Strategy</h2></div>
+      <section class="sec" id="plan">
+        <div class="sec-label"><span class="num">05</span><h2>The Plan</h2></div>
         <div class="prose">
-          <p>The deduplicated data showed accessibility problems followed the site's own architecture — components, then templates, then pages — while the Jira backlog had flattened all three into one list. I rebuilt remediation around where a fix would actually propagate:</p>
+          <h3>So I wrote a three-phase plan: shared components first, then templates, then isolated issues.</h3>
+          <p>The data showed where a fix would spread furthest, so I built the plan around that. Phase 1 covers shared components, where a single fix resolves every page that uses the component. Phase 2 covers template pages, and Phase 3 covers the isolated issues. I placed Phase 3 last on purpose, since fixing isolated issues first would have recreated the pile of tickets that stalled the program.</p>
         </div>
-        <figure class="fig dg cascade-fig" data-fig="Fig. 7">
+        <figure class="fig dg cascade-fig" data-fig="Fig. 6">
           <ol class="cascade">
             <li class="hi">
-              <div class="ph"><span class="key">Phase 1 · Components</span><h3>“80%.”</h3><p>Shared components first — one fix resolved every page inheriting from it. Highest leverage, went first regardless of the existing backlog's priority order.</p></div>
+              <div class="ph"><span class="key">Phase 1 · Components</span><h3>Shared components</h3><p>Shared components first, where one fix resolves every page that uses the component. Highest leverage.</p></div>
               <div class="reach"><span class="src">1 component fix</span><span class="fan" aria-hidden="true"></span><span class="pages"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rl">every page inheriting from it</span></div>
             </li>
             <li class="">
-              <div class="ph"><span class="key">Phase 2 · Templates</span><h3>“Template Pages.”</h3><p>Narrower blast radius, still propagating across every page on that template.</p></div>
+              <div class="ph"><span class="key">Phase 2 · Templates</span><h3>Templates</h3><p>Narrower blast radius, still propagating across every page on that template.</p></div>
               <div class="reach"><span class="src">1 template fix</span><span class="fan" aria-hidden="true"></span><span class="pages"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rl">every page on that template</span></div>
             </li>
             <li class="low">
-              <div class="ph"><span class="key">Phase 3 · Pages</span><h3>“Everything Else.”</h3><p>The long tail of isolated findings — explicitly deprioritized, since fixing these first would have reproduced the same trap the original 7,000-ticket backlog was already in.</p></div>
+              <div class="ph"><span class="key">Phase 3 · Pages</span><h3>Isolated issues</h3><p>The long tail of isolated issues, placed last on purpose, since fixing these first would have recreated the pile of tickets that stalled the program.</p></div>
               <div class="reach"><span class="src">1 page fix</span><span class="fan" aria-hidden="true"></span><span class="pages"><i></i></span><span class="rl">that page</span></div>
             </li>
           </ol>
           <p class="dg-legend"><span><i style="width:10px;height:10px;background:var(--ink)"></i>A page the fix resolves</span><span>Square counts are schematic, not data</span></p>
-          <figcaption><span class="num">Fig. 7</span><span><b>Order of operations.</b> Phases follow the site's own architecture — components, then templates, then pages — so each fix lands where it propagates furthest.</span></figcaption>
-        </figure>
-        <div class="prose">
-          <p>Fix once, resolve everywhere. The real move wasn't finding more issues — it was proving "thousands of tickets" was actually a two-dozen-components problem, and getting the client to act on that instead of the ticket count.</p>
-        </div>
-        <figure class="fig span-main" data-fig="Fig. 8">
-          <div class="pending"><span class="key">Image pending — sound-transit-remediation-diagram.jpg</span></div>
-          <figcaption><span class="num">Fig. 8</span><span><b>Remediation diagram.</b> Not in the archive yet.</span></figcaption>
+          <figcaption><span class="num">Fig. 6</span><span><b>Order of operations.</b> Phases follow the site's own architecture, components, then templates, then pages, so each fix lands where it propagates furthest.</span></figcaption>
         </figure>
       </section>
 
-      <section class="sec" id="outcome">
-        <div class="sec-label"><span class="num">07</span><h2>Outcome</h2></div>
+      <section class="sec" id="training">
+        <div class="sec-label"><span class="num">06</span><h2>Training</h2></div>
         <div class="prose">
-          <p>Convincing the client to abandon a plan they'd already committed to in writing took walking their team and engineering leads through the data directly, then training developers on the underlying concepts — ARIA, semantic structure, focus and keyboard behavior — so the reframe would hold after I left. It did: the engagement was extended beyond its original scope on the strength of this approach, and Sound Transit ended with 160 pages and 29 templates instead of 5,000+ flat entries, a dataset proving ~80% of the problem was systemic, four reusable tools instead of a spreadsheet, and — for an agency carrying real litigation exposure — a defensible, evidence-based plan for closing that risk, not just a longer list of findings.</p>
+          <h3>Then I showed them how to build accessibility testing into their development pipeline.</h3>
+          <p>After bringing the client and engineering teams around one approach, I trained their teams on running audits, from a single URL up to larger runs. Most of that training covered how to build accessibility testing into their development pipeline, so it becomes part of how they build.</p>
         </div>
+              <figure class="fig dg viz" data-fig="Fig. 7">
+          <div class="staircase" role="img" aria-label="Training steps up from a single URL, to larger runs, to testing built into their development pipeline">
+            <div class="s1"><span class="key">Step 1</span><b>A single URL</b></div>
+            <div class="s2"><span class="key">Step 2</span><b>Larger runs</b></div>
+            <div class="s3"><span class="key">Step 3</span><b>Accessibility testing built into their development pipeline</b></div>
+          </div>
+          <figcaption><span class="num">Fig. 7</span><span><b>Training.</b> From running one audit to building testing into how they build.</span></figcaption>
+        </figure>
+      </section>
+
+
+
+      <section class="sec" id="note">
+        <div class="prose"><p>I grew up riding the New York City subway, so I know firsthand that transit is an equalizer. When my sister broke her foot, she hobbled to the station only to find the elevators were out, and she couldn't get to school for about a week. Everyone relies on knowing when trains aren't working, and it isn't fair when people with disabilities can't get that information the same way everyone else does.</p></div>
       </section>
 
     </div>
@@ -199,5 +368,29 @@
 </footer>
 
 <script src="system.js"></script>
+<script>
+(function(){
+  function place(){
+    document.querySelectorAll('.scope').forEach(function(sc){
+      var bigs=sc.querySelectorAll('.big'), arrows=sc.querySelectorAll('.arrow');
+      arrows.forEach(function(a,i){
+        a.style.setProperty('--dx','0px');
+        var prev=bigs[i], next=bigs[i+1];
+        if(!prev||!next||getComputedStyle(a).display==='none')return;
+        var pr=prev.getBoundingClientRect(), nr=next.getBoundingClientRect();
+        if(Math.abs(pr.top-nr.top)>4)return;
+        var rg=document.createRange(); rg.selectNodeContents(prev);
+        var right=rg.getBoundingClientRect().right, left=nr.left;
+        var ab=a.getBoundingClientRect();
+        a.style.setProperty('--dx',(((right+left)/2)-(ab.left+ab.width/2))+'px');
+      });
+    });
+  }
+  window.addEventListener('resize',place);
+  window.addEventListener('load',place);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+  place();
+})();
+</script>
 </body>
 </html>
