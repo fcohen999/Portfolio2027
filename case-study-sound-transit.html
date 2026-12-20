@@ -191,6 +191,32 @@
 
 .findings-figure{grid-column:1/-1}
 @media(max-width:760px){.findings-chart{grid-template-columns:1fr;gap:24px}.waffle-grid{max-width:244px}.finding-main .metric{font-size:48px}.finding-main .metric-label{font-size:19px}}
+
+/* Fig. 6 contrast (keep last) */
+/* Sound Transit case study only. Append after its existing inline styles.
+   Text and page markers; preserve all accent states and issue-category fills. */
+:root { --case-label: #5C5C56; }
+.key, .num { color: var(--case-label); }
+.pipe-n .num, .dg-node .n, .tl2 .mo,
+.rail li li a, .cascade > li:not(:last-child)::after {
+  color: var(--case-label);
+}
+/* Restore accent states explicitly for higher specificity rules. */
+.sec-label .num, .fig figcaption .num,
+.cascade li.hi .ph .key, .pipe-n.hi .num,
+.staircase .s3 .key, .training-maturity .integrated .step {
+  color: var(--accent);
+}
+/* Fig. 5: outline means an isolated issue, and must match its legend. */
+.squares i.o, .viz-key p i.o, .waffle-cell.isolated, .swatch.isolated {
+  background: transparent;
+  border-color: var(--ink-2, #474744);
+}
+/* Fig. 6: every square means a page reached by a fix.
+   Do not change color by priority: the phase text already indicates that. */
+.cascade .reach .pages i, .cascade .low .reach .pages i {
+  background: var(--ink);
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
