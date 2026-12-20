@@ -179,6 +179,64 @@
  .pipe-fig .pipe-n:not(:last-child)::after{top:auto;bottom:-20px;left:24px;right:auto;width:1px;height:15px}
  .pipe-fig .pipe-n:not(:last-child)::before{top:auto;bottom:-20px;left:20px;right:auto;transform:rotate(135deg)}
 }
+
+/* Fig. 3 deduplication levels */
+.dd-card{margin:0;padding:24px 30px 30px;background:#E9E9E5;border-left:6px solid var(--accent)}
+.dd-key{font:400 11.5px/1.4 var(--mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px}
+.dd-card h3{font-size:19px;line-height:1.25;font-weight:600;margin:0 0 24px;max-width:none}
+.dd-transform{display:grid;grid-template-columns:minmax(0,1.35fr) 80px minmax(0,1fr);gap:16px;align-items:start}
+.dd-stage{min-width:0}
+.dd-count{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font-size:16px;font-weight:600}
+.dd-count strong{font-size:44px;font-weight:500;line-height:1;letter-spacing:-.035em}
+.dd-after .dd-count strong{color:var(--accent)}
+.dd-pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}
+.dd-page-label{font:400 11px/1.4 var(--mono);color:var(--ink-2);display:block;margin:0 0 6px}
+.dd-grid{display:grid;grid-template-columns:repeat(4,12px);gap:3px}
+.dd-cell,.dd-marker{display:block;width:12px;height:12px;background:var(--ink);box-sizing:border-box}
+.dd-a{background:var(--accent)}
+.dd-b{background:transparent;border:2px solid var(--accent)}
+.dd-arrow{margin-top:100px;text-align:center;color:var(--ink-2);font-size:12px;line-height:1.35}
+.dd-arrow-line{display:block;font-size:32px;line-height:1.2;color:var(--ink)}
+.dd-records{display:grid;gap:12px}
+.dd-record{border:1px solid var(--rule);background:var(--paper);padding:12px 14px;display:flex;align-items:center;gap:12px;min-height:72px}
+.dd-record .dd-marker{width:18px;height:18px;flex:none}
+.dd-record-text{display:flex;flex-direction:column;gap:2px}
+.dd-record-name{font-size:16px;font-weight:600;line-height:1.25}
+.dd-record-count{font-size:13px;color:var(--ink-2)}
+.dd-legend{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0 12px;color:var(--ink-2);font-size:13px;line-height:1.4}
+.dd-legend span{display:flex;align-items:center;gap:7px}
+.dd-note{font-size:13px;line-height:1.5;color:var(--ink-2);margin:0 0 18px}
+.dd-caption{display:flex;gap:22px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.dd-caption .dd-fig{font:500 12px/1.4 var(--mono);color:var(--accent);flex:none}
+.dd-caption b{color:var(--ink)}
+@media(max-width:760px){.dd-transform{grid-template-columns:1fr;gap:16px}.dd-arrow{margin:0;display:flex;align-items:center;justify-content:center;gap:8px}.dd-arrow-line{transform:rotate(90deg)}.dd-pages{max-width:340px}.dd-card{padding:22px 20px}.dd-count strong{font-size:38px}}
+@media(max-width:360px){.dd-pages{grid-template-columns:repeat(2,minmax(0,1fr))}.dd-count{flex-wrap:wrap}}
+
+.dd-figure{margin:0}
+.dd-intro{max-width:72ch;margin:-12px 0 24px;color:var(--ink-2);font-size:15px;line-height:1.5}
+.dd-options{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);gap:8px;align-items:start}
+.dd-option{min-width:0;border-top:1px solid var(--ink);padding:12px 0 0}
+.dd-option.selected{border-top:3px solid var(--accent);padding-top:10px}
+.dd-option .dd-key{margin-bottom:7px}
+.dd-option.selected .dd-key{color:var(--accent)}
+.dd-option .dd-count{display:flex;align-items:baseline;gap:9px;margin:0 0 12px;min-height:48px}
+.dd-option .dd-count strong{font-size:44px;font-weight:500}
+.dd-option.selected .dd-count strong{color:var(--accent)}
+.dd-option .dd-count span{font-size:15px;line-height:1.25;font-weight:600}
+.dd-option-note{font-size:13px;line-height:1.4;color:var(--ink-2);margin:0 0 14px;min-height:39px}
+.dd-example-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:7px 9px;background:var(--paper);border:1px solid var(--rule);margin-bottom:6px}
+.dd-row-label{font-size:14px;font-weight:600;line-height:1.2}
+.dd-row-label small{display:block;font-size:12px;font-weight:400;color:var(--ink-2);margin-top:3px}
+.dd-report-marks{display:flex;align-items:center;gap:4px;flex:none}
+.dd-report-mark{display:block;width:13px;height:13px;background:var(--accent)}
+.dd-consolidated{display:flex;align-items:flex-start;gap:9px;padding:14px 10px;background:var(--paper);border:1px solid var(--rule);min-height:70px}
+.dd-consolidated .dd-report-mark{margin-top:3px;flex:none}
+.dd-consolidated .dd-row-label small{line-height:1.35}
+.dd-step-arrow{padding-top:106px;text-align:center;font-size:25px;line-height:1;color:var(--ink)}
+.dd-legend-note{font-size:12.5px;color:var(--ink-2);margin:14px 0 0}
+.dd-conclusion{margin:18px 0 18px;font-size:15px;line-height:1.45;max-width:80ch}
+.dd-caption{margin-top:12px}
+@media(max-width:760px){.dd-options{grid-template-columns:1fr;gap:14px}.dd-step-arrow{padding:0;transform:rotate(90deg)}.dd-option-note{min-height:0}.dd-option .dd-count{min-height:0}.dd-example-row{max-width:100%}.dd-card{padding:22px 20px}.dd-consolidated{min-height:0}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -298,17 +356,66 @@
 </div></div>
 </div>
 <figcaption><span class="num">Fig. 2</span><span><b>The audit pipeline.</b> Reusable tools between a list of URLs and the finding that shaped the remediation strategy.</span></figcaption></figure>
-        <div class="card card-wide">
-<figure class="fig dg viz" data-fig="Fig. 3">
-          <p class="key card-eyebrow">Quick note on deduplicating</p>
-          <h3>Deduplicating means counting an issue once, however many pages it appears on.</h3>
-          <div class="f3pages" role="img" aria-label="Eight example pages. A red square in the same place on different pages is the same failing component."><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <p class="f3sum"><strong>Without</strong> deduplicating, there are <strong>14</strong> unique issues. <strong>With</strong> deduplicating, there are only <strong class="u">2</strong> shared issues.</p>
-          <p class="f3lead">The example above shows 8 pages. Each 4 by 5 grid represents one webpage.</p>
-          <p class="f3key"><i></i>A shared-component issue. Same place on the page means the same component.</p>
-          <figcaption><span class="num">Fig. 3</span><span><b>Deduplication, by example.</b> The same failing component on several pages, counted as one issue.</span></figcaption>
-        </figure>
-        </div>
+        <div class="dd-card card card-wide">
+<figure class="dd-figure" aria-labelledby="dd-title" aria-describedby="dd-description">
+<p class="dd-key">Quick note on deduplicating</p>
+<h3 id="dd-title">Different levels of deduplication answer different questions.</h3>
+<p class="dd-intro">My tool let me adjust how findings were grouped, from removing exact duplicates to grouping issues by component.</p>
+<div class="dd-options" role="img" aria-label="Illustrative example: the same navigation error is reported twice on Page A, once on Page B, and twice on Page C, for five raw reports. Removing redundant reports leaves three distinct affected instances, one on each page. Optionally grouping by component yields one shared navigation issue affecting three pages. The middle level is the one used for the audit analysis.">
+<div class="dd-option">
+<p class="dd-key">Unprocessed results</p>
+<div class="dd-count">
+<strong>5</strong><span>Raw<br>reports</span>
+</div>
+<p class="dd-option-note">Reports can repeat the same finding.</p>
+<div class="dd-example-row">
+<span class="dd-row-label">Page A<small>2 reports · same element</small></span><div class="dd-report-marks" aria-hidden="true">
+<span class="dd-report-mark"></span><span class="dd-report-mark"></span>
+</div>
+</div>
+<div class="dd-example-row">
+<span class="dd-row-label">Page B<small>1 report</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span></div>
+</div>
+<div class="dd-example-row">
+<span class="dd-row-label">Page C<small>2 reports · same element</small></span><div class="dd-report-marks" aria-hidden="true">
+<span class="dd-report-mark"></span><span class="dd-report-mark"></span>
+</div>
+</div>
+</div>
+<div class="dd-step-arrow" aria-hidden="true">→</div>
+<div class="dd-option selected">
+<p class="dd-key">Used for this audit</p>
+<div class="dd-count">
+<strong>3</strong><span>Distinct affected<br>instances</span>
+</div>
+<p class="dd-option-note">Remove redundant reports; keep occurrences on each page.</p>
+<div class="dd-example-row">
+<span class="dd-row-label">Page A<small>1 affected element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span></div>
+</div>
+<div class="dd-example-row">
+<span class="dd-row-label">Page B<small>1 affected element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span></div>
+</div>
+<div class="dd-example-row">
+<span class="dd-row-label">Page C<small>1 affected element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span></div>
+</div>
+</div>
+<div class="dd-step-arrow" aria-hidden="true">→</div>
+<div class="dd-option">
+<p class="dd-key">Optional component grouping</p>
+<div class="dd-count">
+<strong>1</strong><span>Underlying<br>component issue</span>
+</div>
+<p class="dd-option-note">Group matching issues by shared component.</p>
+<div class="dd-consolidated">
+<span class="dd-report-mark" aria-hidden="true"></span><span class="dd-row-label">Navigation issue<small>3 affected elements across 3 pages</small></span>
+</div>
+</div>
+</div>
+<p class="dd-legend-note">Illustrative example: the same navigation issue on three pages. Counts are not audit data.</p>
+<p class="dd-conclusion" id="dd-description">For the audit, I removed redundant reports of the same issue on the same element while preserving separate affected elements, both within and across pages. This kept duplicate reports from distorting the distribution of findings.</p>
+<figcaption class="dd-caption"><span class="dd-fig">Fig. 3</span><span><b>Deduplication granularity.</b> I kept distinct affected instances for analysis and could group by component to identify underlying fixes.</span></figcaption>
+</figure>
+</div>
         <!-- IMAGE PLACEHOLDERS (hidden until the real images exist):
         <figure class="fig span-a" data-fig="Fig. 4">
           <div class="pending"><span class="key">Image pending — the audit tool and a report</span></div>
