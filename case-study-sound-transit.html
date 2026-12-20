@@ -237,6 +237,44 @@
 .dd-conclusion{margin:18px 0 18px;font-size:15px;line-height:1.45;max-width:80ch}
 .dd-caption{margin-top:12px}
 @media(max-width:760px){.dd-options{grid-template-columns:1fr;gap:14px}.dd-step-arrow{padding:0;transform:rotate(90deg)}.dd-option-note{min-height:0}.dd-option .dd-count{min-height:0}.dd-example-row{max-width:100%}.dd-card{padding:22px 20px}.dd-consolidated{min-height:0}}
+
+/* Fig. 4 manual vs automated testing */
+.mt-comparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.06fr);gap:24px;align-items:stretch}
+.mt-panel{min-width:0;padding:16px;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.mt-panel .key{color:var(--ink-2);margin:0 0 8px}
+.mt-panel .mt-heading{font-size:20px;font-weight:600;line-height:1.2;margin:0 0 16px;letter-spacing:-.015em}
+.mt-window{border:1px solid var(--rule);min-width:0;padding:12px 10px 10px;background:var(--paper)}
+.mt-window .mt-window-title{font-size:12px;color:var(--ink-2);line-height:1.2;margin-bottom:12px}
+.mt-tabs{display:flex;align-items:stretch;gap:5px;border-bottom:1px solid var(--rule)}
+.mt-tab{font-size:13px;line-height:1.25;padding:6px 7px 7px;position:relative;min-width:0;white-space:nowrap;color:var(--ink-2);border-bottom:2px solid transparent}
+.mt-tab.mt-selected{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.mt-tab.mt-focused{outline:2px solid var(--accent);outline-offset:0;z-index:1}
+.mt-window .mt-content{padding:12px 0 2px;font-size:12px;color:var(--ink-2);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mt-content .mt-content-status{color:var(--accent);font-weight:600}
+.mt-state{min-width:0}
+.mt-state-label{font-size:12px;line-height:1.4;font-weight:600;margin:0 0 6px;color:var(--ink)}
+.mt-state-label .mt-focus-label{color:var(--accent)}
+.mt-flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:center}
+.mt-flow-arrow{font-size:23px;line-height:1;text-align:center;align-self:center}
+.mt-trigger{margin:0 0 8px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.mt-trigger kbd{font:500 11.5px/1.2 var(--mono);border:1px solid var(--ink-3);padding:2px 5px;margin-right:4px}
+.mt-scan-note{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.mt-result{border-top:1px solid var(--rule);margin-top:auto;padding-top:12px}
+.mt-panel .mt-result{margin-top:16px}
+.mt-result b{display:block;font-size:18px;line-height:1.25;margin:0 0 5px;font-weight:600}
+.mt-result p{font-size:14px;line-height:1.45;color:var(--ink-2);margin:0}
+.mt-manual .mt-result b{color:var(--accent)}
+.mt-manual .mt-heading{margin-bottom:8px}
+.mt-manual .mt-result{margin-top:16px}
+.mt-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;line-height:1.4;color:var(--ink-2)}
+.mt-legend span{display:flex;align-items:center;gap:6px}
+.mt-legend .mt-outline{width:14px;height:12px;border:2px solid var(--accent)}
+.mt-legend .mt-underline{width:14px;height:12px;border-bottom:2px solid var(--ink)}
+@media(max-width:860px){.mt-comparison{grid-template-columns:1fr;gap:16px}.mt-panel{padding:14px}}
+@media(max-width:480px){.mt-flow{grid-template-columns:1fr;gap:10px}.mt-flow-arrow{transform:rotate(90deg)}}
+
+
+.mt-comparison h4{margin:0}.mt-panel .mt-heading{margin:0 0 16px}.mt-panel.mt-manual .mt-heading{margin:0 0 8px}.mt-panel .mt-result{margin-top:auto;padding-top:12px}.mt-panel .mt-scan-note{margin-bottom:16px}.mt-flow{margin-bottom:16px}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -435,12 +473,59 @@
           <h3>Pairing automated tools with manual testing caught issues the scans missed.</h3>
           <p>Automated scans can't catch everything, so I automated the routine checks, defined clear testing protocols, and taught a junior consultant on the team to do manual testing and use a screen reader. The tabs on route pages are one example: the pages passed automated scans, but for keyboard or screen reader users, activating a tab refreshed the page, so users couldn't get to Schedule.</p>
           <figure class="fig dg viz" data-fig="Fig. 4">
-          <div class="compare" role="img" aria-label="The route page tabs passed the automated scan, but keyboard and screen reader users couldn't get to Schedule">
-            <div class="compare-card"><span class="key">Automatic scan passes</span><div class="compare-tabs"><span class="on"></span><span></span><span></span></div><div class="compare-result">Misses key bug</div><p class="viz-note">Users can get to the Schedule tab</p></div>
-            <div class="compare-card bad"><span class="key">Keyboard navigation fails</span><div class="compare-tabs"><span></span><span class="on"></span><span></span></div><div class="compare-result">Catches key bug</div><p class="viz-note">Users can't get to the Schedule tab</p></div>
-          </div>
-          <figcaption><span class="num">Fig. 4</span><span><b>JavaScript tabs on route pages.</b> The automated scan passed the interaction, but testing with a keyboard showed users couldn't reach the Schedule tab.</span></figcaption>
-        </figure>
+  <div class="mt-comparison" role="img" aria-label="Automated scan: no violation detected. Manual keyboard test: focus moves to Schedule, but pressing Enter refreshes the route page and Schedule remains unavailable.">
+    <div class="mt-panel mt-auto">
+      <p class="key">Automated scan</p>
+      <h4 class="mt-heading">No violation detected</h4>
+      <div class="mt-window">
+        <div class="mt-window-title">Route page</div>
+        <div class="mt-tabs">
+<span class="mt-tab mt-selected">Overview</span><span class="mt-tab">Schedule</span>
+</div>
+        <div class="mt-content">Overview content</div>
+      </div>
+      <p class="mt-scan-note">The page passes the scan.</p>
+      <div class="mt-result">
+<b>Bug missed</b><p>The keyboard interaction failure is not detected.</p>
+</div>
+    </div>
+    <div class="mt-panel mt-manual">
+      <p class="key">Manual keyboard test</p>
+      <h4 class="mt-heading">The tab cannot be opened</h4>
+      <p class="mt-trigger">Attempt to activate Schedule with <kbd>Enter</kbd></p>
+      <div class="mt-flow">
+        <div class="mt-state">
+          <p class="mt-state-label">Before · <span class="mt-focus-label">Schedule focused</span></p>
+          <div class="mt-window">
+<div class="mt-window-title">Route page</div>
+<div class="mt-tabs">
+<span class="mt-tab mt-selected">Overview</span><span class="mt-tab mt-focused">Schedule</span>
+</div>
+<div class="mt-content">Overview content</div>
+</div>
+        </div>
+        <div class="mt-flow-arrow" aria-hidden="true">→</div>
+        <div class="mt-state">
+          <p class="mt-state-label">After · Page refreshes</p>
+          <div class="mt-window">
+<div class="mt-window-title">Route page</div>
+<div class="mt-tabs">
+<span class="mt-tab mt-selected">Overview</span><span class="mt-tab">Schedule</span>
+</div>
+<div class="mt-content">Overview content</div>
+</div>
+        </div>
+      </div>
+      <div class="mt-result">
+<b>Bug caught</b><p>Keyboard users cannot reach the Schedule content.</p>
+</div>
+    </div>
+  </div>
+  <div class="mt-legend">
+<span><i class="mt-outline"></i>Keyboard focus</span><span><i class="mt-underline"></i>Selected tab</span><span>Schematic interface</span>
+</div>
+  <figcaption><span class="num">Fig. 4</span><span><b>JavaScript tabs on route pages.</b> The automated scan missed a failure that manual keyboard testing revealed.</span></figcaption>
+</figure>
         </div>
       </section>
 
