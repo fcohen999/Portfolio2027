@@ -179,6 +179,18 @@
  .pipe-fig .pipe-n:not(:last-child)::after{top:auto;bottom:-20px;left:24px;right:auto;width:1px;height:15px}
  .pipe-fig .pipe-n:not(:last-child)::before{top:auto;bottom:-20px;left:20px;right:auto;transform:rotate(135deg)}
 }
+
+/* Fig. 5 findings chart */
+.findings-figure{border-top:1px solid var(--ink);margin:24px 0 0;padding-top:24px}
+.findings-chart{display:grid;grid-template-columns:244px minmax(0,1fr);gap:44px;align-items:start}
+.waffle-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;aspect-ratio:1}.waffle-cell{background:var(--accent)}.waffle-cell.template{background:var(--ink)}.waffle-cell.isolated{background:transparent;border:1px solid var(--ink-2)}
+.finding-main{border-bottom:1px solid var(--rule);padding:0 0 16px;margin-bottom:13px;display:flex;gap:14px;align-items:center}.finding-main .metric{font-size:62px;color:var(--accent);font-weight:500;line-height:1;letter-spacing:-.04em;white-space:nowrap}.finding-main .metric-label{font-size:21px;line-height:1.2;font-weight:600;max-width:20ch}
+.finding-other{display:grid;grid-template-columns:14px 58px 1fr;gap:10px;align-items:baseline;margin:9px 0;font-size:16px;line-height:1.4}.swatch{width:14px;height:14px;background:var(--ink);align-self:center}.swatch.isolated{background:transparent;border:1px solid var(--ink-2)}.finding-other strong{font-weight:600;white-space:nowrap}
+.finding-note{color:var(--ink-2);font-size:13px;margin:15px 0 0}
+.figcaption{display:flex;gap:22px;margin-top:16px;max-width:75ch;font-size:13px;line-height:1.4;color:var(--ink-2)}.figcaption .num{color:var(--accent);font:400 12px var(--mono);flex:none}.figcaption b{color:var(--ink)}
+
+.findings-figure{grid-column:1/-1}
+@media(max-width:760px){.findings-chart{grid-template-columns:1fr;gap:24px}.waffle-grid{max-width:244px}.finding-main .metric{font-size:48px}.finding-main .metric-label{font-size:19px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -343,13 +355,25 @@
           <h3>Analysis showed that shared components alone accounted for about 80% of issues.</h3>
           <p>Because each one propagates across so many pages, a much smaller number of fixes would resolve the majority of issues. Instead of thousands of tickets, I was now able to begin formulating a plan Sound Transit could actually effect.</p>
         </div>
-              <figure class="fig dg viz" data-fig="Fig. 5">
-          <div class="viz-row" role="img" aria-label="About 80 of every 100 issues traced back to shared components">
-            <div><span class="key">Every 100 issues</span><div class="squares"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div></div>
-            <div class="viz-key"><p><i class="a"></i><b>80%</b> traced back to shared components</p><p><i class="t"></i><b>16%</b> came from page templates</p><p><i class="o"></i>The rest were isolated issues</p><p class="viz-note">Squares are schematic.</p></div>
-          </div>
-          <figcaption><span class="num">Fig. 5</span><span><b>What the data showed.</b> Every 100 issues, grouped by where the fix belongs. The plan follows the same order: shared components, then templates, then isolated issues.</span></figcaption>
-        </figure>
+              <figure class="findings-figure"><p class="key">Every 100 distinct affected instances · approximate</p>
+<div class="findings-chart" role="img" aria-label="Among distinct affected instances in the audited dataset, about 80 percent traced to shared components, 16 percent to page templates, and the remainder to isolated issues. Redundant reports were removed; separate affected elements and URLs were retained.">
+<div><div class="waffle-grid">
+<span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell isolated"></span><span class="waffle-cell isolated"></span><span class="waffle-cell isolated"></span><span class="waffle-cell isolated"></span>
+</div></div>
+<div>
+<div class="finding-main">
+<span class="metric">~80%</span><span class="metric-label">Traced back to shared components</span>
+</div>
+<div class="finding-other">
+<span class="swatch"></span><strong>16%</strong><span>Came from page templates</span>
+</div>
+<div class="finding-other">
+<span class="swatch isolated"></span><strong>~4%</strong><span>Were isolated issues</span>
+</div>
+<p class="finding-note">Each square represents one distinct affected instance, after redundant reports were removed.</p>
+</div>
+</div>
+<figcaption class="figcaption"><span class="num">Fig. 5</span><span><b>Where the findings originated.</b> Redundant reports were removed, but distinct affected elements and occurrences across pages were retained. The plan follows the same order: shared components, then templates, then isolated issues.</span></figcaption></figure>
       </section>
 
       <section class="sec" id="plan">
