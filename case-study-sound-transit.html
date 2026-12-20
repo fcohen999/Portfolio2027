@@ -154,6 +154,31 @@
 .note-manual{grid-column:1/-1;margin-top:var(--s5)}.note-manual .card-eyebrow{margin-bottom:8px}.note-manual h3{font-size:19px;line-height:1.25;font-weight:600;margin-bottom:10px;max-width:60ch}.note-manual p{max-width:64ch}.note-manual .viz{margin-top:var(--s3)}
 .card .viz{margin-top:18px;background:transparent;border-top:0;padding-top:0}
 .card > .viz:first-child{margin-top:0}
+
+/* Fig. 2 pipeline with per-card disclosures */
+.pipe-fig .pipe.five {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;align-items:start}
+.pipe-fig .pipe-n {padding:0;min-height:0;gap:0;display:block;overflow-wrap:anywhere}
+.pipe-fig .pipe-main{padding:12px;min-height:116px;display:flex;flex-direction:column;gap:7px}
+.pipe-fig .pipe-main .pd{margin:0;line-height:1.45}
+.pipe-fig .pipe-n.in .pipe-main,.pipe-fig .pipe-n.out .pipe-main{min-height:158px}
+.pipe-fig .pipe-n.out {border-top:2px solid var(--accent);padding:0}
+.pipe-fig .pipe-n.out .pipe-main{padding-left:0}
+.pipe-fig .pipe-n:not(:last-child)::after{display:block;top:70px;bottom:auto;left:auto;right:-22px;width:16px;height:1px}
+.pipe-fig .pipe-n:not(:last-child)::before{display:block;top:66px;bottom:auto;left:auto;right:-22px;transform:rotate(45deg)}
+.pipe-fig details{border-top:1px solid var(--rule);padding:0 12px}
+.pipe-fig details summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:42px;font:400 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.03em;list-style:none}
+.pipe-fig details summary::-webkit-details-marker{display:none}
+.pipe-fig details summary::after{content:"+";font-size:16px;line-height:1;color:var(--ink)}
+.pipe-fig details[open] summary::after{content:"−"}
+.pipe-fig details p{font-size:13px;line-height:1.45;color:var(--ink-2);padding:0 0 12px}
+.pipe-fig details summary:hover{color:var(--accent)}
+.pipe-fig .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:800px){
+ .pipe-fig .pipe.five{grid-template-columns:1fr;gap:24px}
+ .pipe-fig .pipe-main,.pipe-fig .pipe-n.in .pipe-main,.pipe-fig .pipe-n.out .pipe-main{min-height:auto}
+ .pipe-fig .pipe-n:not(:last-child)::after{top:auto;bottom:-20px;left:24px;right:auto;width:1px;height:15px}
+ .pipe-fig .pipe-n:not(:last-child)::before{top:auto;bottom:-20px;left:20px;right:auto;transform:rotate(135deg)}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -246,17 +271,33 @@
           <h3>I built tools that collected the audit data, removed the duplicates, and turned what was left into actionable insights.</h3>
           <p>To run the audit at scale and make sense of the results, I built reusable applications for audit collection, deduplication, and analytics.</p>
         </div>
-        <figure class="fig dg pipe-fig" data-fig="Fig. 2">
-          <div class="pipe five" role="list" aria-label="Audit pipeline">
-            <div class="pipe-n in" role="listitem"><span class="num">Input</span><b>URLs</b><span class="pd">The list of pages to test</span></div>
-            <div class="pipe-n" role="listitem"><span class="num">01</span><b>Audit</b><span class="pd">Turns URLs into structured findings</span></div>
-            <div class="pipe-n" role="listitem"><span class="num">02</span><b>Deduplicate</b><span class="pd">Collapses occurrences into root causes: a component failing on 100 pages becomes one systemic issue, not 100 tickets</span></div>
-            <div class="pipe-n" role="listitem"><span class="num">03</span><b>Analyze</b><span class="pd">Makes the dataset queryable</span></div>
-            <div class="pipe-n out" role="listitem"><span class="num">Output</span><b>Insights</b><span class="pd">Where the most problems were and what they connected to</span></div>
-          </div>
-          <div class="pipe-expl"><details><summary><span>Read more<em class="mn"> · Audit app</em></span></summary><p>I built an app that runs an accessibility audit on any public-facing URL and returns a report, and can run many URLs at once. It's built on pa11y, an open-source testing tool, with Puppeteer.</p></details><details><summary><span>Read more<em class="mn"> · Deduplicator</em></span></summary><p>The audits produced many duplicate results, so I worked out how to find and remove them reliably every time, and showed each step clearly so it was obvious no data was being deleted. A component failing on 100 pages became one issue instead of 100 tickets.</p></details><details><summary><span>Read more<em class="mn"> · Analytics</em></span></summary><p>An analytics portal then pulled user stories and numbers out of the data, turning raw, highly technical results into something a person could read, without losing the issues underneath that still needed to be fixed.</p></details></div>
-          <figcaption><span class="num">Fig. 2</span><span><b>The audit pipeline.</b> Reusable tools between a list of URLs and the finding that shaped the remediation strategy.</span></figcaption>
-        </figure>
+        <figure class="fig dg pipe-fig" data-fig="Fig. 2"><div class="pipe five" role="list" aria-label="Audit pipeline">
+<div class="pipe-n in" role="listitem"><div class="pipe-main">
+<span class="num">Input</span><b>URLs</b><span class="pd">The list of pages to test</span>
+</div></div>
+<div class="pipe-n" role="listitem">
+<div class="pipe-main">
+<span class="num">01</span><b>Audit</b><span class="pd">Turns URLs into structured findings</span>
+</div>
+<details><summary><span>Read more</span><span class="sr-only"> about the audit app</span></summary><p>I built an app that runs an accessibility audit on any public-facing URL and returns a report, and can run many URLs at once. It's built on pa11y, an open-source testing tool, with Puppeteer.</p></details>
+</div>
+<div class="pipe-n" role="listitem">
+<div class="pipe-main">
+<span class="num">02</span><b>Deduplicate</b><span class="pd">Removes redundant findings at a chosen level of detail</span>
+</div>
+<details><summary><span>Read more</span><span class="sr-only"> about the deduplicator</span></summary><p>I built adjustable deduplication, from removing exact duplicates to grouping findings by shared component. For the audit, I retained separate affected elements across pages while removing redundant reports of the same issue. I showed each step clearly so users could understand what the process was doing to the data.</p></details>
+</div>
+<div class="pipe-n" role="listitem">
+<div class="pipe-main">
+<span class="num">03</span><b>Analyze</b><span class="pd">Makes the dataset queryable</span>
+</div>
+<details><summary><span>Read more</span><span class="sr-only"> about analytics</span></summary><p>An analytics portal then pulled user stories and numbers out of the data, turning raw, highly technical results into something a person could read, without losing the issues underneath that still needed to be fixed.</p></details>
+</div>
+<div class="pipe-n out" role="listitem"><div class="pipe-main">
+<span class="num">Output</span><b>Insights</b><span class="pd">Where the most problems were and what they connected to</span>
+</div></div>
+</div>
+<figcaption><span class="num">Fig. 2</span><span><b>The audit pipeline.</b> Reusable tools between a list of URLs and the finding that shaped the remediation strategy.</span></figcaption></figure>
         <div class="card card-wide">
 <figure class="fig dg viz" data-fig="Fig. 3">
           <p class="key card-eyebrow">Quick note on deduplicating</p>
