@@ -34,7 +34,7 @@
 .impact-top .tl-text{font-size:16px;line-height:1.6;font-weight:400;letter-spacing:normal;max-width:64ch}
 .impact-top .tl-row.impact .tl-text span{display:block;margin-top:.4em}
 
-.impact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:2px}
+.impact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:2px}
 .impact-item{min-width:0}.impact-item+.impact-item{border-left:1px solid var(--rule);padding-left:20px}
 .impact-item h3{font-size:17px;font-weight:600;line-height:1.6;letter-spacing:normal;margin:0 0 6px}
 .impact-item p{font-size:16px;line-height:1.6;color:var(--ink);margin:0}
@@ -347,6 +347,8 @@
 .caro{min-width:0}.caro-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.caro-track::-webkit-scrollbar{display:none}.caro-track img{flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;align-self:flex-start}.caro-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:12px;font-size:14px}.caro-nav button{font:inherit;min-height:44px;padding:0 18px;background:none;color:var(--ink,#000);border:1px solid var(--ink,#000);cursor:pointer}
 </style>
 <style>.examples{grid-column:1/-1;margin-top:32px}.examples table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;margin-top:12px}.examples th,.examples td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}.examples th{font-weight:600}.examples td b{display:block;font-weight:600}.examples td span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:4px}.examples td:nth-child(1){width:36%}.examples td:nth-child(2){width:15%;white-space:nowrap}.examples code{display:block;font:12px/1.6 var(--mono);background:color-mix(in srgb,var(--ink) 5%,var(--paper));padding:6px 8px;margin-top:8px;overflow-wrap:anywhere}@media(max-width:600px){.examples thead{display:none}.examples tr,.examples td{display:block;width:auto!important}.examples tr{border-bottom:1px solid var(--rule);padding:12px 0}.examples td{border:0;padding:4px 0}}</style>
+<style>@media(min-width:741px){.impact-grid .impact-item:nth-child(odd){border-left:0;padding-left:0}}
+.caro-track .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;align-self:flex-start}.slide p{margin:12px 0 0;font-size:15px;line-height:1.5}</style>
 </head>
 <body>
 
@@ -374,7 +376,7 @@
 
   <dl class="meta-strip grid">
     <div><dt class="key">Client</dt><dd>Sound Transit</dd></div>
-    <div><dt class="key">Role</dt><dd>Accessibility Lead</dd></div>
+    <div><dt class="key">Role</dt><dd>Product Designer, Accessibility Lead</dd></div>
     <div><dt class="key">Timeline</dt><dd>9 months, 2025</dd></div>
     <div><dt class="key">Team</dt><dd>Sophia (Project Manager), Nora (Subject Matter Expert), Elani (Business Strategy), Delaney (Junior Consultant)</dd></div>
   </dl>
@@ -400,8 +402,9 @@
     <div class="tl-row"><p class="key">Context</p><p class="tl-text">A 2024 Department of Justice rule required government websites like Sound Transit's to meet WCAG 2.1 Level AA, the accessibility standard we tested against.</p></div>
     <div class="tl-row impact"><p class="key">Impact</p><div class="impact-grid">
       <div class="impact-item"><h3>Documented good-faith efforts</h3><p>Sound Transit gained documented evidence of its efforts to meet accessibility requirements.</p></div>
-      <div class="impact-item"><h3>6 to 9 months</h3><p>The client extended the engagement by three months.</p></div>
+      <div class="impact-item"><h3>Extended from 6 to 9 months</h3><p>The client extended the engagement by three months.</p></div>
       <div class="impact-item"><h3>Accessibility testing in CI</h3><p>Engineers incorporated accessibility testing into their continuous integration process.</p></div>
+      <div class="impact-item"><h3>Fixes shipped</h3><p>The line pages, homepage, navigation and screen reader issues got fixed. Keyboard users can now reach Schedule.</p></div>
     </div></div>
   </section>
 
@@ -409,7 +412,8 @@
         <div class="sec-label"><span class="num">01</span><h2>The Need</h2></div>
         <div class="prose">
           <h3>Thousands of stalled tickets on a 7,000+ page site. The client needed a way to finish, not another list.</h3>
-          <p>As the Seattle area's public transportation agency, Sound Transit needed to bring its website up to compliance. An earlier accessibility audit had produced thousands of Jira tickets, too many to clear, and the program stalled. My goal was developing a plan they could actually work through. Auditing a site this size normally takes a much larger team. I did it with a small one by treating the audit as a data problem.</p>
+          <p>As the Seattle area's public transportation agency, Sound Transit needed to bring its website up to compliance. An earlier accessibility audit had produced thousands of Jira tickets, too many to clear, and the program stalled. My goal was a plan they could actually work through. Auditing a site this size normally takes a much larger team. I did it with a small one by treating the audit as a data problem.</p>
+          <p>I grew up riding the New York City subway, so I know firsthand that transit is an equalizer. When my sister broke her foot, she hobbled to the station only to find the elevators were out, and she couldn't get to school for about a week. Everyone relies on knowing when trains aren't working, and it isn't fair when people with disabilities can't get that information the same way everyone else does.</p>
         </div>
       </section>
 
@@ -417,7 +421,7 @@
         <div class="sec-label"><span class="num">02</span><h2>Scoping</h2></div>
         <div class="prose">
           <h3>I recognized that the website was built from a small set of shared parts, so I scoped around that.</h3>
-          <p>Sound Transit's earlier audit treated every issue as unique, which is how they ended up with so many tickets: one broken component shows up as hundreds of separate issues. Knowing that, I chose to audit the 160 highest-traffic pages, where rider impact concentrated, and the 29 shared templates, which show how the site was built.</p>
+          <p>Sound Transit's earlier audit treated every issue as unique, which is how they ended up with so many tickets: one broken component shows up as hundreds of separate issues. Knowing that, I chose to audit the 160 highest-traffic pages, where rider impact concentrated, and the 29 shared templates, which show how the site was built. I ran my own auditing tool on those 160 pages.</p>
           <p>The client had to agree to a sample instead of a full audit, so I walked them through the reasoning. I built the sample on four things:</p>
           <ul class="pts">
             <li><b>Research:</b> WebAIM's sampling guidance and the W3C's WCAG-EM</li>
@@ -473,11 +477,11 @@
 <figcaption><span class="num">Fig. 2</span><span><b>The audit pipeline.</b> Reusable tools between a list of URLs and the finding that shaped the remediation strategy.</span></figcaption></figure>
         <figure class="fig dg deliv" data-fig="Fig. 3">
           <div class="slots"><div class="caro" role="region" aria-roledescription="carousel" aria-label="Screens from the audit tools"><div class="caro-track" tabindex="0">
-            <img src="images/st-auditor-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Accessibility Auditor: a box of page addresses, a Run audit button locked while an audit is running with 3 of 7 addresses done, and a history of titled scans, each marked finished, in progress or failed, with JSON, CSV and text downloads for finished ones.">
-            <img src="images/st-dedup-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Accessibility Deduplicator with sample data: upload and export buttons, total reduction 51%, 546 errors before and 269 after, with a scrolling table of counts by page.">
-            <img src="images/st-explorer-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Audit Explorer: filters, a sample AIM score of 6.2 out of 10, sample severity percentages, a recommendation to fix route page tabs first, then shared components (about 80%), templates (16%) and isolated issues (about 4%), and a table of the top ten issues with WCAG criterion, pages and instances.">
-            <img src="images/st-shared-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Audit Explorer, Shared components, with sample data: a scrolling grid of component cards such as site header, header menu button, icon component, page layout, sidebar and search and trip forms, each with where it appears, its issues with WCAG criteria and a fix.">
-            <img src="images/st-stories-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Audit Explorer showing five sample user stories, for screen reader, voice control, low vision and keyboard users, each with its WCAG criterion and when it is done.">
+            <div class="slide"><img src="images/st-auditor-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Accessibility Auditor: a box of page addresses, a Run audit button locked while an audit is running with 3 of 7 addresses done, and a history of titled scans, each marked finished, in progress or failed, with JSON, CSV and text downloads for finished ones."><p><b>I built the auditor to check every tab.</b> One page can hold several tabs, like arrivals and alerts. The auditor finds them, tests each one and reports its issues separately, so you know which tab to fix.</p><p><b>I added an audit lock</b> to stop orphaned headless Chrome instances from piling up.</p></div>
+            <div class="slide"><img src="images/st-dedup-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Accessibility Deduplicator with sample data: upload and export buttons, total reduction 50%, 1,210 errors before and 605 after, with a scrolling table of counts by page."><p><b>I kept my tools in tables on purpose.</b> The deliverable was going to be a spreadsheet, and I didn't want to obscure the findings.</p></div>
+            <div class="slide"><img src="images/st-explorer-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Audit Explorer: filters, a sample AIM score of 6.2 out of 10, sample severity percentages, a recommendation to fix route page tabs first, then shared components (about 80%), templates (16%) and isolated issues (about 4%), and a table of the top ten issues with WCAG criterion, pages and instances."><p><b>I built Audit Explorer to show what to fix first.</b> It ranks the top issues and filters by page, severity or rule. I used its AIM score to update the client every week.</p></div>
+            <div class="slide"><img src="images/st-shared-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Audit Explorer, Shared components, with sample data: a scrolling grid of component cards such as site header, header menu button, icon component, page layout, sidebar and search and trip forms, each with where it appears, its issues with WCAG criteria and a fix."><p><b>I grouped issues by shared component,</b> so engineers could fix a problem once instead of page by page. One broken part can show up all over the site, so each card shows where it appears, what's wrong and how to fix it.</p></div>
+            <div class="slide"><img src="images/st-stories-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Audit Explorer showing five sample user stories, for screen reader, voice control, low vision and keyboard users, each with its WCAG criterion and when it is done."><p><b>I turned findings into user stories so developers could understand them.</b> Each one shows who gets stuck, such as someone using a screen reader or a keyboard, which WCAG rule it breaks and when the fix is done.</p></div>
           </div><div class="caro-nav"><button type="button" data-d="-1">Previous</button><span aria-live="polite">1 of 5</span><button type="button" data-d="1">Next</button></div></div></div>
           <figcaption><span class="num">Fig. 3</span><span><b>The tools.</b> Recreated screens with sample data.</span></figcaption>
         </figure>
@@ -532,8 +536,8 @@
         </figure>
         -->
         <div class="card card-wide">
-          <p class="key card-eyebrow">Quick note on manual testing</p>
-          <h3>Pairing automated tools with manual testing caught issues the scans missed.</h3>
+          <p class="key card-eyebrow">Manual testing</p>
+          <h3>Manual testing caught a tab bug that kept keyboard users from the schedule.</h3>
           <p>Automated scans can't catch everything, so I automated the routine checks, defined clear testing protocols, and taught a junior consultant on the team to do manual testing and use a screen reader. I also tested manually, with VoiceOver and a keyboard. The tabs on route pages are one example: the pages passed automated scans, but for keyboard or screen reader users, activating a tab refreshed the page, so users couldn't get to Schedule.</p>
           <figure class="fig dg viz" data-fig="Fig. 5">
   <div class="mt-comparison">
@@ -546,7 +550,7 @@
         <div class="mt-content">Overview content</div>
       </div>
       <p class="mt-scan-note">The scan finds no problem.</p>
-      <div class="mt-result"><b>Misses key bug</b><p>Users still can't get to the Schedule tab.</p></div>
+      <div class="mt-result"><b>Misses key bug</b></div>
     </div>
     <div class="mt-panel mt-manual">
       <p class="key">Keyboard navigation</p>
@@ -584,7 +588,7 @@
         <div class="sec-label"><span class="num">04</span><h2>The Findings</h2></div>
         <div class="prose">
           <h3>Analysis showed that shared components alone accounted for about 80% of affected instances after duplicates were removed.</h3>
-          <p>Because each one propagates across so many pages, a much smaller number of fixes would resolve the majority of issues. The analysis made two things clear: the fixes with the most reach were in the shared components, and most errors showed up on one type of page, the route pages where riders check schedules and arrivals. Instead of thousands of tickets, I was now able to begin formulating a plan Sound Transit could actually effect.</p>
+          <p>Because each one propagates across so many pages, a much smaller number of fixes would resolve the majority of issues. The analysis made two things clear: the fixes with the most reach were in the shared components, and most errors showed up on one type of page, the route pages where riders check schedules and arrivals. Instead of thousands of tickets, I was now able to begin formulating a plan Sound Transit could actually carry out.</p>
           <p>Because I audited the template pages, I could compare results across all of them. An issue that appeared exactly the same across different templates pointed to a shared component. One that stayed within a single template pointed to the template itself.</p>
         </div>
               <figure class="findings-figure"><p class="key">Every 100 distinct affected instances · approximate</p>
@@ -607,7 +611,7 @@
 </div>
 <figcaption class="figcaption"><span class="num">Fig. 6</span><span><b>Where the findings originated.</b> Redundant reports were removed, but distinct affected elements and occurrences across pages were retained. The plan follows the same order: shared components, then templates, then isolated issues.</span></figcaption></figure>
       <figure class="fig dg examples">
-          <p class="key">What they had to fix · tested against WCAG 2.1 AA · sample findings from our scans</p>
+          <p class="key">What they had to fix · tested against WCAG 2.1 AA · sample findings from scans and manual testing</p>
           <table>
             <thead><tr><th scope="col">Problem</th><th scope="col">Reach</th><th scope="col">How to fix it</th></tr></thead>
             <tbody>
@@ -702,12 +706,6 @@
   </div>
   <figcaption><span class="num">Fig. 9</span><span><b>Training.</b> From running one audit to building testing into how they build.</span></figcaption>
 </figure>
-      </section>
-
-
-
-      <section class="sec" id="note">
-        <div class="prose"><p>I grew up riding the New York City subway, so I know firsthand that transit is an equalizer. When my sister broke her foot, she hobbled to the station only to find the elevators were out, and she couldn't get to school for about a week. Everyone relies on knowing when trains aren't working, and it isn't fair when people with disabilities can't get that information the same way everyone else does.</p></div>
       </section>
 
     </div>
