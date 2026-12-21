@@ -257,6 +257,76 @@
 .cascade .reach .pages i, .cascade .low .reach .pages i {
   background: var(--ink);
 }
+
+/* Fig. 3 deduplication levels (saved version from Commonplace) */
+.dd-card{margin:0;padding:24px 30px 30px;background:#E9E9E5;border-left:6px solid var(--accent)}
+.dd-key{font:400 11.5px/1.4 var(--mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px}
+.dd-card h3{font-size:19px;line-height:1.25;font-weight:600;margin:0 0 24px;max-width:none}
+.dd-figure{margin:0}
+.dd-intro{max-width:72ch;margin:-12px 0 24px;color:var(--ink-2);font-size:15px;line-height:1.5}
+.dd-options{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);gap:8px;align-items:start}
+.dd-option{min-width:0;border-top:1px solid var(--ink);padding:12px 0 0}
+.dd-option.selected{border-top:3px solid var(--accent);padding-top:10px}
+.dd-option .dd-key{margin-bottom:7px}
+.dd-option.selected .dd-key{color:var(--accent)}
+.dd-option .dd-count{display:flex;align-items:baseline;gap:9px;margin:0 0 12px;min-height:48px}
+.dd-option .dd-count strong{font-size:44px;font-weight:500;line-height:1;letter-spacing:-.035em}
+.dd-option.selected .dd-count strong{color:var(--accent)}
+.dd-option .dd-count span{font-size:15px;line-height:1.25;font-weight:600}
+.dd-option-note{font-size:13px;line-height:1.4;color:var(--ink-2);margin:0 0 14px;min-height:39px}
+.dd-example-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:7px 9px;background:var(--paper);border:1px solid var(--rule);margin-bottom:6px}
+.dd-row-label{font-size:14px;font-weight:600;line-height:1.2}
+.dd-row-label small{display:block;font-size:12px;font-weight:400;color:var(--ink-2);margin-top:3px}
+.dd-report-marks{display:flex;align-items:center;gap:4px;flex:none}
+.dd-report-mark{display:block;width:13px;height:13px;background:var(--accent)}
+.dd-consolidated{display:flex;align-items:flex-start;gap:9px;padding:14px 10px;background:var(--paper);border:1px solid var(--rule);min-height:70px}
+.dd-consolidated .dd-report-mark{margin-top:3px;flex:none}
+.dd-consolidated .dd-row-label small{line-height:1.35}
+.dd-step-arrow{padding-top:106px;text-align:center;font-size:25px;line-height:1;color:var(--ink)}
+.dd-legend-note{font-size:12.5px;color:var(--ink-2);margin:14px 0 0}
+.dd-conclusion{margin:18px 0 18px;font-size:15px;line-height:1.45;max-width:80ch}
+.dd-caption{display:flex;gap:22px;margin-top:12px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.dd-caption .dd-fig{font:500 12px/1.4 var(--mono);color:var(--accent);flex:none}
+.dd-caption b{color:var(--ink)}
+.ar{display:block;position:relative;width:24px;height:1px;background:var(--ink);margin:0 auto}
+.ar::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-right:1px solid var(--ink);border-top:1px solid var(--ink);transform:rotate(45deg)}
+.reach .fan::after{width:7px;height:7px}
+.prose ul.pts{list-style:none;margin:10px 0 0;padding-left:0;max-width:64ch}
+.prose ul.pts li{line-height:1.6}
+.prose p.after-pts{margin-top:14px}
+/* Fig. 4 (saved diagram layout) */
+.mt-comparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.06fr);gap:24px;align-items:stretch}
+.mt-panel{min-width:0;padding:16px;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.mt-panel .key{color:var(--ink-2);margin:0 0 8px}
+.mt-comparison h4{margin:0}
+.mt-panel .mt-heading{font-size:20px;font-weight:600;line-height:1.2;margin:0 0 16px;letter-spacing:-.015em}
+.mt-panel.mt-manual .mt-heading{margin:0 0 8px}
+.mt-window{border:1px solid var(--rule);min-width:0;padding:12px 10px 10px;background:var(--paper)}
+.mt-window .mt-window-title{font-size:12px;color:var(--ink-2);line-height:1.2;margin-bottom:12px}
+.mt-tabs{display:flex;align-items:stretch;gap:5px;border-bottom:1px solid var(--rule)}
+.mt-tab{font-size:13px;line-height:1.25;padding:6px 7px 7px;position:relative;min-width:0;white-space:nowrap;color:var(--ink-2);border-bottom:2px solid transparent}
+.mt-tab.mt-selected{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.mt-tab.mt-focused{outline:2px solid var(--accent);outline-offset:0;z-index:1}
+.mt-window .mt-content{padding:12px 0 2px;font-size:12px;color:var(--ink-2)}
+.mt-state{min-width:0}
+.mt-state-label{font-size:12px;line-height:1.4;font-weight:600;margin:0 0 6px;color:var(--ink)}
+.mt-state-label .mt-focus-label{color:var(--accent)}
+.mt-flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:16px}
+.mt-flow-arrow{align-self:center}
+.mt-trigger{margin:0 0 8px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.mt-trigger kbd{font:500 11.5px/1.2 var(--mono);border:1px solid var(--ink-3);padding:2px 5px;margin-right:4px}
+.mt-scan-note{margin:8px 0 16px;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.mt-panel .mt-result{border-top:1px solid var(--rule);margin-top:auto;padding-top:12px}
+.mt-result b{display:block;font-size:18px;line-height:1.25;margin:0 0 5px;font-weight:600}
+.mt-result p{font-size:14px;line-height:1.45;color:var(--ink-2);margin:0}
+.mt-manual .mt-result b{color:var(--accent)}
+.mt-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;line-height:1.4;color:var(--ink-2)}
+.mt-legend span{display:flex;align-items:center;gap:6px}
+.mt-legend .mt-outline{width:14px;height:12px;border:2px solid var(--accent);display:inline-block}
+.mt-legend .mt-underline{width:14px;height:12px;border-bottom:2px solid var(--ink);display:inline-block}
+@media(max-width:860px){.mt-comparison{grid-template-columns:1fr;gap:16px}.mt-panel{padding:14px}}
+@media(max-width:480px){.mt-flow{grid-template-columns:1fr;gap:10px}.mt-flow-arrow{transform:rotate(90deg)}}
+@media(max-width:760px){.dd-options{grid-template-columns:1fr;gap:14px}.dd-step-arrow{padding:0;transform:rotate(90deg)}.dd-option-note{min-height:0}.dd-option .dd-count{min-height:0}.dd-example-row{max-width:100%}.dd-card{padding:22px 20px}.dd-consolidated{min-height:0}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -288,7 +358,7 @@
     <div><dt class="key">Client</dt><dd>Sound Transit</dd></div>
     <div><dt class="key">Role</dt><dd>Accessibility Lead</dd></div>
     <div><dt class="key">Timeline</dt><dd>9 months, 2025</dd></div>
-    <div><dt class="key">Team</dt><dd>Sophia (Project Manager), Nora (Web Accessibility Advisor), Elani (Business Strategy), Delaney (Junior Consultant)</dd></div>
+    <div><dt class="key">Team</dt><dd>Sophia (Project Manager), Nora (Subject Matter Expert), Elani (Business Strategy), Delaney (Junior Consultant)</dd></div>
   </dl>
 
   <div class="cs-body grid">
@@ -320,8 +390,8 @@
       <section class="sec" id="need">
         <div class="sec-label"><span class="num">01</span><h2>The Need</h2></div>
         <div class="prose">
-          <h3>The client needed an updated audit and a plan for acting on it.</h3>
-          <p>As the Seattle area's public transportation agency, Sound Transit needed to bring its website up to compliance. An earlier accessibility audit had produced thousands of Jira tickets, too many to clear, and the program stalled. My goal was developing a plan they could actually work through.</p>
+          <h3>Thousands of stalled tickets on a 7,000+ page site. The client needed a way to finish, not another list.</h3>
+          <p>As the Seattle area's public transportation agency, Sound Transit needed to bring its website up to compliance. An earlier accessibility audit had produced thousands of Jira tickets, too many to clear, and the program stalled. My goal was developing a plan they could actually work through. Auditing a site this size normally takes a much larger team. I did it with a small one by treating the audit as a data problem.</p>
         </div>
       </section>
 
@@ -330,11 +400,18 @@
         <div class="prose">
           <h3>I recognized that a 7,000+ page site was built from a small set of shared parts, so I scoped around that.</h3>
           <p>Sound Transit's earlier audit treated every issue as unique, which is how they ended up with so many tickets: one broken component shows up as hundreds of separate issues. Knowing that, I chose to audit the 160 highest-traffic pages, where rider impact concentrated, and the 29 shared templates, which show how the site was built.</p>
+          <p>The client had to agree to a sample instead of a full audit, so I walked them through the reasoning. I built the sample on four things:</p>
+          <ul class="pts">
+            <li><b>Research:</b> WebAIM's sampling guidance and the W3C's WCAG-EM</li>
+            <li><b>Architecture:</b> I checked my read of the site with the engineering lead and confirmed the 29 templates with the client</li>
+            <li><b>Traffic:</b> the most-used pages were about schedules, arrivals, and delays</li>
+            <li><b>Trade-off:</b> I skipped randomly selected pages because resources were limited, and judged the sample already covered the site's structure</li>
+          </ul>
         </div>
         <figure class="diagram fig" data-fig="Fig. 1">
                     <div class="scope">
-            <div class="from"><span class="big">7,000+</span><span class="lbl">Pages, audited one by one</span></div>
-            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M2 12H22M14 4L22 12L14 20"/></svg></div>
+            <div class="from"><span class="big">7,000+</span><span class="lbl">Every page, audited one by one</span></div>
+            <div class="arrow" aria-hidden="true"><span class="ar"></span></div>
             <div class="to"><span class="big">160</span><span class="lbl">Highest-traffic pages — where rider impact concentrated</span></div>
             <div class="arrow plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt"><path d="M2 12H22M12 2V22"/></svg></div>
             <div class="to"><span class="big">29</span><span class="lbl">Shared templates — the structural layer generating the rest of the site</span></div>
@@ -346,8 +423,8 @@
       <section class="sec" id="tools">
         <div class="sec-label"><span class="num">03</span><h2>The Tools</h2></div>
         <div class="prose">
-          <h3>I built tools that collected the audit data, removed the duplicates, and turned what was left into actionable insights.</h3>
-          <p>To run the audit at scale and make sense of the results, I built reusable applications for audit collection, deduplication, and analytics.</p>
+          <h3>I designed how the data flowed, then built the tools to run it.</h3>
+          <p>To run the audit at scale and make sense of the results, I built reusable applications for audit collection, deduplication, and analytics. Together they ran the audit across 160 pages and 29 templates, cut the total number of reported errors by about 50% by normalizing and deduplicating the findings, and turned what was left into a dataset I could filter, query, and report on every week. I built the tools for my own audit work, and the analytics portal also helped my coworkers.</p>
         </div>
         <figure class="fig dg pipe-fig" data-fig="Fig. 2"><div class="pipe five" role="list" aria-label="Audit pipeline">
 <div class="pipe-n in" role="listitem"><div class="pipe-main">
@@ -357,36 +434,61 @@
 <div class="pipe-main">
 <span class="num">01</span><b>Audit</b><span class="pd">Turns URLs into structured findings</span>
 </div>
-<details><summary><span>Read more</span><span class="sr-only"> about the audit app</span></summary><p>I built an app that runs an accessibility audit on any public-facing URL and returns a report, and can run many URLs at once. It's built on pa11y, an open-source testing tool, with Puppeteer.</p></details>
+<details><summary><span>Read more</span><span class="sr-only"> about the audit app</span></summary><p>I built an app that runs an accessibility audit on any public-facing URL and returns a report, and can run many URLs at once. It's built on pa11y, an open-source testing tool, with Puppeteer. Reports come back as JSON, CSV, and plain text. It audits every tab on a page and adds custom keyboard tests to the pa11y scan.</p></details>
 </div>
 <div class="pipe-n" role="listitem">
 <div class="pipe-main">
 <span class="num">02</span><b>Deduplicate</b><span class="pd">Removes redundant findings at a chosen level of detail</span>
 </div>
-<details><summary><span>Read more</span><span class="sr-only"> about the deduplicator</span></summary><p>I built adjustable deduplication, from removing exact duplicates to grouping findings by shared component. For the audit, I retained separate affected elements across pages while removing redundant reports of the same issue. I showed each step clearly so users could understand what the process was doing to the data.</p></details>
+<details><summary><span>Read more</span><span class="sr-only"> about the deduplicator</span></summary><p>I built adjustable deduplication, from removing exact duplicates to grouping findings by shared component. For the audit, I retained separate affected elements across pages while removing redundant reports of the same issue. I showed each step clearly so users could understand what the process was doing to the data. Upload the auditor's report and it returns a table by page. Each row shows the error count before and after normalizing and deduplicating, so you can see which pages had the most issues and how much each one dropped. A percent at the top shows the total reduction. It also maps each finding to its WCAG success criterion.</p></details>
 </div>
 <div class="pipe-n" role="listitem">
 <div class="pipe-main">
 <span class="num">03</span><b>Analyze</b><span class="pd">Makes the dataset queryable</span>
 </div>
-<details><summary><span>Read more</span><span class="sr-only"> about analytics</span></summary><p>An analytics portal then pulled user stories and numbers out of the data, turning raw, highly technical results into something a person could read, without losing the issues underneath that still needed to be fixed.</p></details>
+<details><summary><span>Read more</span><span class="sr-only"> about analytics</span></summary><p>An analytics portal then pulled user stories and numbers out of the data, turning raw, highly technical results into something a person could read, without losing the issues underneath that still needed to be fixed. In Audit Explorer, I could switch between one page and the whole dataset, filter by severity, rule, or URL. Its AIM score, based on WAVE's formula, let me update the client every week.</p></details>
 </div>
 <div class="pipe-n out" role="listitem"><div class="pipe-main">
 <span class="num">Output</span><b>Insights</b><span class="pd">Where the most problems were and what they connected to</span>
 </div></div>
 </div>
 <figcaption><span class="num">Fig. 2</span><span><b>The audit pipeline.</b> Reusable tools between a list of URLs and the finding that shaped the remediation strategy.</span></figcaption></figure>
-        <div class="card card-wide">
-<figure class="fig dg viz" data-fig="Fig. 3">
-          <p class="key card-eyebrow">Quick note on deduplicating</p>
-          <h3>Deduplicating means counting an issue once, however many pages it appears on.</h3>
-          <div class="f3pages" role="img" aria-label="Eight example pages. A red square in the same place on different pages is the same failing component."><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <p class="f3sum"><strong>Without</strong> deduplicating, there are <strong>14</strong> unique issues. <strong>With</strong> deduplicating, there are only <strong class="u">2</strong> shared issues.</p>
-          <p class="f3lead">The example above shows 8 pages. Each 4 by 5 grid represents one webpage.</p>
-          <p class="f3key"><i></i>A shared-component issue. Same place on the page means the same component.</p>
-          <figcaption><span class="num">Fig. 3</span><span><b>Deduplication, by example.</b> The same failing component on several pages, counted as one issue.</span></figcaption>
-        </figure>
-        </div>
+        <div class="dd-card card card-wide">
+<figure class="dd-figure" data-fig="Fig. 3" aria-labelledby="dd-title" aria-describedby="dd-description">
+<p class="dd-key">How I defined a duplicate</p>
+<h3 id="dd-title">Different levels of deduplication answer different questions.</h3>
+<p class="dd-intro">My tool let me adjust how findings were grouped, from removing exact duplicates to grouping issues by component.</p>
+<div class="dd-options" role="img" aria-label="Illustrative example: the same navigation error is reported twice on Page A, once on Page B, and twice on Page C, for five raw reports. Removing redundant reports leaves three distinct affected instances, one on each page. Optionally grouping by component yields one shared navigation issue affecting three pages. The middle level is the one used for the audit analysis.">
+<div class="dd-option">
+<p class="dd-key">Unprocessed results</p>
+<div class="dd-count"><strong>5</strong><span>Raw<br>reports</span></div>
+<p class="dd-option-note">Reports can repeat the same finding.</p>
+<div class="dd-example-row"><span class="dd-row-label">Page A<small>2 reports · same element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span><span class="dd-report-mark"></span></div></div>
+<div class="dd-example-row"><span class="dd-row-label">Page B<small>1 report</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span></div></div>
+<div class="dd-example-row"><span class="dd-row-label">Page C<small>2 reports · same element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span><span class="dd-report-mark"></span></div></div>
+</div>
+<div class="dd-step-arrow" aria-hidden="true"><span class="ar"></span></div>
+<div class="dd-option selected">
+<p class="dd-key">Used for this audit</p>
+<div class="dd-count"><strong>3</strong><span>Distinct affected<br>instances</span></div>
+<p class="dd-option-note">Remove redundant reports; keep occurrences on each page.</p>
+<div class="dd-example-row"><span class="dd-row-label">Page A<small>1 affected element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span></div></div>
+<div class="dd-example-row"><span class="dd-row-label">Page B<small>1 affected element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span></div></div>
+<div class="dd-example-row"><span class="dd-row-label">Page C<small>1 affected element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span></div></div>
+</div>
+<div class="dd-step-arrow" aria-hidden="true"><span class="ar"></span></div>
+<div class="dd-option">
+<p class="dd-key">Optional component grouping</p>
+<div class="dd-count"><strong>1</strong><span>Underlying<br>component issue</span></div>
+<p class="dd-option-note">Group matching issues by shared component.</p>
+<div class="dd-consolidated"><span class="dd-report-mark" aria-hidden="true"></span><span class="dd-row-label">Navigation issue<small>3 affected elements across 3 pages</small></span></div>
+</div>
+</div>
+<p class="dd-legend-note">Illustrative example: the same navigation issue on three pages. Counts are not audit data.</p>
+<p class="dd-conclusion" id="dd-description">For this audit, I removed repeated reports of the same issue on the same element, but kept every separate element and every page it appeared on. That let me see how widely each issue spread across the site.</p>
+<figcaption class="dd-caption"><span class="dd-fig">Fig. 3</span><span><b>Deduplication granularity.</b> I kept distinct affected instances for analysis and could group by component to identify underlying fixes.</span></figcaption>
+</figure>
+</div>
         <!-- IMAGE PLACEHOLDERS (hidden until the real images exist):
         <figure class="fig span-a" data-fig="Fig. 4">
           <div class="pending"><span class="key">Image pending — the audit tool and a report</span></div>
@@ -406,10 +508,45 @@
           <h3>Pairing automated tools with manual testing caught issues the scans missed.</h3>
           <p>Automated scans can't catch everything, so I automated the routine checks, defined clear testing protocols, and taught a junior consultant on the team to do manual testing and use a screen reader. The tabs on route pages are one example: the pages passed automated scans, but for keyboard or screen reader users, activating a tab refreshed the page, so users couldn't get to Schedule.</p>
           <figure class="fig dg viz" data-fig="Fig. 4">
-          <div class="compare" role="img" aria-label="The route page tabs passed the automated scan, but keyboard and screen reader users couldn't get to Schedule">
-            <div class="compare-card"><span class="key">Automatic scan passes</span><div class="compare-tabs"><span class="on"></span><span></span><span></span></div><div class="compare-result">Misses key bug</div><p class="viz-note">Users can get to the Schedule tab</p></div>
-            <div class="compare-card bad"><span class="key">Keyboard navigation fails</span><div class="compare-tabs"><span></span><span class="on"></span><span></span></div><div class="compare-result">Catches key bug</div><p class="viz-note">Users can't get to the Schedule tab</p></div>
+  <div class="mt-comparison" role="img" aria-label="Automatic scan passes, but misses the bug. Manual keyboard test: focus moves to Schedule, but pressing Enter refreshes the route page, so users can't get to the Schedule tab.">
+    <div class="mt-panel mt-auto">
+      <p class="key">Automatic scan</p>
+      <h4 class="mt-heading">Passes</h4>
+      <div class="mt-window">
+        <div class="mt-window-title">Route page</div>
+        <div class="mt-tabs"><span class="mt-tab mt-selected">Overview</span><span class="mt-tab">Schedule</span></div>
+        <div class="mt-content">Overview content</div>
+      </div>
+      <p class="mt-scan-note">The scan finds no problem.</p>
+      <div class="mt-result"><b>Misses key bug</b><p>Users still can't get to the Schedule tab.</p></div>
+    </div>
+    <div class="mt-panel mt-manual">
+      <p class="key">Keyboard navigation</p>
+      <h4 class="mt-heading">Fails</h4>
+      <p class="mt-trigger">Press <kbd>Enter</kbd> on the Schedule tab</p>
+      <div class="mt-flow">
+        <div class="mt-state">
+          <p class="mt-state-label">Before · <span class="mt-focus-label">Schedule focused</span></p>
+          <div class="mt-window">
+            <div class="mt-window-title">Route page</div>
+            <div class="mt-tabs"><span class="mt-tab mt-selected">Overview</span><span class="mt-tab mt-focused">Schedule</span></div>
+            <div class="mt-content">Overview content</div>
           </div>
+        </div>
+        <div class="mt-flow-arrow" aria-hidden="true"><span class="ar"></span></div>
+        <div class="mt-state">
+          <p class="mt-state-label">After · Page refreshes</p>
+          <div class="mt-window">
+            <div class="mt-window-title">Route page</div>
+            <div class="mt-tabs"><span class="mt-tab mt-selected">Overview</span><span class="mt-tab">Schedule</span></div>
+            <div class="mt-content">Overview content</div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-result"><b>Catches key bug</b><p>Users can't get to the Schedule tab.</p></div>
+    </div>
+  </div>
+  <div class="mt-legend"><span><i class="mt-outline"></i>Keyboard focus</span><span><i class="mt-underline"></i>Selected tab</span><span>Schematic interface</span></div>
           <figcaption><span class="num">Fig. 4</span><span><b>JavaScript tabs on route pages.</b> The automated scan passed the interaction, but testing with a keyboard showed users couldn't reach the Schedule tab.</span></figcaption>
         </figure>
         </div>
@@ -418,8 +555,8 @@
       <section class="sec" id="findings">
         <div class="sec-label"><span class="num">04</span><h2>The Findings</h2></div>
         <div class="prose">
-          <h3>Analysis showed that shared components alone accounted for about 80% of issues.</h3>
-          <p>Because each one propagates across so many pages, a much smaller number of fixes would resolve the majority of issues. Instead of thousands of tickets, I was now able to begin formulating a plan Sound Transit could actually effect.</p>
+          <h3>Analysis showed that shared components alone accounted for about 80% of affected instances after duplicates were removed.</h3>
+          <p>Because each one propagates across so many pages, a much smaller number of fixes would resolve the majority of issues. The analysis made the starting point clear: the fixes with the most reach were in the shared components, and most of the errors came from one page template, the route pages where riders check schedules and arrivals. Instead of thousands of tickets, I was now able to begin formulating a plan Sound Transit could actually effect.</p>
         </div>
               <figure class="findings-figure"><p class="key">Every 100 distinct affected instances · approximate</p>
 <div class="findings-chart" role="img" aria-label="Among distinct affected instances in the audited dataset, about 80 percent traced to shared components, 16 percent to page templates, and the remainder to isolated issues. Redundant reports were removed; separate affected elements and URLs were retained.">
@@ -446,7 +583,7 @@
         <div class="sec-label"><span class="num">05</span><h2>The Plan</h2></div>
         <div class="prose">
           <h3>So I wrote a three-phase plan: shared components first, then templates, then isolated issues.</h3>
-          <p>The data showed where a fix would spread furthest, so I built the plan around that. Phase 1 covers shared components, where a single fix resolves every page that uses the component. Phase 2 covers template pages, and Phase 3 covers the isolated issues. I placed Phase 3 last on purpose, since fixing isolated issues first would have recreated the pile of tickets that stalled the program.</p>
+          <p>The data showed where a fix would spread furthest, so I built the plan around that. Phase 1 covers shared components, where a single fix resolves every page that uses the component. Phase 2 covers template pages, and Phase 3 covers the isolated issues. I placed Phase 3 last on purpose, since fixing isolated issues first would have recreated the pile of tickets that stalled the program. That order was a default, not a rule: the tab issue on route pages came first because it affected so many riders.</p>
         </div>
         <figure class="fig dg cascade-fig" data-fig="Fig. 6">
           <ol class="cascade">
@@ -471,8 +608,9 @@
       <section class="sec" id="training">
         <div class="sec-label"><span class="num">06</span><h2>Training</h2></div>
         <div class="prose">
-          <h3>Then I showed them how to build accessibility testing into their development pipeline.</h3>
+          <h3>Then I convinced the engineers to build accessibility testing into their development pipeline.</h3>
           <p>After bringing the client and engineering teams around one approach, I trained their teams on running audits, from a single URL up to larger runs. Most of that training covered how to build accessibility testing into their development pipeline, so it becomes part of how they build.</p>
+          <p>Training was part of the contract, but convincing the engineers that testing mattered was not. Because I understood the findings at every level, from what a rider experiences to the markup behind it, I could explain them to non-technical management, lead engineers, and developers, adjusting how far I zoomed in for each.</p>
         </div>
               <figure class="fig dg viz training-maturity" data-fig="Fig. 7">
   <div class="training-phases">
