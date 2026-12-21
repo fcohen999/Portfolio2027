@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sound Transit case study page, working HTML</title>
-<meta name="claude:search" content="A portfolio case study page about an accessibility audit and remediation plan for a transit agency website. It has a headline, a role and team strip, six sections of text, box-and-arrow diagrams, square-grid visuals, and a tinted card about manual testing. Editorial look with a light background, dark text, and a red accent.">
 <link rel="stylesheet" href="system.css">
 <style>
 /* DRAFT components, still being designed and not final: card, squares, timeline, compare, staircase.
    viz-* classes are shared helpers for the square grids and the before/after rows. */
-/* preview only: the pipeline now has five boxes instead of six */
+/* five-box and three-box pipeline layouts */
 @media (min-width: 1181px) { .pipe.five { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (min-width: 1181px) { .pipe.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .pipe-n.in .big { font-size: 46px; line-height: 1; letter-spacing: -0.03em; font-weight: 500; }
@@ -34,6 +33,12 @@
 .impact-top .key{margin:0 0 6px}
 .impact-top .tl-text{font-size:16px;line-height:1.6;font-weight:400;letter-spacing:normal;max-width:64ch}
 .impact-top .tl-row.impact .tl-text span{display:block;margin-top:.4em}
+
+.impact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:2px}
+.impact-item{min-width:0}.impact-item+.impact-item{border-left:1px solid var(--rule);padding-left:20px}
+.impact-item h3{font-size:17px;font-weight:600;line-height:1.6;letter-spacing:normal;margin:0 0 6px}
+.impact-item p{font-size:16px;line-height:1.6;color:var(--ink);margin:0}
+@media(max-width:760px){.impact-grid{grid-template-columns:1fr;gap:15px}.impact-item+.impact-item{border-left:0;padding-left:0;padding-top:15px;border-top:1px solid var(--rule)}}
 @media (max-width:860px){.impact-top{margin-bottom:24px}}
 .f3sum{font-size:18px;line-height:1.45;margin:22px 0 0;max-width:64ch}
 .f3sum .u{color:var(--accent)}
@@ -148,8 +153,204 @@
 .note-manual{grid-column:1/-1;margin-top:var(--s5)}.note-manual .card-eyebrow{margin-bottom:8px}.note-manual h3{font-size:19px;line-height:1.25;font-weight:600;margin-bottom:10px;max-width:60ch}.note-manual p{max-width:64ch}.note-manual .viz{margin-top:var(--s3)}
 .card .viz{margin-top:18px;background:transparent;border-top:0;padding-top:0}
 .card > .viz:first-child{margin-top:0}
+
+/* Fig. 2 pipeline with per-card disclosures */
+.pipe-fig .pipe.five {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;align-items:start}
+.pipe-fig .pipe-n {padding:0;min-height:0;gap:0;display:block;overflow-wrap:anywhere}
+.pipe-fig .pipe-main{padding:12px;min-height:116px;display:flex;flex-direction:column;gap:7px}
+.pipe-fig .pipe-main .pd{margin:0;line-height:1.45}
+.pipe-fig .pipe-n.in .pipe-main,.pipe-fig .pipe-n.out .pipe-main{min-height:158px}
+.pipe-fig .pipe-n.out {border-top:2px solid var(--accent);padding:0}
+.pipe-fig .pipe-n.out .pipe-main{padding-left:0}
+.pipe-fig .pipe-n:not(:last-child)::after{display:block;top:70px;bottom:auto;left:auto;right:-22px;width:16px;height:1px}
+.pipe-fig .pipe-n:not(:last-child)::before{display:block;top:66px;bottom:auto;left:auto;right:-22px;transform:rotate(45deg)}
+.pipe-fig details{border-top:1px solid var(--rule);padding:0 12px}
+.pipe-fig details summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:42px;font:400 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.03em;list-style:none}
+.pipe-fig details summary::-webkit-details-marker{display:none}
+.pipe-fig details summary::after{content:"+";font-size:16px;line-height:1;color:var(--ink)}
+.pipe-fig details[open] summary::after{content:"−"}
+.pipe-fig details p{font-size:13px;line-height:1.45;color:var(--ink-2);padding:0 0 12px}
+.pipe-fig details summary:hover{color:var(--accent)}
+.pipe-fig .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:800px){
+ .pipe-fig .pipe.five{grid-template-columns:1fr;gap:24px}
+ .pipe-fig .pipe-main,.pipe-fig .pipe-n.in .pipe-main,.pipe-fig .pipe-n.out .pipe-main{min-height:auto}
+ .pipe-fig .pipe-n:not(:last-child)::after{top:auto;bottom:-20px;left:24px;right:auto;width:1px;height:15px}
+ .pipe-fig .pipe-n:not(:last-child)::before{top:auto;bottom:-20px;left:20px;right:auto;transform:rotate(135deg)}
+}
+
+/* Fig. 5 findings chart */
+.findings-figure{border-top:1px solid var(--ink);margin:24px 0 0;padding-top:24px}
+.findings-chart{display:grid;grid-template-columns:244px minmax(0,1fr);gap:44px;align-items:start}
+.waffle-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;aspect-ratio:1}.waffle-cell{background:var(--accent)}.waffle-cell.template{background:var(--ink)}.waffle-cell.isolated{background:transparent;border:1px solid var(--ink-2)}
+.finding-main{border-bottom:1px solid var(--rule);padding:0 0 16px;margin-bottom:13px;display:flex;gap:14px;align-items:center}.finding-main .metric{font-size:62px;color:var(--accent);font-weight:500;line-height:1;letter-spacing:-.04em;white-space:nowrap}.finding-main .metric-label{font-size:21px;line-height:1.2;font-weight:600;max-width:20ch}
+.finding-other{display:grid;grid-template-columns:14px 58px 1fr;gap:10px;align-items:baseline;margin:9px 0;font-size:16px;line-height:1.4}.swatch{width:14px;height:14px;background:var(--ink);align-self:center}.swatch.isolated{background:transparent;border:1px solid var(--ink-2)}.finding-other strong{font-weight:600;white-space:nowrap}
+.finding-note{color:var(--ink-2);font-size:13px;margin:15px 0 0}
+.figcaption{display:flex;gap:22px;margin-top:16px;max-width:75ch;font-size:13px;line-height:1.4;color:var(--ink-2)}.figcaption .num{color:var(--accent);font:400 12px var(--mono);flex:none}.figcaption b{color:var(--ink)}
+
+.findings-figure{grid-column:1/-1}
+@media(max-width:760px){.findings-chart{grid-template-columns:1fr;gap:24px}.waffle-grid{max-width:244px}.finding-main .metric{font-size:48px}.finding-main .metric-label{font-size:19px}}
+
+/* Fig. 7 training */
+/* Figure 7 only: compare the work of running an audit with testing embedded in development. */
+.training-maturity .training-phases{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.38fr);gap:24px;align-items:start}
+.training-maturity .audit-phase{grid-column:span 2;min-width:0}
+.training-maturity .embedded-phase{grid-column:3;min-width:0}
+.training-maturity .phase-heading{padding:0 0 10px;border-bottom:1px solid var(--rule);margin-bottom:16px}
+.training-maturity .embedded-phase .phase-heading{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:9px}
+.training-maturity .audit-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.training-maturity .training-stage{display:grid;grid-template-rows:auto minmax(48px,auto) 106px auto;gap:8px;min-width:0;margin:0;padding:0}
+.training-maturity .training-stage h3{font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.01em;margin:0;max-width:100%}
+.training-maturity .integrated .step,.training-maturity .integrated h3{color:var(--accent)}
+.training-maturity .training-diagram{display:flex;align-items:center;justify-content:flex-start;min-width:0}
+.training-maturity .url-list{width:58px;flex:none;display:grid;gap:5px}
+.training-maturity .url-list i{height:25px;border:1px solid var(--ink);position:relative;display:block}
+.training-maturity .url-list i::before{content:"";position:absolute;left:5px;right:5px;top:6px;border-bottom:1px solid var(--rule)}
+.training-maturity .url-list i::after{content:"";position:absolute;left:5px;right:15px;top:13px;border-bottom:1px solid var(--ink-3)}
+.training-maturity .connector{flex:1;min-width:20px;max-width:36px;height:1px;background:var(--ink);position:relative;margin:0 3px}
+.training-maturity .connector::after{content:"";width:7px;height:7px;border-right:1px solid var(--ink);border-top:1px solid var(--ink);position:absolute;right:0;top:-3px;transform:rotate(45deg)}
+.training-maturity .audit-node{border:1px solid var(--ink);padding:7px 10px;font-size:13px;font-weight:500;line-height:1.25;white-space:normal}
+.training-maturity .pipeline-boundary{border:1px solid var(--ink);display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:11px;padding:10px 12px;position:relative}
+.training-maturity .pipeline-label{font:400 11px/1.3 var(--mono);color:var(--ink-2)}
+.training-maturity .pipeline-flow{display:flex;align-items:center;width:100%;min-width:0}
+.training-maturity .pipeline-flow i{width:16px;height:16px;border:1px solid var(--ink);flex:none}
+.training-maturity .pipeline-line{height:1px;background:var(--ink);flex:1;min-width:8px}
+.training-maturity .test-node{border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--paper));padding:7px 10px;color:var(--accent);font-size:13px;font-weight:600;line-height:1.25;text-align:center}
+.training-maturity .stage-result{color:var(--ink-2);font-size:14px;line-height:1.45;margin:0}
+.training-maturity figcaption{margin-top:20px}
+.training-maturity .audit-stages{align-items:start}
+@media(max-width:740px){
+ .training-maturity .training-phases{grid-template-columns:1fr;gap:28px}
+ .training-maturity .audit-phase,.training-maturity .embedded-phase{grid-column:1}
+ .training-maturity .training-stage{grid-template-rows:auto auto 100px auto}
+}
+@media(max-width:420px){
+ .training-maturity .audit-stages{grid-template-columns:1fr;gap:22px}
+ .training-maturity .url-list{width:42px}
+ .training-maturity .audit-node{padding:5px 6px}
+ .training-maturity .training-stage h3{font-size:17px}
+}
+
+/* Fig. 6 contrast (keep last) */
+/* Sound Transit case study only. Append after its existing inline styles.
+   Text and page markers; preserve all accent states and issue-category fills. */
+:root { --case-label: #5C5C56; }
+.key, .num { color: var(--case-label); }
+.pipe-n .num, .dg-node .n, .tl2 .mo,
+.rail li li a, .cascade > li:not(:last-child)::after {
+  color: var(--case-label);
+}
+/* Restore accent states explicitly for higher specificity rules. */
+.sec-label .num, .fig figcaption .num,
+.cascade li.hi .ph .key, .pipe-n.hi .num,
+.staircase .s3 .key, .training-maturity .integrated .step {
+  color: var(--accent);
+}
+/* Fig. 5: outline means an isolated issue, and must match its legend. */
+.squares i.o, .viz-key p i.o, .waffle-cell.isolated, .swatch.isolated {
+  background: transparent;
+  border-color: var(--ink-2, #474744);
+}
+/* Fig. 6: every square means a page reached by a fix.
+   Do not change color by priority: the phase text already indicates that. */
+.cascade .reach .pages i, .cascade .low .reach .pages i {
+  background: var(--ink);
+}
+
+/* Fig. 3 deduplication levels (saved version from Commonplace) */
+.dd-card{margin:0;padding:24px 30px 30px;background:#E9E9E5;border-left:6px solid var(--accent)}
+.dd-key{font:400 11.5px/1.4 var(--mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px}
+.dd-card h3{font-size:19px;line-height:1.25;font-weight:600;margin:0 0 24px;max-width:none}
+.dd-figure{margin:0}
+.dd-intro{max-width:72ch;margin:-12px 0 24px;color:var(--ink-2);font-size:15px;line-height:1.5}
+.dd-options{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);gap:8px;align-items:start}
+.dd-option{min-width:0;border-top:1px solid var(--ink);padding:12px 0 0}
+.dd-option.selected{border-top:3px solid var(--accent);padding-top:10px}
+.dd-option .dd-key{margin-bottom:7px}
+.dd-option.selected .dd-key{color:var(--accent)}
+.dd-option .dd-count{display:flex;align-items:baseline;gap:9px;margin:0 0 12px;min-height:48px}
+.dd-option .dd-count strong{font-size:44px;font-weight:500;line-height:1;letter-spacing:-.035em}
+.dd-option.selected .dd-count strong{color:var(--accent)}
+.dd-option .dd-count span{font-size:15px;line-height:1.25;font-weight:600}
+.dd-option-note{font-size:13px;line-height:1.4;color:var(--ink-2);margin:0 0 14px;min-height:39px}
+.dd-example-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:7px 9px;background:var(--paper);border:1px solid var(--rule);margin-bottom:6px}
+.dd-row-label{font-size:14px;font-weight:600;line-height:1.2}
+.dd-row-label small{display:block;font-size:12px;font-weight:400;color:var(--ink-2);margin-top:3px}
+.dd-report-marks{display:flex;align-items:center;gap:4px;flex:none}
+.dd-report-mark{display:block;width:13px;height:13px;background:var(--accent)}
+.dd-consolidated{display:flex;align-items:flex-start;gap:9px;padding:14px 10px;background:var(--paper);border:1px solid var(--rule);min-height:70px}
+.dd-consolidated .dd-report-mark{margin-top:3px;flex:none}
+.dd-consolidated .dd-row-label small{line-height:1.35}
+.dd-step-arrow{padding-top:106px;text-align:center;font-size:25px;line-height:1;color:var(--ink)}
+.dd-legend-note{font-size:12.5px;color:var(--ink-2);margin:14px 0 0}
+.dd-conclusion{margin:18px 0 18px;font-size:15px;line-height:1.45;max-width:80ch}
+.dd-caption{display:flex;gap:22px;margin-top:12px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.dd-caption .dd-fig{font:500 12px/1.4 var(--mono);color:var(--accent);flex:none}
+.dd-caption b{color:var(--ink)}
+.ar{display:block;position:relative;width:24px;height:1px;background:var(--ink);margin:0 auto}
+.ar::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-right:1px solid var(--ink);border-top:1px solid var(--ink);transform:rotate(45deg)}
+.reach .fan::after{width:7px;height:7px}
+.prose ul.pts{list-style:none;margin:10px 0 0;padding-left:0;max-width:64ch}
+.prose ul.pts li{line-height:1.6}
+.prose p.after-pts{margin-top:14px}
+/* Fig. 4 (saved diagram layout) */
+.mt-comparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.06fr);gap:24px;align-items:stretch}
+.mt-panel{min-width:0;padding:16px;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.mt-panel .key{color:var(--ink-2);margin:0 0 8px}
+.mt-comparison h4{margin:0}
+.mt-panel .mt-heading{font-size:20px;font-weight:600;line-height:1.2;margin:0 0 16px;letter-spacing:-.015em}
+.mt-panel.mt-manual .mt-heading{margin:0 0 8px}
+.mt-window{border:1px solid var(--rule);min-width:0;padding:12px 10px 10px;background:var(--paper)}
+.mt-window .mt-window-title{font-size:12px;color:var(--ink-2);line-height:1.2;margin-bottom:12px}
+.mt-tabs{display:flex;align-items:stretch;gap:5px;border-bottom:1px solid var(--rule)}
+.mt-tab{font-size:13px;line-height:1.25;padding:6px 7px 7px;position:relative;min-width:0;white-space:nowrap;color:var(--ink-2);border-bottom:2px solid transparent}
+.mt-tab.mt-selected{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.mt-tab.mt-focused{outline:2px solid var(--accent);outline-offset:0;z-index:1}
+.mt-window .mt-content{padding:12px 0 2px;font-size:12px;color:var(--ink-2)}
+.mt-state{min-width:0}
+.mt-state-label{font-size:12px;line-height:1.4;font-weight:600;margin:0 0 6px;color:var(--ink)}
+.mt-state-label .mt-focus-label{color:var(--accent)}
+.mt-flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:16px}
+.mt-flow-arrow{align-self:center}
+.mt-trigger{margin:0 0 8px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.mt-trigger kbd{font:500 11.5px/1.2 var(--mono);border:1px solid var(--ink-3);padding:2px 5px;margin-right:4px}
+.mt-scan-note{margin:8px 0 16px;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.mt-panel .mt-result{border-top:1px solid var(--rule);margin-top:auto;padding-top:12px}
+.mt-result b{display:block;font-size:18px;line-height:1.25;margin:0 0 5px;font-weight:600}
+.mt-result p{font-size:14px;line-height:1.45;color:var(--ink-2);margin:0}
+.mt-manual .mt-result b{color:var(--accent)}
+.mt-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;line-height:1.4;color:var(--ink-2)}
+.mt-legend span{display:flex;align-items:center;gap:6px}
+.mt-legend .mt-outline{width:14px;height:12px;border:2px solid var(--accent);display:inline-block}
+.mt-legend .mt-underline{width:14px;height:12px;border-bottom:2px solid var(--ink);display:inline-block}
+@media(max-width:860px){.mt-comparison{grid-template-columns:1fr;gap:16px}.mt-panel{padding:14px}}
+@media(max-width:480px){.mt-flow{grid-template-columns:1fr;gap:10px}.mt-flow-arrow{transform:rotate(90deg)}}
+@media(max-width:760px){.dd-options{grid-template-columns:1fr;gap:14px}.dd-step-arrow{padding:0;transform:rotate(90deg)}.dd-option-note{min-height:0}.dd-option .dd-count{min-height:0}.dd-example-row{max-width:100%}.dd-card{padding:22px 20px}.dd-consolidated{min-height:0}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<style>
+.findings-figure>.key{margin-bottom:16px}
+.plan3{grid-column:1/-1}
+.plan3 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.plan3 li{border-top:3px solid var(--ink);padding-top:14px}
+.plan3 li.first{border-color:var(--accent)}
+.plan3 li.first strong,.plan3 li.first h3{color:var(--accent)}
+.plan3 h3{font-size:19px;margin:4px 0 16px}
+.plan3 strong{display:block;font-size:48px;font-weight:500;line-height:1}
+.plan3 .of{display:block;font-size:13px;color:var(--ink-3);margin:4px 0 12px}
+.plan3 p{font-size:14px;line-height:1.5;color:var(--ink-2)}
+.deliv-head{margin-top:48px}
+.deliv{grid-column:1/-1}
+.deliv .slots{display:grid;grid-template-columns:1fr;gap:24px;max-width:900px}
+.deliv .pending{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border:1px dashed var(--ink-3)}
+@media(max-width:760px){.plan3 ol,.deliv .slots{grid-template-columns:1fr}}
+.caro{min-width:0}.caro-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.caro-track::-webkit-scrollbar{display:none}.caro-track img{flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;align-self:flex-start}.caro-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:12px;font-size:14px}.caro-nav button{font:inherit;min-height:44px;padding:0 18px;background:none;color:var(--ink,#000);border:1px solid var(--ink,#000);cursor:pointer}
+</style>
+<style>.examples{grid-column:1/-1;margin-top:32px}.examples table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;margin-top:12px}.examples th,.examples td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}.examples th{font-weight:600}.examples td b{display:block;font-weight:600}.examples td span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:4px}.examples td:nth-child(1){width:36%}.examples td:nth-child(2){width:15%;white-space:nowrap}.examples code{display:block;font:12px/1.6 var(--mono);background:color-mix(in srgb,var(--ink) 5%,var(--paper));padding:6px 8px;margin-top:8px;overflow-wrap:anywhere}@media(max-width:600px){.examples thead{display:none}.examples tr,.examples td{display:block;width:auto!important}.examples tr{border-bottom:1px solid var(--rule);padding:12px 0}.examples td{border:0;padding:4px 0}}</style>
+<style>@media(min-width:741px){.impact-grid .impact-item:nth-child(odd){border-left:0;padding-left:0}}
+.caro-track .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;align-self:flex-start}.slide p{margin:12px 0 0;font-size:15px;line-height:1.5}.slide p.what{margin:0 0 12px}.slide p.tag{margin:14px 0 0;font-size:11.5px}.slide p.tag+p{margin-top:4px}</style>
+<style>.pipe-panel{display:none}
+@media(min-width:861px){.pipe-fig details>p{display:none}.pipe-panel.open{display:block;margin-top:16px;border:1.5px solid var(--accent);padding:12px 16px 14px}.pipe-fig .pipe.five{align-items:stretch}.pipe-fig .pipe-n{display:flex;flex-direction:column}.pipe-fig .pipe-main{flex:1}.pipe-fig .pipe-n:not(:last-child)::before{display:none}.pipe-fig .pipe-n:not(:last-child)::after{content:"\2192";top:50%;right:-26px;width:26px;height:auto;background:none;transform:translateY(-50%);text-align:center;font-size:18px;line-height:1;color:var(--ink)}.pipe-panel b{display:block;font-size:13px;margin-bottom:4px;color:var(--accent)}.pipe-panel p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2);columns:2;column-gap:32px}.pipe-fig .pipe-n:has(details[open]){border-color:var(--accent)}.pipe-fig .pipe-n:not(:last-child):has(details[open])::before{display:block;content:"";left:50%;right:auto;top:100%;bottom:auto;width:1.5px;height:17px;margin-left:-1px;border:0;transform:none;background:var(--accent)}}</style>
 </head>
 <body>
 
@@ -177,9 +378,9 @@
 
   <dl class="meta-strip grid">
     <div><dt class="key">Client</dt><dd>Sound Transit</dd></div>
-    <div><dt class="key">Role</dt><dd>Accessibility Lead</dd></div>
+    <div><dt class="key">Role</dt><dd>Product Designer, Accessibility Lead</dd></div>
     <div><dt class="key">Timeline</dt><dd>9 months, 2025</dd></div>
-    <div><dt class="key">Team</dt><dd>Sophia (Project Manager), Nora (Web Accessibility Advisor), Elani (Business Strategy), Delaney (Junior Consultant)</dd></div>
+    <div><dt class="key">Team</dt><dd>Sophia (Project Manager), Nora (Subject Matter Expert), Elani (Business Strategy), Delaney (Junior Consultant)</dd></div>
   </dl>
 
   <div class="cs-body grid">
@@ -200,28 +401,41 @@
     <div class="content">
 
   <section class="impact-top" aria-label="Summary">
-    <div class="tl-row"><p class="key">Context</p><p class="tl-text">A 2024 Department of Justice rule required government websites like Sound Transit's to meet accessibility standards.</p></div>
-    <div class="tl-row impact"><p class="key">Impact</p><p class="tl-text">Sound Transit now has documented proof of a good-faith effort to meet accessibility requirements, which protects them if they are ever sued.<span>They extended the engagement from six months to nine, and their engineers added accessibility testing to CI.</span></p></div>
+    <div class="tl-row"><p class="key">Context</p><p class="tl-text">A 2024 Department of Justice rule required government websites like Sound Transit's to meet WCAG 2.1 Level AA, the accessibility standard we tested against.</p></div>
+    <div class="tl-row impact"><p class="key">Impact</p><div class="impact-grid">
+      <div class="impact-item"><h3>Documented good-faith efforts</h3><p>Sound Transit gained documented evidence of its efforts to meet accessibility requirements.</p></div>
+      <div class="impact-item"><h3>Extended from 6 to 9 months</h3><p>The client extended the engagement by three months.</p></div>
+      <div class="impact-item"><h3>Accessibility testing in CI</h3><p>Engineers incorporated accessibility testing into their continuous integration process.</p></div>
+      <div class="impact-item"><h3>Fixes shipped</h3><p>The line pages, homepage, navigation and screen reader issues got fixed. Keyboard users can now reach Schedule.</p></div>
+    </div></div>
   </section>
 
       <section class="sec" id="need">
         <div class="sec-label"><span class="num">01</span><h2>The Need</h2></div>
         <div class="prose">
-          <h3>The client needed an updated audit and a plan for acting on it.</h3>
-          <p>As the Seattle area's public transportation agency, Sound Transit needed to bring its website up to compliance. An earlier accessibility audit had produced thousands of Jira tickets, too many to clear, and the program stalled. My goal was developing a plan they could actually work through.</p>
+          <h3>Thousands of stalled tickets on a 7,000+ page site. The client needed a way to finish, not another list.</h3>
+          <p>As the Seattle area's public transportation agency, Sound Transit needed to bring its website up to compliance. An earlier accessibility audit had produced thousands of Jira tickets, too many to clear, and the program stalled. My goal was a plan they could actually work through. Auditing a site this size normally takes a much larger team. I did it with a small one by treating the audit as a data problem.</p>
+          <p>I grew up riding the New York City subway, so I know firsthand that transit is an equalizer. When my sister broke her foot, she hobbled to the station only to find the elevators were out, and she couldn't get to school for about a week. Everyone relies on knowing when trains aren't working, and it isn't fair when people with disabilities can't get that information the same way everyone else does.</p>
         </div>
       </section>
 
       <section class="sec" id="scope">
         <div class="sec-label"><span class="num">02</span><h2>Scoping</h2></div>
         <div class="prose">
-          <h3>I recognized that a 7,000+ page site was built from a small set of shared parts, so I scoped around that.</h3>
-          <p>Sound Transit's earlier audit treated every issue as unique, which is how they ended up with so many tickets: one broken component shows up as hundreds of separate issues. Knowing that, I chose to audit the 160 highest-traffic pages, where rider impact concentrated, and the 29 shared templates, which show how the site was built.</p>
+          <h3>I recognized that the website was built from a small set of shared parts, so I scoped around that.</h3>
+          <p>Sound Transit's earlier audit treated every issue as unique, which is how they ended up with so many tickets: one broken component shows up as hundreds of separate issues. Knowing that, I chose to audit the 160 highest-traffic pages, where rider impact concentrated, and the 29 shared templates, which show how the site was built. I ran my own auditing tool on those 160 pages.</p>
+          <p>The client had to agree to a sample instead of a full audit, so I walked them through the reasoning. I built the sample on four things:</p>
+          <ul class="pts">
+            <li><b>Research:</b> WebAIM's sampling guidance and the W3C's WCAG-EM</li>
+            <li><b>Architecture:</b> I checked my read of the site with the engineering lead and confirmed the 29 templates with the client</li>
+            <li><b>Traffic:</b> the most-used pages were about schedules, arrivals, and delays</li>
+            <li><b>Trade-off:</b> I skipped randomly selected pages because resources were limited, and judged the sample already covered the site's structure</li>
+          </ul>
         </div>
         <figure class="diagram fig" data-fig="Fig. 1">
                     <div class="scope">
-            <div class="from"><span class="big">7,000+</span><span class="lbl">Pages, audited one by one</span></div>
-            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M2 12H22M14 4L22 12L14 20"/></svg></div>
+            <div class="from"><span class="big">7,000+</span><span class="lbl">Every page, audited one by one</span></div>
+            <div class="arrow" aria-hidden="true"><span class="ar"></span></div>
             <div class="to"><span class="big">160</span><span class="lbl">Highest-traffic pages — where rider impact concentrated</span></div>
             <div class="arrow plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt"><path d="M2 12H22M12 2V22"/></svg></div>
             <div class="to"><span class="big">29</span><span class="lbl">Shared templates — the structural layer generating the rest of the site</span></div>
@@ -233,31 +447,82 @@
       <section class="sec" id="tools">
         <div class="sec-label"><span class="num">03</span><h2>The Tools</h2></div>
         <div class="prose">
-          <h3>I built tools that collected the audit data, removed the duplicates, and turned what was left into actionable insights.</h3>
-          <p>To run the audit at scale and make sense of the results, I built reusable applications for audit collection, deduplication, and analytics.</p>
+          <h3>I designed how the data flowed, then built the tools to run it.</h3>
+          <p>To run the audit at scale and make sense of the results, I built reusable applications for audit collection, deduplication, and analytics. Together they ran the audit across 160 pages and 29 templates, cut the total number of reported errors by about 50% by normalizing and deduplicating the findings, and turned what was left into a dataset I could filter, query, and report on every week. I built the tools for my own audit work, and the analytics portal also helped my coworkers.</p>
         </div>
-        <figure class="fig dg pipe-fig" data-fig="Fig. 2">
-          <div class="pipe five" role="list" aria-label="Audit pipeline">
-            <div class="pipe-n in" role="listitem"><span class="num">Input</span><b>URLs</b><span class="pd">The list of pages to test</span></div>
-            <div class="pipe-n" role="listitem"><span class="num">01</span><b>Audit</b><span class="pd">Turns URLs into structured findings</span></div>
-            <div class="pipe-n" role="listitem"><span class="num">02</span><b>Deduplicate</b><span class="pd">Collapses occurrences into root causes: a component failing on 100 pages becomes one systemic issue, not 100 tickets</span></div>
-            <div class="pipe-n" role="listitem"><span class="num">03</span><b>Analyze</b><span class="pd">Makes the dataset queryable</span></div>
-            <div class="pipe-n out" role="listitem"><span class="num">Output</span><b>Insights</b><span class="pd">Where the most problems were and what they connected to</span></div>
-          </div>
-          <div class="pipe-expl"><details><summary><span>Read more<em class="mn"> · Audit app</em></span></summary><p>I built an app that runs an accessibility audit on any public-facing URL and returns a report, and can run many URLs at once. It's built on pa11y, an open-source testing tool, with Puppeteer.</p></details><details><summary><span>Read more<em class="mn"> · Deduplicator</em></span></summary><p>The audits produced many duplicate results, so I worked out how to find and remove them reliably every time, and showed each step clearly so it was obvious no data was being deleted. A component failing on 100 pages became one issue instead of 100 tickets.</p></details><details><summary><span>Read more<em class="mn"> · Analytics</em></span></summary><p>An analytics portal then pulled user stories and numbers out of the data, turning raw, highly technical results into something a person could read, without losing the issues underneath that still needed to be fixed.</p></details></div>
-          <figcaption><span class="num">Fig. 2</span><span><b>The audit pipeline.</b> Reusable tools between a list of URLs and the finding that shaped the remediation strategy.</span></figcaption>
+        <figure class="fig dg pipe-fig" data-fig="Fig. 2"><div class="pipe five" role="list" aria-label="Audit pipeline">
+<div class="pipe-n in" role="listitem"><div class="pipe-main">
+<span class="num">Input</span><b>URLs</b><span class="pd">The list of pages to test</span>
+</div></div>
+<div class="pipe-n" role="listitem">
+<div class="pipe-main">
+<span class="num">01</span><b>Audit</b><span class="pd">Turns URLs into structured findings</span>
+</div>
+<details><summary><span>Read more</span><span class="sr-only"> about the audit app</span></summary><p>It's built on pa11y, an open-source testing tool, with Puppeteer. Reports come back as JSON, CSV, and plain text. It audits every tab on a page and adds custom keyboard tests to the pa11y scan.</p></details>
+</div>
+<div class="pipe-n" role="listitem">
+<div class="pipe-main">
+<span class="num">02</span><b>Deduplicate</b><span class="pd">Removes redundant findings at a chosen level of detail</span>
+</div>
+<details><summary><span>Read more</span><span class="sr-only"> about the deduplicator</span></summary><p>For the audit, I retained separate affected elements across pages while removing redundant reports of the same issue. I showed each step clearly so users could understand what the process was doing to the data. Upload the auditor's report and it returns a table by page. Each row shows the error count before and after normalizing and deduplicating, so you can see which pages had the most issues and how much each one dropped. A percent at the top shows the total reduction. It also maps each finding to its WCAG success criterion.</p></details>
+</div>
+<div class="pipe-n" role="listitem">
+<div class="pipe-main">
+<span class="num">03</span><b>Analyze</b><span class="pd">Makes the dataset queryable</span>
+</div>
+<details><summary><span>Read more</span><span class="sr-only"> about analytics</span></summary><p>In Audit Explorer, I could switch between one page and the whole dataset, filter by severity, rule, or URL. It also looked at the surrounding code to work out which component a repeated issue came from. Its AIM score, based on WAVE's formula, let me update the client every week.</p></details>
+</div>
+<div class="pipe-n out" role="listitem"><div class="pipe-main">
+<span class="num">Output</span><b>Insights</b><span class="pd">Where the most problems were and what they connected to</span>
+</div></div>
+</div>
+<figcaption><span class="num">Fig. 2</span><span><b>The audit pipeline.</b> Reusable tools between a list of URLs and the finding that shaped the remediation strategy.</span></figcaption></figure>
+        <figure class="fig dg deliv" data-fig="Fig. 3">
+          <div class="slots"><div class="caro" role="region" aria-roledescription="carousel" aria-label="Screens from the audit tools"><div class="caro-track" tabindex="0">
+            <div class="slide"><p class="what"><b>Auditor:</b> audits any public web page, one URL or many at once, and returns a report.</p><img src="images/st-auditor-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Accessibility Auditor: a box of page addresses, a Run audit button locked while an audit is running with 3 of 7 addresses done, and a history of titled scans, each marked finished, in progress or failed, with JSON, CSV and text downloads for finished ones."><p class="key tag">Design decision</p><p><b>I gave every tab its own results,</b> so you know which tab to fix. <b>I added an audit lock,</b> so orphaned headless Chrome instances don't pile up. <b>I auto-named each audit and blocked duplicate names,</b> so nothing could get overwritten.</p></div>
+            <div class="slide"><p class="what"><b>Deduplicator:</b> removes repeats at the level you choose, from exact copies to shared components.</p><img src="images/st-dedup-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Accessibility Deduplicator with sample data: upload and export buttons, total reduction 50%, 1,210 errors before and 605 after, with a scrolling table of counts by page."><p class="key tag">Design decision</p><p><b>I skipped charts and used tables,</b> because I already knew the shape of the data and the findings were headed for a spreadsheet. <b>I showed before and after counts side by side,</b> so I could sanity check the results.</p></div>
+            <div class="slide"><p class="what"><b>Audit Explorer:</b> turns raw, technical results into something readable and shows what to fix first.</p><img src="images/st-explorer-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Audit Explorer: filters, a sample AIM score of 6.2 out of 10, sample severity percentages, a recommendation to fix route page tabs first, then shared components (about 80%), templates (16%) and isolated issues (about 4%), and a table of the top ten issues with WCAG criterion, pages and instances."><p class="key tag">Design decision</p><p><b>I ranked the top issues and added filters by page, severity and rule,</b> so I could narrow in on what to fix. <b>I added an AIM score,</b> so I could update the client every week.</p></div>
+            <div class="slide"><p class="what"><b>Shared components:</b> groups issues by the component they come from.</p><img src="images/st-shared-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Audit Explorer, Shared components, with sample data: a scrolling grid of component cards such as site header, header menu button, icon component, page layout, sidebar and search and trip forms, each with where it appears, its issues with WCAG criteria and a fix."><p class="key tag">Design decision</p><p><b>I grouped issues by component,</b> so engineers could fix a problem once instead of page by page.</p></div>
+            <div class="slide"><p class="what"><b>User stories:</b> turns findings into stories developers can understand.</p><img src="images/st-stories-app.png" width="2400" height="1520" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated screen of Audit Explorer showing five sample user stories, for screen reader, voice control, low vision and keyboard users, each with its WCAG criterion and when it is done."><p class="key tag">Design decision</p><p><b>I wrote findings as user stories,</b> so developers could understand who gets stuck and when it's fixed.</p></div>
+          </div><div class="caro-nav"><button type="button" data-d="-1">Previous</button><span aria-live="polite">1 of 5</span><button type="button" data-d="1">Next</button></div></div></div>
+          <figcaption><span class="num">Fig. 3</span><span><b>The tools.</b> Recreated screens with sample data.</span></figcaption>
         </figure>
-        <div class="card card-wide">
-<figure class="fig dg viz" data-fig="Fig. 3">
-          <p class="key card-eyebrow">Quick note on deduplicating</p>
-          <h3>Deduplicating means counting an issue once, however many pages it appears on.</h3>
-          <div class="f3pages" role="img" aria-label="Eight example pages. A red square in the same place on different pages is the same failing component."><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i></div><div class="f3pg"><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <p class="f3sum"><strong>Without</strong> deduplicating, there are <strong>14</strong> unique issues. <strong>With</strong> deduplicating, there are only <strong class="u">2</strong> shared issues.</p>
-          <p class="f3lead">The example above shows 8 pages. Each 4 by 5 grid represents one webpage.</p>
-          <p class="f3key"><i></i>A shared-component issue. Same place on the page means the same component.</p>
-          <figcaption><span class="num">Fig. 3</span><span><b>Deduplication, by example.</b> The same failing component on several pages, counted as one issue.</span></figcaption>
-        </figure>
-        </div>
+        <div class="dd-card card card-wide">
+<figure class="dd-figure" data-fig="Fig. 4" aria-labelledby="dd-title" aria-describedby="dd-description">
+<p class="dd-key">How I defined a duplicate</p>
+<h3 id="dd-title">Different levels of deduplication answer different questions.</h3>
+<p class="dd-intro">My tool let me adjust how findings were grouped, from removing exact duplicates to grouping issues by component.</p>
+<div class="dd-options">
+<div class="dd-option">
+<p class="dd-key">Unprocessed results</p>
+<div class="dd-count"><strong>5</strong><span>Raw<br>reports</span></div>
+<p class="dd-option-note">Reports can repeat the same finding.</p>
+<div class="dd-example-row"><span class="dd-row-label">Page A<small>2 reports · same element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span><span class="dd-report-mark"></span></div></div>
+<div class="dd-example-row"><span class="dd-row-label">Page B<small>1 report</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span></div></div>
+<div class="dd-example-row"><span class="dd-row-label">Page C<small>2 reports · same element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span><span class="dd-report-mark"></span></div></div>
+</div>
+<div class="dd-step-arrow" aria-hidden="true"><span class="ar"></span></div>
+<div class="dd-option selected">
+<p class="dd-key">Used for this audit</p>
+<div class="dd-count"><strong>3</strong><span>Distinct affected<br>instances</span></div>
+<p class="dd-option-note">Remove redundant reports; keep occurrences on each page.</p>
+<div class="dd-example-row"><span class="dd-row-label">Page A<small>1 affected element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span></div></div>
+<div class="dd-example-row"><span class="dd-row-label">Page B<small>1 affected element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span></div></div>
+<div class="dd-example-row"><span class="dd-row-label">Page C<small>1 affected element</small></span><div class="dd-report-marks" aria-hidden="true"><span class="dd-report-mark"></span></div></div>
+</div>
+<div class="dd-step-arrow" aria-hidden="true"><span class="ar"></span></div>
+<div class="dd-option">
+<p class="dd-key">Optional component grouping</p>
+<div class="dd-count"><strong>1</strong><span>Underlying<br>component issue</span></div>
+<p class="dd-option-note">Group matching issues by shared component.</p>
+<div class="dd-consolidated"><span class="dd-report-mark" aria-hidden="true"></span><span class="dd-row-label">Navigation issue<small>3 affected elements across 3 pages</small></span></div>
+</div>
+</div>
+<p class="dd-legend-note">Illustrative example: the same navigation issue on three pages. Counts are not audit data.</p>
+<p class="dd-conclusion" id="dd-description">For this audit, I removed repeated reports of the same issue on the same element, but kept every separate element and every page it appeared on. That let me see how widely each issue spread across the site.</p>
+<figcaption class="dd-caption"><span class="dd-fig">Fig. 4</span><span><b>Deduplication granularity.</b> I kept distinct affected instances for analysis and could group by component to identify underlying fixes.</span></figcaption>
+</figure>
+</div>
         <!-- IMAGE PLACEHOLDERS (hidden until the real images exist):
         <figure class="fig span-a" data-fig="Fig. 4">
           <div class="pending"><span class="key">Image pending — the audit tool and a report</span></div>
@@ -273,15 +538,50 @@
         </figure>
         -->
         <div class="card card-wide">
-          <p class="key card-eyebrow">Quick note on manual testing</p>
-          <h3>Pairing automated tools with manual testing caught issues the scans missed.</h3>
-          <p>Automated scans can't catch everything, so I automated the routine checks, defined clear testing protocols, and taught a junior consultant on the team to do manual testing and use a screen reader. The tabs on route pages are one example: the pages passed automated scans, but for keyboard or screen reader users, activating a tab refreshed the page, so users couldn't get to Schedule.</p>
-          <figure class="fig dg viz" data-fig="Fig. 4">
-          <div class="compare" role="img" aria-label="The route page tabs passed the automated scan, but keyboard and screen reader users couldn't get to Schedule">
-            <div class="compare-card"><span class="key">Automatic scan passes</span><div class="compare-tabs"><span class="on"></span><span></span><span></span></div><div class="compare-result">Misses key bug</div><p class="viz-note">Users can get to the Schedule tab</p></div>
-            <div class="compare-card bad"><span class="key">Keyboard navigation fails</span><div class="compare-tabs"><span></span><span class="on"></span><span></span></div><div class="compare-result">Catches key bug</div><p class="viz-note">Users can't get to the Schedule tab</p></div>
+          <p class="key card-eyebrow">Manual testing</p>
+          <h3>Manual testing caught a tab bug that kept keyboard users from the schedule.</h3>
+          <p>Automated scans can't catch everything, so I automated the routine checks, defined clear testing protocols, and taught a junior consultant on the team to do manual testing and use a screen reader. I also tested manually, with VoiceOver and a keyboard. The tabs on route pages are one example: the pages passed automated scans, but for keyboard or screen reader users, activating a tab refreshed the page, so users couldn't get to Schedule.</p>
+          <figure class="fig dg viz" data-fig="Fig. 5">
+  <div class="mt-comparison">
+    <div class="mt-panel mt-auto">
+      <p class="key">Automatic scan</p>
+      <h4 class="mt-heading">Passes</h4>
+      <div class="mt-window">
+        <div class="mt-window-title">Route page</div>
+        <div class="mt-tabs"><span class="mt-tab mt-selected">Overview</span><span class="mt-tab">Schedule</span></div>
+        <div class="mt-content">Overview content</div>
+      </div>
+      <p class="mt-scan-note">The scan finds no problem.</p>
+      <div class="mt-result"><b>Misses key bug</b></div>
+    </div>
+    <div class="mt-panel mt-manual">
+      <p class="key">Keyboard navigation</p>
+      <h4 class="mt-heading">Fails</h4>
+      <p class="mt-trigger">Press <kbd>Enter</kbd> on the Schedule tab</p>
+      <div class="mt-flow">
+        <div class="mt-state">
+          <p class="mt-state-label">Before · <span class="mt-focus-label">Schedule focused</span></p>
+          <div class="mt-window">
+            <div class="mt-window-title">Route page</div>
+            <div class="mt-tabs"><span class="mt-tab mt-selected">Overview</span><span class="mt-tab mt-focused">Schedule</span></div>
+            <div class="mt-content">Overview content</div>
           </div>
-          <figcaption><span class="num">Fig. 4</span><span><b>JavaScript tabs on route pages.</b> The automated scan passed the interaction, but testing with a keyboard showed users couldn't reach the Schedule tab.</span></figcaption>
+        </div>
+        <div class="mt-flow-arrow" aria-hidden="true"><span class="ar"></span></div>
+        <div class="mt-state">
+          <p class="mt-state-label">After · Page refreshes</p>
+          <div class="mt-window">
+            <div class="mt-window-title">Route page</div>
+            <div class="mt-tabs"><span class="mt-tab mt-selected">Overview</span><span class="mt-tab">Schedule</span></div>
+            <div class="mt-content">Overview content</div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-result"><b>Catches key bug</b><p>Users can't get to the Schedule tab.</p></div>
+    </div>
+  </div>
+  <div class="mt-legend"><span><i class="mt-outline"></i>Keyboard focus</span><span><i class="mt-underline"></i>Selected tab</span><span>Schematic interface</span></div>
+          <figcaption><span class="num">Fig. 5</span><span><b>JavaScript tabs on route pages.</b> The automated scan passed the interaction, but testing with a keyboard showed users couldn't reach the Schedule tab.</span></figcaption>
         </figure>
         </div>
       </section>
@@ -289,64 +589,125 @@
       <section class="sec" id="findings">
         <div class="sec-label"><span class="num">04</span><h2>The Findings</h2></div>
         <div class="prose">
-          <h3>Analysis showed that shared components alone accounted for about 80% of issues.</h3>
-          <p>Because each one propagates across so many pages, a much smaller number of fixes would resolve the majority of issues. Instead of thousands of tickets, I was now able to begin formulating a plan Sound Transit could actually effect.</p>
+          <h3>Analysis showed that shared components alone accounted for about 80% of affected instances after duplicates were removed.</h3>
+          <p>Because each one propagates across so many pages, a much smaller number of fixes would resolve the majority of issues. The analysis made two things clear: the fixes with the most reach were in the shared components, and most errors showed up on one type of page, the route pages where riders check schedules and arrivals. Instead of thousands of tickets, I was now able to begin formulating a plan Sound Transit could actually carry out.</p>
+          <p>Because I audited the template pages, I could compare results across all of them. An issue that appeared exactly the same across different templates pointed to a shared component. One that stayed within a single template pointed to the template itself.</p>
         </div>
-              <figure class="fig dg viz" data-fig="Fig. 5">
-          <div class="viz-row" role="img" aria-label="About 80 of every 100 issues traced back to shared components">
-            <div><span class="key">Every 100 issues</span><div class="squares"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div></div>
-            <div class="viz-key"><p><i class="a"></i><b>80%</b> traced back to shared components</p><p><i class="t"></i><b>16%</b> came from page templates</p><p><i class="o"></i>The rest were isolated issues</p><p class="viz-note">Squares are schematic.</p></div>
-          </div>
-          <figcaption><span class="num">Fig. 5</span><span><b>What the data showed.</b> Every 100 issues, grouped by where the fix belongs. The plan follows the same order: shared components, then templates, then isolated issues.</span></figcaption>
+              <figure class="findings-figure"><p class="key">Every 100 distinct affected instances · approximate</p>
+<div class="findings-chart">
+<div><div class="waffle-grid" aria-hidden="true">
+<span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell template"></span><span class="waffle-cell isolated"></span><span class="waffle-cell isolated"></span><span class="waffle-cell isolated"></span><span class="waffle-cell isolated"></span>
+</div></div>
+<div>
+<div class="finding-main">
+<span class="metric">~80%</span><span class="metric-label">Traced back to shared components</span>
+</div>
+<div class="finding-other">
+<span class="swatch"></span><strong>16%</strong><span>Came from page templates</span>
+</div>
+<div class="finding-other">
+<span class="swatch isolated"></span><strong>~4%</strong><span>Were isolated issues</span>
+</div>
+<p class="finding-note">Each square represents one distinct affected instance, after redundant reports were removed.</p>
+</div>
+</div>
+<figcaption class="figcaption"><span class="num">Fig. 6</span><span><b>Where the findings originated.</b> Redundant reports were removed, but distinct affected elements and occurrences across pages were retained. The plan follows the same order: shared components, then templates, then isolated issues.</span></figcaption></figure>
+      <figure class="fig dg examples">
+          <p class="key">What they had to fix · tested against WCAG 2.1 AA · sample findings from scans and manual testing</p>
+          <table>
+            <thead><tr><th scope="col">Problem</th><th scope="col">Reach</th><th scope="col">How to fix it</th></tr></thead>
+            <tbody>
+              <tr><td><b>Icons had no text description</b><span>WCAG 1.1.1 · Screen reader users miss what the icon means.</span></td><td>27 pages<span>223 instances</span></td><td>Hide decorative icons. If an icon is the only label, name its button or link.<code>&lt;svg aria-hidden="true" focusable="false"&gt;</code></td></tr>
+              <tr><td><b>Screen reader names didn't match the text on screen</b><span>WCAG 2.5.3 · Voice control users say what they see and nothing happens.</span></td><td>27 pages<span>98 instances</span></td><td>Start the accessible name with the visible words, or drop the override.<code>&lt;button aria-label="Open navigation"&gt;Menu&lt;/button&gt;<br>→ &lt;button&gt;Menu&lt;/button&gt;</code></td></tr>
+              <tr><td><b>Text was too faint to read easily</b><span>WCAG 1.4.3 · Riders with low vision can't read it.</span></td><td>8 pages<span>72 instances</span></td><td>Raise contrast to at least 4.5:1 (3:1 for large text). Change the shared color style, not each page.<code>color: #999 → color: #595959</code></td></tr>
+              <tr><td><b>Links had no text</b><span>WCAG 2.4.4 · Screen reader users can't tell where the link goes.</span></td><td>27 pages<span>28 instances</span></td><td>Describe where the link goes, in the image's alt text or the link's name.<code>&lt;img src="logo.svg" alt="Sound Transit home"&gt;</code></td></tr>
+              <tr><td><b>Tabs couldn't be reached with a keyboard</b><span>WCAG 2.1.1 · Keyboard users can't get to Schedule.</span></td><td>6 pages<span>6 instances</span></td><td>Use real buttons as tabs. Arrow keys switch tabs, and Tab moves into the content.<code>&lt;button role="tab" aria-selected="true" aria-controls="schedule"&gt;</code></td></tr>
+            </tbody>
+          </table>
         </figure>
       </section>
 
       <section class="sec" id="plan">
         <div class="sec-label"><span class="num">05</span><h2>The Plan</h2></div>
         <div class="prose">
-          <h3>So I wrote a three-phase plan: shared components first, then templates, then isolated issues.</h3>
-          <p>The data showed where a fix would spread furthest, so I built the plan around that. Phase 1 covers shared components, where a single fix resolves every page that uses the component. Phase 2 covers template pages, and Phase 3 covers the isolated issues. I placed Phase 3 last on purpose, since fixing isolated issues first would have recreated the pile of tickets that stalled the program.</p>
+          <h3>So I wrote a three-phase plan, ordered by how far each fix would reach.</h3>
+          <p>The order was a default, not a rule: the tab issue on route pages came first because it affected so many riders.</p>
         </div>
-        <figure class="fig dg cascade-fig" data-fig="Fig. 6">
-          <ol class="cascade">
-            <li class="hi">
-              <div class="ph"><span class="key">Phase 1 · Components</span><h3>Shared components</h3><p>Shared components first, where one fix resolves every page that uses the component. Highest leverage.</p></div>
-              <div class="reach"><span class="src">1 component fix</span><span class="fan" aria-hidden="true"></span><span class="pages"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rl">every page inheriting from it</span></div>
-            </li>
-            <li class="">
-              <div class="ph"><span class="key">Phase 2 · Templates</span><h3>Templates</h3><p>Narrower blast radius, still propagating across every page on that template.</p></div>
-              <div class="reach"><span class="src">1 template fix</span><span class="fan" aria-hidden="true"></span><span class="pages"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rl">every page on that template</span></div>
-            </li>
-            <li class="low">
-              <div class="ph"><span class="key">Phase 3 · Pages</span><h3>Isolated issues</h3><p>The long tail of isolated issues, placed last on purpose, since fixing these first would have recreated the pile of tickets that stalled the program.</p></div>
-              <div class="reach"><span class="src">1 page fix</span><span class="fan" aria-hidden="true"></span><span class="pages"><i></i></span><span class="rl">that page</span></div>
-            </li>
+        <figure class="fig dg plan3" data-fig="Fig. 7">
+          <ol>
+            <li class="first"><span class="key">Phase 1</span><h3>Shared components</h3><strong>~80%</strong><span class="of">of affected instances</span><p>One fix reaches every page that uses the component.</p></li>
+            <li><span class="key">Phase 2</span><h3>Page templates</h3><strong>16%</strong><span class="of">of affected instances</span><p>One fix reaches every page on that template.</p></li>
+            <li><span class="key">Phase 3</span><h3>Isolated issues</h3><strong>~4%</strong><span class="of">of affected instances</span><p>One fix reaches one page.</p></li>
           </ol>
-          <p class="dg-legend"><span><i style="width:10px;height:10px;background:var(--ink)"></i>A page the fix resolves</span><span>Square counts are schematic, not data</span></p>
-          <figcaption><span class="num">Fig. 6</span><span><b>Order of operations.</b> Phases follow the site's own architecture, components, then templates, then pages, so each fix lands where it propagates furthest.</span></figcaption>
+          <figcaption><span class="num">Fig. 7</span><span><b>Order of operations.</b> Components, then templates, then single pages.</span></figcaption>
+        </figure>
+        <div class="prose deliv-head">
+          <h3>What we delivered: one audit spreadsheet the team could work from.</h3>
+          <p>An overall summary with the top fixes, then results for each template page. Findings came from automated scans and manual testing.</p>
+        </div>
+        <figure class="fig dg deliv" data-fig="Fig. 8">
+          <div class="slots">
+            <img src="images/st-summary-xl.png" width="1800" height="1445" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated spreadsheet summary tab. Top fixes by instances: icons with no text description, 223; names not matching visible text, 98; faint text, 72; links with no text, 28; tabs not reachable by keyboard, 6. Also header role not allowed, 59; more than one main area, 32; forms without unique names, 23; stop headings without a level, 16; sections with the same names, 16; sidebars without labels, 15; page language not set, 8; tabs pointing to missing panels, 6; field groups without names, 3. Sheet tabs for individual pages run alphabetically.">
+            <div class="caro" role="region" aria-roledescription="carousel" aria-label="Results by template page"><div class="caro-track" tabindex="0"><img src="images/st-template-xl.png" width="1800" height="1445" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated spreadsheet tab for the 1 Line route page, alerts tab, listing 14 sample elements with their fixes: icons with no description, names not matching visible text, faint alert labels, main areas not told apart, forms without unique names, a link with no text, a tab list not reachable by keyboard and a header role that is not allowed.">
+            <img src="images/st-arrivals-xl.png" width="1800" height="1445" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated spreadsheet tab for the 1 Line route page, arrivals tab, listing 14 sample elements with their fixes: icons with no description, faint arrival times, a list item role that is not allowed, names not matching visible text, main areas not told apart, a form without a unique name, a link with no text, tabs not reachable by keyboard and a header role that is not allowed.">
+            <img src="images/st-schedule-xl.png" width="1800" height="1445" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated spreadsheet tab for the 1 Line route page, schedule tab, listing 14 flagged elements with their fixes: icons with no description, names not matching visible text, main areas not told apart, forms without unique names, a link with no text, tabs not reachable by keyboard and a header role that is not allowed.">
+            <img src="images/st-board-xl.png" width="1800" height="1445" style="width:100%;height:auto;display:block;border:1px solid var(--rule)" alt="Recreated spreadsheet tab for the board meeting page, listing 14 sample elements with their fixes: icons with no description, names not matching visible text, main areas not told apart, a sidebar with no label, a link with no text and a header role that is not allowed."></div><div class="caro-nav"><button type="button" data-d="-1">Previous</button><span aria-live="polite">1 of 4</span><button type="button" data-d="1">Next</button></div></div>
+          </div>
+          <figcaption><span class="num">Fig. 8</span><span><b>The audit deliverable.</b> Summary first, then page-by-page detail.</span></figcaption>
         </figure>
       </section>
 
       <section class="sec" id="training">
         <div class="sec-label"><span class="num">06</span><h2>Training</h2></div>
         <div class="prose">
-          <h3>Then I showed them how to build accessibility testing into their development pipeline.</h3>
+          <h3>Then I convinced the engineers to build accessibility testing into their development pipeline.</h3>
           <p>After bringing the client and engineering teams around one approach, I trained their teams on running audits, from a single URL up to larger runs. Most of that training covered how to build accessibility testing into their development pipeline, so it becomes part of how they build.</p>
+          <p>Training was part of the contract, but convincing the engineers that testing mattered was not. Because I understood the findings at every level, from what a rider experiences to the markup behind it, I could explain them to non-technical management, lead engineers, and developers, adjusting how far I zoomed in for each.</p>
         </div>
-              <figure class="fig dg viz" data-fig="Fig. 7">
-          <div class="staircase" role="img" aria-label="Training steps up from a single URL, to larger runs, to testing built into their development pipeline">
-            <div class="s1"><span class="key">Step 1</span><b>A single URL</b></div>
-            <div class="s2"><span class="key">Step 2</span><b>Larger runs</b></div>
-            <div class="s3"><span class="key">Step 3</span><b>Accessibility testing built into their development pipeline</b></div>
+              <figure class="fig dg viz training-maturity" data-fig="Fig. 9">
+  <div class="training-phases">
+    <div class="training-phase audit-phase">
+      <p class="phase-heading key">Running audits</p>
+      <ol class="audit-stages">
+        <li class="training-stage">
+          <span class="key step">Step 1</span>
+          <h3>A single URL</h3>
+          <div class="training-diagram single" aria-label="One URL goes into an audit" role="img">
+            <div class="url-list" aria-hidden="true"><i></i></div>
+<span class="connector" aria-hidden="true"></span><span class="audit-node" aria-hidden="true">Audit</span>
           </div>
-          <figcaption><span class="num">Fig. 7</span><span><b>Training.</b> From running one audit to building testing into how they build.</span></figcaption>
-        </figure>
-      </section>
-
-
-
-      <section class="sec" id="note">
-        <div class="prose"><p>I grew up riding the New York City subway, so I know firsthand that transit is an equalizer. When my sister broke her foot, she hobbled to the station only to find the elevators were out, and she couldn't get to school for about a week. Everyone relies on knowing when trains aren't working, and it isn't fair when people with disabilities can't get that information the same way everyone else does.</p></div>
+          <p class="stage-result">Audit one page at a time.</p>
+        </li>
+        <li class="training-stage">
+          <span class="key step">Step 2</span>
+          <h3>Larger runs</h3>
+          <div class="training-diagram batch" aria-label="Multiple URLs go into a batch audit" role="img">
+            <div class="url-list" aria-hidden="true">
+<i></i><i></i><i></i>
+</div>
+<span class="connector" aria-hidden="true"></span><span class="audit-node" aria-hidden="true">Batch audit</span>
+          </div>
+          <p class="stage-result">Run accessibility audits at scale.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="training-phase embedded-phase">
+      <p class="phase-heading key">Integrating testing</p>
+      <div class="training-stage integrated">
+        <span class="key step">Step 3</span>
+        <h3>Testing in the development pipeline</h3>
+        <div class="training-diagram pipeline-boundary" role="img" aria-label="Accessibility testing integrated into the ongoing development pipeline, shown schematically">
+          <span class="pipeline-label" aria-hidden="true">Development pipeline</span>
+          <div class="pipeline-flow" aria-hidden="true">
+<i></i><span class="pipeline-line"></span><span class="test-node">Accessibility test</span><span class="pipeline-line"></span><i></i>
+</div>
+        </div>
+        <p class="stage-result">Make testing part of how they build.</p>
+      </div>
+    </div>
+  </div>
+  <figcaption><span class="num">Fig. 9</span><span><b>Training.</b> From running one audit to building testing into how they build.</span></figcaption>
+</figure>
       </section>
 
     </div>
@@ -368,6 +729,7 @@
 </footer>
 
 <script src="system.js"></script>
+<script>document.querySelectorAll('.caro').forEach(function(c){var t=c.querySelector('.caro-track'),s=c.querySelector('[aria-live]'),n=t.children.length;function i(){return Math.round(t.scrollLeft/t.clientWidth)}c.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var k=(i()+Number(b.dataset.d)+n)%n;t.scrollTo({left:k*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});t.addEventListener('scroll',function(){var v=(i()+1)+' of '+n;if(s.textContent!==v)s.textContent=v})});</script>
 <script>
 (function(){
   function place(){
@@ -392,5 +754,6 @@
   place();
 })();
 </script>
+<script>(function(){var f=document.querySelector('.pipe-fig');if(!f)return;var panel=document.createElement('div');panel.className='pipe-panel';panel.setAttribute('aria-live','polite');f.querySelector('.pipe').after(panel);var all=[].slice.call(f.querySelectorAll('details'));all.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)all.forEach(function(o){if(o!==d)o.open=false});var cur=all.filter(function(o){return o.open})[0];panel.textContent='';panel.classList.toggle('open',!!cur);if(!cur)return;var h=document.createElement('b');h.textContent=cur.closest('.pipe-n').querySelector('.pipe-main b').textContent;panel.append(h,cur.querySelector('p').cloneNode(true))})})})();</script>
 </body>
 </html>
