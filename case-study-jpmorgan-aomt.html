@@ -6,6 +6,43 @@
 <title>JPMorgan Asset Outage Modeling Tool — Fiona Cohen</title>
 <link rel="stylesheet" href="system.css">
 <script>document.documentElement.classList.add('js')</script>
+<style>
+.impact-top{display:block;padding:0;margin-bottom:var(--s4,32px)}
+.impact-top .tl-row{display:block;padding:14px 0 6px;border-top:1px solid var(--rule)}
+.impact-top .tl-row:first-child{border-top:0;padding-top:0}
+.impact-top .key{margin:0 0 6px}
+.impact-top .tl-text{font-size:16px;line-height:1.6;font-weight:400;letter-spacing:normal;max-width:64ch}
+.impact-top .tl-row.impact .tl-text span{display:block;margin-top:.4em}
+.impact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:2px}
+.impact-item{min-width:0}.impact-item+.impact-item{border-left:1px solid var(--rule);padding-left:20px}
+.impact-item h3{font-size:17px;font-weight:600;line-height:1.6;letter-spacing:normal;margin:0 0 6px}
+.impact-item p{font-size:16px;line-height:1.6;color:var(--ink);margin:0}
+@media(max-width:760px){.impact-grid{grid-template-columns:1fr;gap:15px}.impact-item+.impact-item{border-left:0;padding-left:0;padding-top:15px;border-top:1px solid var(--rule)}}
+@media (max-width:860px){.impact-top{margin-bottom:24px}}
+.impact-evidence{grid-column:1 / -1;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:8px 0 0;padding:16px 0 0;border-top:1px solid var(--rule)}
+.impact-evidence li{font-size:16px;line-height:1.45}
+.impact-evidence b{font-weight:600}
+@media (max-width:860px){.impact-evidence{grid-template-columns:1fr;gap:12px}}
+@media (min-width:861px){.meta-strip>div:nth-child(1){grid-column:1/3}.meta-strip>div:nth-child(2){grid-column:3/5}.meta-strip>div:nth-child(3){grid-column:5/7}.meta-strip>div:nth-child(4){grid-column:7/13}}
+@media (max-width:860px){.meta-strip>div:nth-child(4){grid-column:1/-1}}
+</style>
+<style>@media(min-width:761px){.impact-grid .impact-item:nth-child(odd){border-left:0;padding-left:0}}#fig-walkthrough{margin-top:var(--s5)}#need{margin-bottom:0}</style>
+<style>#fig-workflow .dg-lane,#fig-florida .dg-lane{display:block}#fig-workflow .dg-lane>.key,#fig-florida .dg-lane>.key{display:block;margin-bottom:8px}#fig-workflow .dg-lane>.key:empty,#fig-florida .dg-lane>.key:empty{display:none}details.more{grid-column:1/-1;min-width:0;margin-top:var(--s5)}details.more>summary{cursor:pointer;font-weight:600;padding:var(--s3) 0;border-top:1px solid currentColor;border-bottom:1px solid currentColor}</style>
+<style>#fig-florida figure,#fig-dependency figure,#fig-workflow figure{display:flex;flex-direction:column}#fig-florida figcaption,#fig-dependency figcaption,#fig-workflow figcaption{margin:16px 0 0}#fig-dependency{border-top:0}</style>
+<style>.step>.step-head{order:2;grid-column:1/-1}</style>
+<style>.step-side figcaption .num{white-space:nowrap;margin-right:10px}</style>
+<style>#fig-florida,#fig-dependency,#fig-dependency figure,#fig-florida figure{border-top:0}</style>
+<style>#lead .prose ul+p{margin-top:16px}</style>
+<style>#design .prose h3+p{margin-bottom:16px}</style>
+<style>#fig-dependency figure{padding:24px 24px 28px;background:color-mix(in srgb,var(--ink) 4%,var(--paper));border-left:6px solid var(--accent)}#fig-dependency figure+figure{margin-top:24px}.st-key{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}.st-h{font-size:19px;line-height:1.25;font-weight:600;margin-bottom:10px}.st-p{max-width:64ch;margin-bottom:24px;font-size:15px;line-height:1.5;color:var(--ink-2)}.dg-card{padding:0}</style>
+<style>
+/* UI pass: only section dividers and card rules keep lines */
+#fig-steps,#fig-steps .step,#fig-steps .step-head,#fig-steps figure,#fig-steps figcaption,#fig-florida .dg-lane,#fig-workflow,#fig-workflow .dg-lane,details.more,details.more>summary,#design .prose li,#design .prose ul{border:0!important}
+#fig-steps .step-head,#fig-steps .step-side figcaption{display:block!important}
+#fig-steps .step-head>*{display:inline;margin-right:10px}
+#fig-steps .step-head .num,#fig-steps figcaption .num{white-space:nowrap;margin-right:10px}
+</style>
+<style>#fig-florida .dg-lane>.key{font-size:15px!important;font-weight:600!important;font-family:inherit!important;text-transform:none;letter-spacing:0;color:var(--ink);margin-bottom:10px}#fig-florida .dg-lane+.dg-lane{margin-top:0;padding-top:4px;border-top:0}</style>
 </head>
 <body>
 
@@ -26,18 +63,16 @@
   <header class="cs-head grid">
     <p class="crumb key"><a href="index.html">← Index</a><span class="num">04 / 08</span></p>
     <div class="title">
-      <h1>J.P. Morgan Asset Outage Modeling Tool</h1>
-      <p class="descriptor">A simulation tool for visualizing outage impacts and asset dependencies</p>
-      <p class="thesis">Modeling cascading infrastructure failure, grounded in one analyst's real workflow</p>
-      <p class="subhead">Reporting &amp; Analytics Lead — the Asset Outage Modeling Tool, built with a 3-person team over 8 months.</p>
+      <p class="client-line">J.P. Morgan Asset Outage Modeling Tool</p>
+      <h1>Turned tangled dependencies and clashing opinions into a necessary risk management tool, fast.</h1>
     </div>
   </header>
 
   <dl class="meta-strip grid">
     <div><dt class="key">Client</dt><dd>J.P. Morgan Chase</dd></div>
-    <div><dt class="key">Role</dt><dd>Reporting &amp; Analytics Lead</dd></div>
+    <div><dt class="key">Role</dt><dd>Product Designer → Reporting &amp; Analytics Lead</dd></div>
+    <div><dt class="key">Timeline</dt><dd>8 months</dd></div>
     <div><dt class="key">Team</dt><dd>Bill Hess (Design Lead), Meghan Hensley (Disaster Management Specialist), Eric Albright (PM)</dd></div>
-    <div><dt class="key">Duration</dt><dd>8 months</dd></div>
   </dl>
 
   <div class="cs-body grid">
@@ -45,69 +80,89 @@
     <nav class="rail" aria-label="Case study sections">
       <span class="key">Contents</span>
       <ol>
-        <li><a href="#fig-walkthrough"><span class="num">00</span><span>Walkthrough</span></a></li>
-        <li><a href="#problem"><span class="num">01</span><span>The Problem</span></a></li>
-        <li><a href="#role"><span class="num">02</span><span>My Role</span></a></li>
-        <li><a href="#approach"><span class="num">03</span><span>Approach</span></a>
-          <ol>
-            <li><a href="#fig-workflow">Figs. 2–4 — Workflow &amp; dependencies</a></li>
-            <li><a href="#fig-steps">Figs. 5–9 — Building a model</a></li>
-          </ol>
-        </li>
-        <li><a href="#outcome"><span class="num">04</span><span>Outcome</span></a></li>
+        <li><a href="#need"><span class="num">01</span><span>The Need</span></a></li>
+        <li><a href="#research"><span class="num">02</span><span>Research</span></a></li>
+        <li><a href="#practical"><span class="num">03</span><span>Scoping</span></a></li>
+        <li><a href="#scenario"><span class="num">04</span><span>The scenario</span></a></li>
+        <li><a href="#design"><span class="num">05</span><span>Two panes</span></a></li>
+        <li><a href="#lead"><span class="num">06</span><span>Earning the lead</span></a></li>
+        <li><a href="#outcome"><span class="num">07</span><span>Result</span></a></li>
       </ol>
       <div class="progress" aria-hidden="true"><i></i></div>
     </nav>
 
     <div class="content">
 
-      <div class="fig-group lead" id="fig-walkthrough">
-        <div class="gh">
-          <h3>Walkthrough</h3>
-          <p>The modeler from an empty state to a dependency view, recorded in the prototype. 34 seconds, no sound.</p>
+      <section class="impact-top" aria-label="Summary">
+        <div class="tl-row"><p class="key">Context</p><p class="tl-text">As a giant bank, J.P. Morgan is legally required to do specific risk analysis, including planning for outages to critical financial infrastructure.</p></div>
+        <div class="tl-row impact"><p class="key">Impact</p><div class="impact-grid">
+          <div class="impact-item"><h3>It shipped</h3><p>Business, design, and engineering were all happy with the solution.</p></div>
+          <div class="impact-item"><h3>6-month extension</h3><p>The client extended the contract.</p></div>
+          <div class="impact-item"><h3>Three more people</h3><p>The client budgeted to grow the team.</p></div>
+          <div class="impact-item"><h3>Growing usage</h3><p>The client has since added new features and grown usage.</p></div>
+        </div></div>
+      </section>
+
+      <section class="sec" id="need">
+        <div class="sec-label"><span class="num">01</span><h2>The Need</h2></div>
+        <div class="prose">
+          <h3>The bank had to meet a regulatory requirement, and nobody could agree on how to build the tool for it.</h3>
+          <p>Analysts needed to see how one failure sets off others. AOMT lets disaster management teams model outage scenarios and see what depends on what. It automates common risk calculations, freeing analysts to focus on planning. Getting there meant many stakeholders, competing views, and no agreement. The timeline was extremely tight, and requirements and scope kept changing drastically, on a problem that was hard to even think through.</p>
         </div>
+      </section>
+
+      <div class="fig-group lead" id="fig-walkthrough">
         <figure class="fig span-main" data-fig="Fig. 1">
           <video controls muted playsinline preload="metadata" poster="assets/old-site/outage-modeler/files/image-01.png" width="2490" height="1362">
             <source src="assets/old-site/outage-modeler/files/video-01.mp4" type="video/mp4">
           </video>
-          <figcaption><span class="num">Fig. 1</span><span><b>Asset Outage Modeler, end to end.</b> Enter criteria, create the model, switch to Filters, then use the Dependency Selector to see what the selected asset depends on. Each step is broken out in Figs. 5–9.</span></figcaption>
+          <figcaption><span class="num">Fig. 1</span><span><b>See what an outage would take down.</b> An analyst picks what's at risk, builds a model, then clicks one item to see what it depends on.</span></figcaption>
         </figure>
       </div>
 
-      <div class="band">
-        <section class="sec" id="problem">
-          <div class="sec-label"><span class="num">01</span><h2>The Problem</h2></div>
-          <div class="prose">
-            <p>J.P. Morgan Chase's disaster management team needed to model the impact of essential service outages and cascading failures across critical financial infrastructure — the kind of scenario planning that directly feeds emergency preparation and regulatory compliance. Without a purpose-built tool, that analysis relied on manual, calculation-heavy workflows that ate into the time analysts should have spent on the actual strategic judgment calls.</p>
-          </div>
-        </section>
-        <section class="sec" id="role">
-          <div class="sec-label"><span class="num">02</span><h2>My Role</h2></div>
-          <div class="prose">
-            <p>I served as Reporting and Analytics Lead, working end-to-end from strategy through scoping, design, and final delivery, on a team with a Design Lead (Bill Hess), a Disaster Management Specialist (Meghan Hensley), and a PM (Eric Albright). My workstream owned the reporting and analytics side of the tool and the client relationship for that stream directly.</p>
-          </div>
-        </section>
-      </div>
-
-      <section class="sec" id="approach">
-        <div class="sec-label"><span class="num">03</span><h2>Approach</h2></div>
-        <div class="prose">
-          <p>I grounded the research in the disaster management team's actual workflow rather than assumptions: user interviews, workflow observation sessions, and a direct study of government disaster-readiness regulations, specifically to understand how dependencies between assets work in practice. That research surfaced a two-task core workflow — search across assets and compliance criteria, then map the interdependencies between them to expose cascading failure risk — and I used a concrete hypothetical scenario (modeling hurricane-season disruption to Florida's infrastructure) to keep every design decision tied to a real use case instead of an abstraction.</p>
+      <section class="sec" id="research">
+        <div class="sec-label"><span class="num">02</span><h2>Research</h2></div>
+        <div class="prose"><h3>I learned how analysts work, and untangled how one failure sets off another.</h3>
+          <p>I interviewed users, watched how they worked, and studied government disaster regulations.</p>
         </div>
-        <aside class="aside">
-          <span class="key">In this section</span>
-          <a class="link" href="#fig-workflow">Fig. 2</a> Analyst workflow<br>
-          <a class="link" href="#fig-workflow">Fig. 3</a> Dependency model<br>
-          <a class="link" href="#fig-workflow">Fig. 4</a> Dependency patterns
-        </aside>
-
+        <div class="fig-group" id="fig-dependency" style="grid-column:1/-1">
+          <figure class="fig span-main dg" data-fig="Fig. 2"><p class="st-key">How dependencies work</p><h3 class="st-h">One asset can depend on many.</h3><p class="st-p">A hurricane takes out the Florida office, and online payments are affected.</p><div class="dg-card"><svg viewBox="0 0 440 194" role="img" aria-label="Online payments depend on software, a Florida office, staff and a third-party supplier" style="display:block;width:100%;max-width:440px;height:auto;margin:0 auto;font-family:inherit;font-size:13px"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs><line x1="150" y1="92" x2="288" y2="22" style="stroke:var(--ink);stroke-width:.75" marker-end="url(#ah)"/><line x1="150" y1="96" x2="288" y2="72" style="stroke:var(--ink);stroke-width:.75" marker-end="url(#ah)"/><line x1="150" y1="98" x2="288" y2="122" style="stroke:var(--ink);stroke-width:.75" marker-end="url(#ah)"/><line x1="150" y1="102" x2="288" y2="172" style="stroke:var(--ink);stroke-width:.75" marker-end="url(#ah)"/><rect x="175" y="88" width="84" height="18" style="fill:color-mix(in srgb,var(--ink) 4%,var(--paper))"/><text x="217" y="101" text-anchor="middle" style="fill:var(--ink);font-size:13px">depends on</text><rect x="0" y="81" width="150" height="32" rx="16" style="fill:var(--ink)"/><text x="75.0" y="101" text-anchor="middle" style="font-weight:600;fill:var(--paper,#f6f6f2)">Online payments</text><rect x="290" y="6" width="150" height="32" rx="16" style="fill:var(--paper,#f6f6f2)"/><text x="365.0" y="26" text-anchor="middle" style="fill:var(--ink)">Software</text><rect x="290" y="56" width="150" height="32" rx="16" style="fill:var(--paper,#f6f6f2);stroke:var(--accent);stroke-width:1.5"/><text x="365.0" y="76" text-anchor="middle" style="fill:var(--ink)">Florida office</text><rect x="290" y="106" width="150" height="32" rx="16" style="fill:var(--paper,#f6f6f2)"/><text x="365.0" y="126" text-anchor="middle" style="fill:var(--ink)">Staff</text><rect x="290" y="156" width="150" height="32" rx="16" style="fill:var(--paper,#f6f6f2)"/><text x="365.0" y="176" text-anchor="middle" style="fill:var(--ink)">Third-party supplier</text></svg></div><figcaption><span class="num">Fig. 2</span><span><b>Dependency model.</b> </span></figcaption></figure>
+          <figure class="fig span-main dg" data-fig="Fig. 3"><p class="st-key">The constraint</p><h3 class="st-h">A link only goes one way.</h3><p class="st-p">If online payments depend on the Florida office, the office can’t depend on online payments.</p><div class="dg-card"><svg viewBox="0 0 440 158" role="img" aria-label="Online payments depend on the Florida office, so the Florida office cannot depend on online payments" style="display:block;width:100%;max-width:440px;height:auto;margin:0 auto;font-family:inherit;font-size:13px;fill:var(--ink)"><text x="0" y="14" style="font-weight:600;fill:#17693f">✓ Allowed</text><rect x="0" y="26" width="150" height="32" rx="16" style="fill:var(--paper,#f6f6f2)"/><text x="75" y="47" text-anchor="middle" style="fill:var(--ink)">Online payments</text><rect x="290" y="26" width="150" height="32" rx="16" style="fill:var(--paper,#f6f6f2)"/><text x="365" y="47" text-anchor="middle" style="fill:var(--ink)">Florida office</text><line x1="156" y1="42" x2="180" y2="42" style="stroke:#17693f;stroke-width:1.25"/><line x1="260" y1="42" x2="283" y2="42" style="stroke:#17693f;stroke-width:1.25"/><path d="M276,37 L284,42 L276,47" style="fill:none;stroke:#17693f;stroke-width:1.25"/><text x="220" y="46" text-anchor="middle" style="fill:#17693f">depend on</text><text x="0" y="94" style="font-weight:600;fill:#b5341d">✕ Not allowed, because online payments already</text><text x="0" y="111" style="font-weight:600;fill:#b5341d">depend on the Florida office</text><rect x="0" y="123" width="150" height="32" rx="16" style="fill:var(--paper,#f6f6f2)"/><text x="75" y="144" text-anchor="middle" style="fill:var(--ink)">Florida office</text><rect x="290" y="123" width="150" height="32" rx="16" style="fill:var(--paper,#f6f6f2)"/><text x="365" y="144" text-anchor="middle" style="fill:var(--ink)">Online payments</text><line x1="156" y1="139" x2="180" y2="139" style="stroke:#b5341d;stroke-width:1.25;stroke-dasharray:5 4"/><line x1="260" y1="139" x2="283" y2="139" style="stroke:#b5341d;stroke-width:1.25;stroke-dasharray:5 4"/><path d="M276,134 L284,139 L276,144" style="fill:none;stroke:#b5341d;stroke-width:1.25"/><text x="220" y="143" text-anchor="middle" style="fill:#b5341d">depends on</text></svg></div><figcaption><span class="num">Fig. 3</span><span><b>Dependency rule.</b> <a class="orig" href="assets/old-site/outage-modeler/files/image-05.png" data-label="Dependency patterns (original)">Original</a></span></figcaption></figure>
+        </div>
+      </section>
+      <section class="sec" id="practical">
+        <div class="sec-label"><span class="num">03</span><h2>Scoping</h2></div>
+        <div class="prose"><h3>Requirements kept growing, and I held the line on what was worth building.</h3>
+          <p>I worked closely with the product owner on business requirements, and prioritized with our disaster management specialist. The result was a cost-effective feature set that addressed analysts' pain points. I cut multi-level dependencies from the first version.</p>
+        </div>
+        <dl style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s4);margin-top:var(--s4)">
+          <div style="border-top:1px solid var(--ink);padding-top:var(--s2,8px)"><dt class="key">Navigation</dt><dd style="margin:8px 0 0">To move easily between criteria, filters, and dependencies, the panel layout needed to be flexible.</dd></div>
+          <div style="border-top:1px solid var(--ink);padding-top:var(--s2,8px)"><dt class="key">Custom inputs</dt><dd style="margin:8px 0 0">To account for all the asset types and specific assets, the criteria panel needed a custom input.</dd></div>
+          <div style="border-top:1px solid var(--ink);padding-top:var(--s2,8px)"><dt class="key">Panel access</dt><dd style="margin:8px 0 0">To edit criteria after generating a model, the panel needed to stay accessible.</dd></div>
+          <div style="border-top:1px solid var(--ink);padding-top:var(--s2,8px)"><dt class="key">Affected items</dt><dd style="margin:8px 0 0">To triage the most impacted items, the viewer needed to show directly affected assets, with the option to display dependencies.</dd></div>
+          <div style="border-top:1px solid var(--ink);padding-top:var(--s2,8px)"><dt class="key">Two-way links</dt><dd style="margin:8px 0 0">To analyze dependencies, the viewer needed to show two-way links at a glance.</dd></div>
+          <div style="border-top:1px solid var(--ink);padding-top:var(--s2,8px)"><dt class="key">Downloads</dt><dd style="margin:8px 0 0">To continue analysis in Excel, the viewer needed drill-ins and table downloads.</dd></div>
+        </dl>
+      </section>
+      <section class="sec" id="scenario">
+        <div class="sec-label"><span class="num">04</span><h2>The Scenario</h2></div>
+        <div class="prose"><h3>The problem was abstract, so I made it a Florida hurricane people could follow.</h3>
+<blockquote style="margin:var(--s4) 0;padding-left:var(--s4);border-left:2px solid var(--ink)"><p>As a disaster management analyst, I've been tasked with modeling potential disruptions to Florida's critical infrastructure in the 2024 hurricane season, so I can prepare a strategic overview of our preparedness plans.</p></blockquote>
+          <p>This let me scope design and implementation, and show the client realistic data.</p>
+        </div>
+        <div class="fig-group" id="fig-florida">
+          <figure class="fig span-main dg"><div class="dg-lane"><span class="key">Model the hurricane</span><div class="dg-steps" style="--n: 4"><div class="dg-node"><span>Add criteria: State, Florida</span></div><div class="dg-node"><span>Click Create Model</span></div><div class="dg-node"><span>Review model: outage for the State of Florida</span></div></div></div><div class="dg-lane"><span class="key">See what’s hit</span><div class="dg-steps" style="--n: 4"><div class="dg-node"><span>Inspect ranked direct impacts and supporting assets</span></div><div class="dg-node"><span>Click a number to open its data table</span></div><div class="dg-node"><span>Download the tables</span></div></div></div><div class="dg-lane"><span class="key">Trace the ripple effect</span><div class="dg-steps" style="--n: 4"><div class="dg-node"><span>Select a row to inspect dependencies</span></div><div class="dg-node"><span>Use the Dependency Selector</span></div><div class="dg-node"><span>Review the dependency tables</span></div><div class="dg-node"><span>Continue analysis in Excel</span></div></div></div>
+            <figcaption><span class="num">Fig. 4</span><span><b>The Florida scenario, step by step.</b></span></figcaption>
+          </figure>
+        </div>
+        <details class="more"><summary>See the full analyst workflow</summary>
         <div class="fig-group" id="fig-workflow">
           <div class="gh">
             <h3>Workflow &amp; dependencies</h3>
             <p>What the research produced: the analyst's task flow, and how assets depend on one another.</p>
           </div>
-          <figure class="fig span-main dg" data-fig="Fig. 2">
-            <div class="dg-lane"><span class="key">Lane 1</span><div class="dg-steps" style="--n: 6">
+          <figure class="fig span-main dg" data-fig="Fig. 5">
+            <div class="dg-lane"><span class="key">Searching with Criteria</span><div class="dg-steps" style="--n: 6">
               <div class="dg-node"><span>Select criteria type</span></div>
               <div class="dg-node"><span>Search for asset or enter Asset ID</span></div>
               <div class="dg-node"><span>Click Add Criteria</span></div>
@@ -117,17 +172,17 @@
             </div>
             <p class="dg-loops"><span>Click Add Criteria → back to Select criteria type, as needed</span></p>
             </div>
-            <div class="dg-lane"><span class="key">Lane 2</span><div class="dg-steps" style="--n: 6">
-              <div class="dg-node"><span>Select applicable work stream / office…</span></div>
+            <div class="dg-lane"><span class="key"></span><div class="dg-steps" style="--n: 6">
+              <div class="dg-node"><span>Select applicable work stream / office with hierarchy selector</span></div>
               <div class="dg-node"><span>Generate model</span></div>
               <div class="dg-node sys"><span>Wait</span></div>
               <div class="dg-node sys"><span>Model is generated</span></div>
               <div class="dg-node"><span>View model</span></div>
-              <div class="dg-dec"><div class="no">Not correct</div><div>Correct → lane 3</div></div>
+              <div class="dg-dec"><div class="no">Not correct</div><div>Correct → continue</div></div>
             </div>
-            <p class="dg-loops"><span>Model not correct → back to lane 1</span></p>
+            <p class="dg-loops"><span>Model not correct → back to the start</span></p>
             </div>
-            <div class="dg-lane"><span class="key">Lane 3</span><div class="dg-steps" style="--n: 6">
+            <div class="dg-lane"><span class="key"></span><div class="dg-steps" style="--n: 6">
               <div class="dg-node opt"><span>Select outage timeframe</span></div>
               <div class="dg-node opt"><span>Click “Go”</span></div>
               <div class="dg-node sys"><span>Model adjusts</span></div>
@@ -136,85 +191,68 @@
               <div class="dg-node sys"><span>Model adjusts</span></div>
             </div>
             </div>
-            <div class="dg-lane"><span class="key">Lane 4</span><div class="dg-steps" style="--n: 6">
-              <div class="dg-node"><span>Click on number in direct impacts or supportin…</span></div>
+            <div class="dg-lane"><span class="key">Data and Dependencies</span><div class="dg-steps" style="--n: 6">
+              <div class="dg-node"><span>Click on a number in direct impacts or supporting assets table</span></div>
               <div class="dg-node sys"><span>Modal with data table opens</span></div>
               <div class="dg-node"><span>Download table in Excel format for later use</span></div>
-              <div class="dg-node"><span>Select row in table to begin to use dependency…</span></div>
-              <div class="dg-node"><span>Toggle on either dependency selector to v…</span></div>
+              <div class="dg-node"><span>Select row in table to begin to use dependency viewer</span></div>
+              <div class="dg-node"><span>Toggle on either dependency selector to view dependencies</span></div>
               <div class="dg-node sys"><span>Second table appears in right pane</span></div>
             </div>
             <p class="dg-loops"><span>Download → back to Click on number, as needed</span><span>Toggle → back to Select row, as needed</span><span>Second table → back to Select row, as needed</span></p>
             </div>
             <p class="dg-legend"><span><i class="l-act"></i>Analyst action</span><span><i class="l-sys"></i>System response</span><span><i class="l-opt"></i>Optional step</span><span><i class="l-dec"></i>Decision</span><span><i class="l-loop"></i>Repeat as needed</span></p>
-            <figcaption><span class="num">Fig. 2</span><span><b>Analyst workflow.</b> Define criteria, generate and check the model, adjust it, then open, export and trace dependencies. Lanes read left to right; the last step of each lane leads to the next.<a class="orig" href="assets/old-site/home/files/image-04-outage-modeler.png" data-label="2 — Analyst workflow (original)">Original</a></span></figcaption>
+            <figcaption><span class="num">Fig. 5</span><span><b>Analyst workflow.</b> Define criteria, generate and check the model, adjust it, then open, export and trace dependencies. Rows read left to right, top to bottom.<a class="orig" href="assets/old-site/home/files/image-04-outage-modeler.png" data-label="Analyst workflow (original)">Original</a></span></figcaption>
           </figure>
-          <figure class="fig span-a dg" data-fig="Fig. 3">
-            <svg viewBox="0 0 500 300" role="img" aria-label="Asset 1 depends on Assets 2, 3, 4 and 5"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs><line class="edge" x1="218.9" y1="236.3" x2="112.9" y2="189.5" marker-end="url(#ah)"/><text class="mono" x="173.9" y="212.9">depends on</text><line class="edge" x1="230.6" y1="222.0" x2="135.5" y2="84.6" marker-end="url(#ah)"/><text class="mono" x="191.1" y="153.3">depends on</text><line class="edge" x1="254.8" y1="216.3" x2="269.9" y2="110.6" marker-end="url(#ah)"/><text class="mono" x="270.4" y="163.5">depends on</text><line class="edge" x1="277.6" y1="230.1" x2="400.8" y2="141.1" marker-end="url(#ah)"/><text class="mono" x="347.2" y="185.6">depends on</text><circle class="node" cx="80" cy="175" r="34"/><text x="80" y="180" text-anchor="middle" font-size="13">Asset 2</text><circle class="node" cx="115" cy="55" r="34"/><text x="115" y="60" text-anchor="middle" font-size="13">Asset 3</text><circle class="node" cx="275" cy="75" r="34"/><text x="275" y="80" text-anchor="middle" font-size="13">Asset 4</text><circle class="node" cx="430" cy="120" r="34"/><text x="430" y="125" text-anchor="middle" font-size="13">Asset 5</text><circle class="node hi" cx="250" cy="250" r="34"/><text class="node-t hi" x="250" y="255" text-anchor="middle" font-size="13" font-weight="600">Asset 1</text></svg>
-            <figcaption><span class="num">Fig. 3</span><span><b>Dependency model.</b> One asset depending on four others — the unit the modeler reasons about.<a class="orig" href="assets/old-site/outage-modeler/files/image-04.png" data-label="3 — Dependency model (original)">Original</a></span></figcaption>
-          </figure>
-          <figure class="fig span-b dg" data-fig="Fig. 4">
-            <div class="dg-patterns">
-              <div><span class="key">1</span><div class="lines"><div class="dg-rel "><span class="a">Asset A</span><span class="r">depends on</span><span class="a">Asset B</span></div><div class="dg-rel "><span class="a">Asset B</span><span class="r">is a dependency for</span><span class="a">Asset A</span></div></div></div>
-              <div><span class="key">2</span><div class="lines"><div class="dg-rel "><span class="a">Asset A</span><span class="r">depends on</span><span class="a">Asset B</span></div><div class="dg-rel loop"><span class="a">Asset B</span><span class="r">depends on</span><span class="a">Asset A</span></div></div></div>
-              <div><span class="key">3</span><div class="lines"><div class="dg-rel "><span class="a">Asset B</span><span class="r">depends on</span><span class="a">Asset C</span><span class="r">depends on</span><span class="a">Asset D</span></div><div class="dg-rel "><span class="a">Asset D</span><span class="r">is a dependency for</span><span class="a">Asset B</span></div></div></div>
-              <div><span class="key">4</span><div class="lines"><div class="dg-rel "><span class="a">Asset B</span><span class="r">depends on</span><span class="a">Asset C</span><span class="r">depends on</span><span class="a">Asset D</span></div><div class="dg-rel loop"><span class="a">Asset D</span><span class="r">depends on</span><span class="a">Asset B</span></div></div></div>
-              <div><span class="key">5</span><div class="lines"><div class="dg-rel "><span class="a">Asset B</span><span class="r">depends on</span><span class="a">Asset F</span><span class="r">depends on</span><span class="a">Asset G</span></div><div class="dg-rel loop2"><span class="a">Asset G</span><span class="r">depends on</span><span class="a">Asset B</span></div></div></div>
-            </div>
-            <p class="dg-legend"><span><i class="l-loop"></i>Loop — red in the original</span><span><i style="border-top:1.5px solid var(--ink);height:0"></i>Loop — green in the original</span></p>
-            <figcaption><span class="num">Fig. 4</span><span><b>Dependency patterns.</b> The same relationship read both ways (1, 3), a two-asset loop (2), and loops through a chain (4, 5).<a class="orig" href="assets/old-site/outage-modeler/files/image-05.png" data-label="4 — Dependency patterns (original)">Original</a></span></figcaption>
-          </figure>
-        </div>
 
-        <div class="prose" style="margin-top: var(--s5)">
-          <p>From that research, I made a specific interaction call: analysts needed to adjust their models without starting over, watching the impact of a criteria change in real time. That requirement drove a two-pane layout — criteria selection always visible on one side, the dependency view reacting live on the other — rather than a linear wizard-style flow that would have forced analysts to commit to criteria before seeing any impact. Because most analysts' actual workflow ended in Excel, I made data-table export a first-class action throughout, not an afterthought bolted onto the end.</p>
         </div>
-        <aside class="aside" style="margin-top: var(--s5)">
-          <span class="key">In this section</span>
-          <a class="link" href="#fig-steps">Figs. 5–9</a> Building a model, step by step
-        </aside>
-
+        </details>
+      </section>
+      <section class="sec" id="design">
+        <div class="sec-label"><span class="num">05</span><h2>Two Panes</h2></div>
+        <div class="prose"><h3>I took tangled dependencies and made cause and effect visible at once.</h3><p>Analysts need to change a model without starting over and see the impact right away, so I pushed for two panes.</p><ul><li><b>See cause and effect at once.</b> Side by side, two-way links are clear at a glance.</li><li><b>Keep Excel in the workflow.</b> Analysts wanted to use it, so I made tables downloadable instead of rebuilding Excel in the tool. Analysts already knew it, which made the tool easier to adopt.</li><li><b>Keep it simple to build.</b> Working within JPMC’s design system, I skipped complexity that would cost more than it helped.</li></ul></div>
         <div class="fig-group" id="fig-steps">
-          <div class="gh">
-            <h3>Building a model</h3>
-            <p>The same two-pane screen at each step, with the control that changed shown at full size beside it.</p>
+
+          <div class="step">
+            <p class="step-head"><span class="num">Fig. 6</span><b>Empty state.</b><span>Criteria panel on the left; the results pane explains what to do first.</span></p>
+            <figure class="fig step-main"><div class="plate-img matte-sm"><img src="assets/old-site/outage-modeler/files/image-01.png" width="2880" height="1580" loading="lazy" alt="Asset Outage Modeler empty state: criteria panel and an Enter Search Criteria prompt" data-label="Empty state"></div></figure>
           </div>
 
           <div class="step">
-            <p class="step-head"><span class="num">Fig. 5</span><b>Empty state.</b><span>Criteria panel on the left; the results pane explains what to do first.</span></p>
-            <figure class="fig step-main"><div class="plate-img matte-sm"><img src="assets/old-site/outage-modeler/files/image-01.png" width="2880" height="1580" loading="lazy" alt="Asset Outage Modeler empty state: criteria panel and an Enter Search Criteria prompt" data-label="5 — Empty state"></div></figure>
+            <p class="step-head"><span class="num">Fig. 7</span><b>Criteria added, model created.</b><span>Direct Impacts and Supporting Assets fill the right pane; the criteria stay editable on the left.</span></p>
+            <figure class="fig step-main"><div class="plate-img matte-sm"><img src="assets/old-site/outage-modeler/files/image-02.png" width="2880" height="1580" loading="lazy" alt="Modeler with one application criterion selected and Direct Impacts and Supporting Assets tables" data-label="Model created"></div></figure>
+            <figure class="fig step-side"><div class="plate-img matte"><img src="assets/old-site/outage-modeler/files/image-06.png" width="1170" height="1318" loading="lazy" alt="Detail: Criteria tab with criteria type, ID search, selected criteria table, site usage, hierarchy and Create Model" data-label="Criteria panel, detail"></div>
+              <figcaption><span class="num">7, detail</span><span>Criteria panel: type, ID, selected criteria, site usage, hierarchy.</span></figcaption></figure>
           </div>
 
           <div class="step">
-            <p class="step-head"><span class="num">Fig. 6</span><b>Criteria added, model created.</b><span>Direct Impacts and Supporting Assets fill the right pane; the criteria stay editable on the left.</span></p>
-            <figure class="fig step-main"><div class="plate-img matte-sm"><img src="assets/old-site/outage-modeler/files/image-02.png" width="2880" height="1580" loading="lazy" alt="Modeler with one application criterion selected and Direct Impacts and Supporting Assets tables" data-label="6 — Model created"></div></figure>
-            <figure class="fig step-side"><div class="plate-img matte"><img src="assets/old-site/outage-modeler/files/image-06.png" width="1170" height="1318" loading="lazy" alt="Detail: Criteria tab with criteria type, ID search, selected criteria table, site usage, hierarchy and Create Model" data-label="6 — Criteria panel, detail"></div>
-              <figcaption><span class="num">6, detail</span><span>Criteria panel: type, ID, selected criteria, site usage, hierarchy.</span></figcaption></figure>
+            <p class="step-head"><span class="num">Fig. 8</span><b>Filters tab.</b><span>Outage timeframe, CPOF/TROL asset filters and the Dependency Selector, with the results still in view.</span></p>
+            <figure class="fig step-main"><div class="plate-img matte-sm"><img src="assets/old-site/outage-modeler/files/image-03.png" width="2880" height="1580" loading="lazy" alt="Filters tab with outage timeframe of 72 hours, CPOF only, and Dependency Selector; dependent impacts tables on the right" data-label="Filters tab"></div></figure>
+            <figure class="fig step-side"><div class="plate-img matte"><img src="assets/old-site/outage-modeler/files/image-07.png" width="405" height="251" loading="lazy" alt="Detail: Dependency Selector with View Dependents on and View Dependent On off" data-label="Dependency Selector, detail"></div>
+              <figcaption><span class="num">8, detail</span><span>Dependency Selector: View Dependents / View Dependent On.</span></figcaption></figure>
           </div>
 
           <div class="step">
-            <p class="step-head"><span class="num">Fig. 7</span><b>Filters tab.</b><span>Outage timeframe, CPOF/TROL asset filters and the Dependency Selector, with the results still in view.</span></p>
-            <figure class="fig step-main"><div class="plate-img matte-sm"><img src="assets/old-site/outage-modeler/files/image-03.png" width="2880" height="1580" loading="lazy" alt="Filters tab with outage timeframe of 72 hours, CPOF only, and Dependency Selector; dependent impacts tables on the right" data-label="7 — Filters tab"></div></figure>
-            <figure class="fig step-side"><div class="plate-img matte"><img src="assets/old-site/outage-modeler/files/image-07.png" width="405" height="251" loading="lazy" alt="Detail: Dependency Selector with View Dependents on and View Dependent On off" data-label="7 — Dependency Selector, detail"></div>
-              <figcaption><span class="num">7, detail</span><span>Dependency Selector: View Dependents / View Dependent On.</span></figcaption></figure>
+            <p class="step-head"><span class="num">Fig. 9</span><b>Dependent impacts.</b><span>With a dependency toggle on, selecting a row in Direct Impacts opens a second set of tables in the right pane.</span></p>
+            <figure class="fig step-main" style="grid-column: 1 / 5"><div class="plate-img matte"><img src="assets/old-site/outage-modeler/files/image-08.png" width="1124" height="1226" loading="lazy" alt="Direct Impacts with Essential Services selected, beside Dependent Direct Impacts and Dependent Supporting Assets tables" data-label="Dependent impacts"></div></figure>
           </div>
 
           <div class="step">
-            <p class="step-head"><span class="num">Fig. 8</span><b>Dependent impacts.</b><span>With a dependency toggle on, selecting a row in Direct Impacts opens a second set of tables in the right pane.</span></p>
-            <figure class="fig step-main" style="grid-column: 1 / 5"><div class="plate-img matte"><img src="assets/old-site/outage-modeler/files/image-08.png" width="1124" height="1226" loading="lazy" alt="Direct Impacts with Essential Services selected, beside Dependent Direct Impacts and Dependent Supporting Assets tables" data-label="8 — Dependent impacts"></div></figure>
-          </div>
-
-          <div class="step">
-            <p class="step-head"><span class="num">Fig. 9</span><b>Export.</b><span>Clicking a quantity opens its data table in a modal; Download exports it for Excel.</span></p>
-            <figure class="fig step-main"><div class="plate-img matte"><img src="assets/old-site/outage-modeler/files/image-09.png" width="2400" height="1200" loading="lazy" alt="Impacted Essential Services modal listing six services with a Download button" data-label="9 — Export modal"></div></figure>
+            <p class="step-head"><span class="num">Fig. 10</span><b>Export.</b><span>Clicking a quantity opens its data table in a modal; Download exports it for Excel.</span></p>
+            <figure class="fig step-main"><div class="plate-img matte"><img src="assets/old-site/outage-modeler/files/image-09.png" width="2400" height="1200" loading="lazy" alt="Impacted Essential Services modal listing six services with a Download button" data-label="Export modal"></div></figure>
           </div>
         </div>
       </section>
-
+      <section class="sec" id="lead">
+        <div class="sec-label"><span class="num">06</span><h2>Earning the Lead</h2></div>
+        <div class="prose"><h3>I stayed so far ahead of constant change that I earned the lead.</h3><p>Our PM, Eric Albright, trusted my judgment. I took over the lead role, worked end to end and helped two product designers and reviewed their work.</p></div>
+        <dl style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--s4);margin-top:var(--s4)"><div style="border-top:1px solid var(--ink);padding-top:var(--s2,8px)"><dt class="key">Practical</dt><dd style="margin:8px 0 0">I skipped costly UI we didn’t need.</dd></div><div style="border-top:1px solid var(--ink);padding-top:var(--s2,8px)"><dt class="key">Priorities</dt><dd style="margin:8px 0 0">My analysis held up, so our PM believed it.</dd></div><div style="border-top:1px solid var(--ink);padding-top:var(--s2,8px)"><dt class="key">Decisions</dt><dd style="margin:8px 0 0">While stakeholders debated, I put working designs in front of them and got decisions. I edited live on calls and stayed steady as requirements changed, which saved rework.</dd></div><div style="border-top:1px solid var(--ink);padding-top:var(--s2,8px)"><dt class="key">Alignment</dt><dd style="margin:8px 0 0">I presented to senior leadership and united stakeholders around user needs and UX best practices. Business, design, and engineering were all happy, even after sudden takeovers.</dd></div></dl>
+      </section>
       <section class="sec" id="outcome">
-        <div class="sec-label"><span class="num">04</span><h2>Outcome</h2></div>
-        <div class="prose">
-          <p>AOMT gave J.P. Morgan's disaster management analysts a tool that automated the calculation-heavy parts of outage modeling, so their time went toward strategic judgment instead of manual analysis — while integrating with the Excel-based habits analysts already had, rather than asking them to abandon their existing workflow.</p>
+        <div class="sec-label"><span class="num">07</span><h2>Result</h2></div>
+        <div class="prose"><h3>A project stuck without agreement shipped, and the client invested more.</h3>
+<blockquote style="margin:var(--s4) 0;padding-left:var(--s4);border-left:2px solid var(--ink)"><p>“…I want to recognize Fiona for her work on the [JPMC ERMA] Asset Outage Modeler. She has enthusiastically accepted the challenge of creating a seemingly million wireframes for the modeler as the requirements are refined. Her wires were leveraged today for the presentation to the LOB/CF representatives with great success.”</p><p>Meghan Hensley, Disaster Management Specialist</p></blockquote>
+          <p>The work led to a six-month contract extension and budget to add three team members. The client has since added new features and grown usage of the tool.</p>
         </div>
       </section>
 
