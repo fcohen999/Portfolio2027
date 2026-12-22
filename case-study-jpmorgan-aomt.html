@@ -33,6 +33,7 @@
 <style>.step-side figcaption .num{white-space:nowrap;margin-right:10px}</style>
 <style>#fig-florida,#fig-dependency,#fig-dependency figure,#fig-florida figure{border-top:0}</style>
 <style>#lead .prose ul+p{margin-top:16px}</style>
+<style>#need .prose ul+p{margin-top:16px}</style>
 <style>#design .prose h3+p{margin-bottom:16px}</style>
 <style>#fig-dependency figure{padding:24px 24px 28px;background:color-mix(in srgb,var(--ink) 4%,var(--paper));border-left:6px solid var(--accent)}#fig-dependency figure+figure{margin-top:24px}.st-key{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}.st-h{font-size:19px;line-height:1.25;font-weight:600;margin-bottom:10px}.st-p{max-width:64ch;margin-bottom:24px;font-size:15px;line-height:1.5;color:var(--ink-2)}.dg-card{padding:0}</style>
 <style>
@@ -108,7 +109,9 @@
       <section class="sec" id="need">
         <div class="sec-label"><span class="num">01</span><h2>The Need</h2></div>
         <div class="prose">
-          <h3>The bank had to meet a regulatory requirement, and nobody could agree on how to build the tool for it.</h3>
+          <h3>The bank had to meet a regulatory requirement, and nobody could agree on what to build.</h3>
+          <ul><li><b>Keep it cheap.</b> Business wanted to limit cost and engineering time.</li><li><b>Just use Excel.</b> Some thought a whole tool was unnecessary.</li><li><b>Rebuild Excel.</b> Others wanted Excel redesigned inside the tool.</li></ul>
+          <p>I persuaded them on a compromise: summary tables in the tool, detailed work in Excel.</p>
           <p>Analysts needed to see how one failure sets off others. AOMT lets disaster management teams model outage scenarios and see what depends on what. It automates common risk calculations, freeing analysts to focus on planning. Getting there meant many stakeholders, competing views, and no agreement. The timeline was extremely tight, and requirements and scope kept changing drastically, on a problem that was hard to even think through.</p>
         </div>
       </section>
@@ -134,8 +137,10 @@
       </section>
       <section class="sec" id="practical">
         <div class="sec-label"><span class="num">03</span><h2>Scoping</h2></div>
-        <div class="prose"><h3>Requirements kept growing, and I held the line on what was worth building.</h3>
-          <p>I worked closely with the product owner on business requirements, and prioritized with our disaster management specialist. The result was a cost-effective feature set that addressed analysts' pain points. I cut multi-level dependencies from the first version.</p>
+        <div class="prose"><h3>Requirements kept changing, so I was direct: we build the MVP first and add more later.</h3>
+          <p>To ship that MVP, I got our PM, product owner, BAs and disaster specialist to agree on the order.</p>
+          <p><b>What came first: one link, then chains</b><br>The first version shows single-step dependencies: A depends on B. Multi-step chains, where B also depends on C, build on that. It didn't make sense to do both at once. Engineering couldn't, and trying would have tangled my logic and their code.</p>
+          <p>The result was a cost-effective feature set that addressed analysts' pain points.</p>
         </div>
         <dl style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s4);margin-top:var(--s4)">
           <div style="border-top:1px solid var(--ink);padding-top:var(--s2,8px)"><dt class="key">Navigation</dt><dd style="margin:8px 0 0">To move easily between criteria, filters, and dependencies, the panel layout needed to be flexible.</dd></div>
@@ -212,7 +217,7 @@
       </section>
       <section class="sec" id="design">
         <div class="sec-label"><span class="num">05</span><h2>Two Panes</h2></div>
-        <div class="prose"><h3>I took tangled dependencies and made cause and effect visible at once.</h3><p>Analysts need to change a model without starting over and see the impact right away, so I pushed for two panes.</p><ul><li><b>See cause and effect at once.</b> Side by side, two-way links are clear at a glance.</li><li><b>Keep Excel in the workflow.</b> Analysts wanted to use it, so I made tables downloadable instead of rebuilding Excel in the tool. Analysts already knew it, which made the tool easier to adopt.</li><li><b>Keep it simple to build.</b> Working within JPMC’s design system, I skipped complexity that would cost more than it helped.</li></ul></div>
+        <div class="prose"><h3>I took tangled dependencies and made cause and effect visible at once.</h3><p>Analysts need to change a model without starting over and see the impact right away, so I pushed for two panes.</p><ul><li><b>See cause and effect at once.</b> Side by side, two-way links are clear at a glance.</li><li><b>Keep Excel in the workflow.</b> Analysts wanted to use it, so I made tables downloadable instead of rebuilding Excel in the tool. Analysts already knew it, which made the tool easier to adopt.</li><li><b>Keep it simple to build.</b> Working within JPMC’s design system, I skipped complexity that would cost more than it helped.</li><li><b>Let go of my first instinct.</b> At first I didn't want two tabs in the left pane, because they broke some best practices. There was no better place for those controls, so I used them.</li></ul></div>
         <div class="fig-group" id="fig-steps">
 
           <div class="step">
