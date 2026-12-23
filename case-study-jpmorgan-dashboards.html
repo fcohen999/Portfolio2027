@@ -52,8 +52,7 @@
           <ol>
             <li><a href="#fig-widgets">Figs. 2–4 — Widgets</a></li>
             <li><a href="#fig-modals">Figs. 5–6 — Modals</a></li>
-            <li><a href="#fig-states">Fig. 7 — Modal states</a></li>
-          </ol>
+            </ol>
         </li>
         <li><a href="#outcome"><span class="num">04</span><span>Outcome</span></a></li>
       </ol>
@@ -116,14 +115,22 @@
           <span class="key">In this section</span>
           <a class="link" href="#fig-widgets">Fig. 2</a> Widget templates<br>
           <a class="link" href="#fig-widgets-use">Fig. 3</a> Widgets in use<br>
-          <a class="link" href="#fig-widgets-use">Fig. 4</a> Widget card, two states
+          <a class="link" href="#fig-widgets-use">Fig. 4</a> Staff widget to pop-up
         </aside>
 
         <!-- Figs. 2–4 — widget system: template, in use, state -->
+        <div class="fig-group" id="fig-graphs">
+          <div class="gh">
+            <h3>I pushed hard for the correct graph, not just any graph.</h3>
+            <p>Knowing which graph to use, and exactly when, is my specialty. People wanted to use whatever chart type they liked, but the wrong one can make data look like it shows a trend or a correlation that isn't there.</p>
+            <p>A line chart is for change over time. A sideways histogram is still a bar chart. I used bar, line, and donut charts, because they showed all of the data accurately.</p>
+          </div>
+        </div>
+
         <div class="fig-group" id="fig-widgets">
           <div class="gh">
             <h3>Widget system</h3>
-            <p>From template to production: the zones every widget reserves, the widgets built from them, and the card in two states.</p>
+            <p>From template to production: the zones every widget reserves, and the widgets built from them.</p>
           </div>
           <figure class="fig span-main dg" data-fig="Fig. 2">
             <div class="anat" style="--n: 3">
@@ -159,17 +166,14 @@
             <figcaption><span class="num">Fig. 2</span><span><b>Widget templates.</b> 2a Summary (donut) widget, shown as a pair. 2b Measurement Viewer widget. Each template fixes the title, chart and legend zones and the spacing between them, so a new metric only fills in content.<a class="orig" href="assets/old-site/erma/files/image-07.svg" data-label="2a — Donut widget template (original)">Original 2a</a><a class="orig" href="assets/old-site/erma/files/image-08.svg" data-label="2b — Measurement widget template (original)">Original 2b</a></span></figcaption>
           </figure>
 
-          <figure class="fig span-7" id="fig-widgets-use" data-fig="Fig. 3">
-            <div class="plate-img matte"><img src="assets/old-site/erma/files/image-06.png" width="2093" height="1636" loading="lazy" alt="Six Action Center widgets: BRPU Inactive Items, BRPU Material Changes, BR Plan Approvals, Asset RTO Mismatches, Missing Strategies, CPOF not TROL" data-label="3 — Action Center widgets"></div>
+          <figure class="fig span-main" id="fig-widgets-use" data-fig="Fig. 3">
+            <div class="wg-board three" role="group" aria-label="Six Action Center widgets"><div class="wg"><p class="wg-t">BRPU Inactive Items</p><svg viewBox="0 0 120 120" role="img" aria-label="BRPU Inactive Items: Contacts 1, Assets 3, Attributes 0, Hierarchy 0"><path d="M60.00 2.00A58 58 0 0 1 118.00 60.00L89.00 60.00A29 29 0 0 0 60.00 31.00Z" fill="#93bdf0" stroke="#fff" stroke-width="1"/><path d="M118.00 60.00A58 58 0 1 1 60.00 2.00L60.00 31.00A29 29 0 1 0 89.00 60.00Z" fill="#27599f" stroke="#fff" stroke-width="1"/><text x="60" y="65" text-anchor="middle" font-size="14" text-decoration="underline">4</text></svg><ul><li style="--c:#93bdf0">Contacts<span>1</span></li><li style="--c:#27599f">Assets<span>3</span></li><li style="--c:#0f2646">Attributes<span>0</span></li><li style="--c:#0f2646">Hierarchy<span>0</span></li></ul></div><div class="wg"><p class="wg-t">BRPU Material Changes</p><svg viewBox="0 0 120 120" role="img" aria-label="BRPU Material Changes: Coming Due 2, System Decisioned 6"><path d="M60.00 2.00A58 58 0 0 1 118.00 60.00L89.00 60.00A29 29 0 0 0 60.00 31.00Z" fill="#93bdf0" stroke="#fff" stroke-width="1"/><path d="M118.00 60.00A58 58 0 1 1 60.00 2.00L60.00 31.00A29 29 0 1 0 89.00 60.00Z" fill="#27599f" stroke="#fff" stroke-width="1"/><text x="60" y="65" text-anchor="middle" font-size="14" text-decoration="underline">8</text></svg><ul><li style="--c:#93bdf0">Coming Due<span>2</span></li><li style="--c:#27599f">System Decisioned<span>6</span></li></ul></div><div class="wg"><p class="wg-t">BR Plan Approvals</p><svg viewBox="0 0 120 120" role="img" aria-label="BR Plan Approvals: Overdue 1, Coming Due 3"><path d="M60.00 2.00A58 58 0 0 1 118.00 60.00L89.00 60.00A29 29 0 0 0 60.00 31.00Z" fill="#93bdf0" stroke="#fff" stroke-width="1"/><path d="M118.00 60.00A58 58 0 1 1 60.00 2.00L60.00 31.00A29 29 0 1 0 89.00 60.00Z" fill="#27599f" stroke="#fff" stroke-width="1"/><text x="60" y="65" text-anchor="middle" font-size="14" text-decoration="underline">4</text></svg><ul><li style="--c:#93bdf0">Overdue<span>1</span></li><li style="--c:#27599f">Coming Due<span>3</span></li></ul></div><div class="wg"><p class="wg-t">Asset RTO Mismatches</p><svg viewBox="0 0 120 120" role="img" aria-label="Asset RTO Mismatches: BRPU RTO 1, BRPU RTC 2, ESS MLTD 1"><path d="M60.00 2.00A58 58 0 0 1 118.00 60.00L89.00 60.00A29 29 0 0 0 60.00 31.00Z" fill="#93bdf0" stroke="#fff" stroke-width="1"/><path d="M118.00 60.00A58 58 0 0 1 2.00 60.00L31.00 60.00A29 29 0 0 0 89.00 60.00Z" fill="#27599f" stroke="#fff" stroke-width="1"/><path d="M2.00 60.00A58 58 0 0 1 60.00 2.00L60.00 31.00A29 29 0 0 0 31.00 60.00Z" fill="#0f2646" stroke="#fff" stroke-width="1"/><text x="60" y="65" text-anchor="middle" font-size="14" text-decoration="underline">4</text></svg><ul><li style="--c:#93bdf0">BRPU RTO<span>1</span></li><li style="--c:#27599f">BRPU RTC<span>2</span></li><li style="--c:#0f2646">ESS MLTD<span>1</span></li></ul></div><div class="wg"><p class="wg-t">Missing Strategies</p><svg viewBox="0 0 120 120" role="img" aria-label="Missing Strategies"><rect x="3.0" y="43.7" width="17" height="74.3" fill="#93bdf0"/><rect x="22.5" y="4.0" width="17" height="114.0" fill="#27599f"/><rect x="42.0" y="56.5" width="17" height="61.5" fill="#0f2646"/><rect x="61.5" y="27.1" width="17" height="90.9" fill="#93bdf0"/><rect x="81.0" y="82.1" width="17" height="35.9" fill="#27599f"/><rect x="100.5" y="43.7" width="17" height="74.3" fill="#0f2646"/></svg><ul><li style="--c:#93bdf0">Item<span>58</span></li><li style="--c:#27599f">Item<span>89</span></li><li style="--c:#0f2646">Item<span>48</span></li><li style="--c:#93bdf0">Item<span>71</span></li><li style="--c:#27599f">Item<span>28</span></li><li style="--c:#0f2646">Item<span>58</span></li></ul></div><div class="wg"><p class="wg-t">CPOF not TROL</p><svg viewBox="0 0 120 120" role="img" aria-label="CPOF not TROL"><rect x="3.0" y="43.7" width="17" height="74.3" fill="#93bdf0"/><rect x="22.5" y="4.0" width="17" height="114.0" fill="#27599f"/><rect x="42.0" y="56.5" width="17" height="61.5" fill="#0f2646"/><rect x="61.5" y="27.1" width="17" height="90.9" fill="#93bdf0"/><rect x="81.0" y="82.1" width="17" height="35.9" fill="#27599f"/><rect x="100.5" y="43.7" width="17" height="74.3" fill="#0f2646"/></svg><ul><li style="--c:#93bdf0">Item<span>58</span></li><li style="--c:#27599f">Item<span>89</span></li><li style="--c:#0f2646">Item<span>48</span></li><li style="--c:#93bdf0">Item<span>71</span></li><li style="--c:#27599f">Item<span>28</span></li><li style="--c:#0f2646">Item<span>58</span></li></ul></div></div>
             <figcaption><span class="num">Fig. 3</span><span><b>Widgets in use, Action Center.</b> BRPU Inactive Items, BRPU Material Changes, BR Plan Approvals, Asset RTO Mismatches, Missing Strategies, CPOF not TROL — donut and bar types sharing one card, title and legend structure.</span></figcaption>
           </figure>
 
-          <figure class="fig span-2r" data-fig="Fig. 4">
-            <div class="stack pair-states">
-              <div class="plate-img matte"><img src="assets/old-site/erma/files/image-13.png" width="667" height="765" loading="lazy" alt="Staff widget card with drop shadow" data-label="4a — Staff widget"></div>
-              <div class="plate-img matte"><img src="assets/old-site/erma/files/image-14.png" width="634" height="753" loading="lazy" alt="Staff widget card, flat" data-label="4b — Staff widget"></div>
-            </div>
-            <figcaption><span class="num">Fig. 4</span><span><b>Staff widget, two card states.</b> 4a with shadow, 4b flat. Fig. 7 shows the Staff modal for the same data.</span></figcaption>
+          <figure class="fig span-main" data-fig="Fig. 4">
+            <div class="plate-img matte wg-click"><div class="wg-src"><div class="wg"><p class="wg-t">Staff</p><svg viewBox="0 0 120 120" role="img" aria-label="Staff: Unmapped 357, Multi-Mapped 27"><path d="M60.00 2.00A58 58 0 1 1 35.20 7.57L47.60 33.78A29 29 0 1 0 60.00 31.00Z" fill="#7ebbda" stroke="#fff" stroke-width="1"/><path d="M35.20 7.57A58 58 0 0 1 60.00 2.00L60.00 31.00A29 29 0 0 0 47.60 33.78Z" fill="#3174cd" stroke="#fff" stroke-width="1"/><text x="60" y="65" text-anchor="middle" font-size="14" text-decoration="underline">384</text></svg><ul><li style="--c:#7ebbda">Unmapped<span>357</span></li><li style="--c:#3174cd">Multi-Mapped<span>27</span></li></ul></div></div><p class="wg-arrow"><span>On Click</span></p><div class="car"><div class="car-stage"><div class="car-pane on"><img src="assets/old-site/erma/files/image-15.png" width="2407" height="1295" style="display:block;width:100%;height:auto" alt="Staff pop-up, default view" data-label="Staff pop-up, default view"><p class="state-label"><span class="num">A</span><span><b>Default.</b> Both toggles off; unmapped and multi-mapped staff as paired monthly bars.</span></p></div><div class="car-pane"><img src="assets/old-site/erma/files/image-16.png" width="2407" height="1295" style="display:block;width:100%;height:auto" alt="Staff pop-up, July in focus" data-label="Staff pop-up, July in focus"><p class="state-label"><span class="num">B</span><span><b>Month in focus.</b> Jul ’22 stays at full strength; other months recede.</span></p></div><div class="car-pane"><img src="assets/old-site/erma/files/image-17.png" width="2407" height="1295" style="display:block;width:100%;height:auto" alt="Staff pop-up, total line on" data-label="Staff pop-up, total line on"><p class="state-label"><span class="num">C</span><span><b>View Total Mapped Staff on.</b> Total plotted as a line; the bars drop back as context.</span></p></div><div class="car-pane"><img src="assets/old-site/erma/files/image-18.png" width="2407" height="1295" style="display:block;width:100%;height:auto" alt="Staff pop-up, total line on, July in focus" data-label="Staff pop-up, total line on, July in focus"><p class="state-label"><span class="num">D</span><span><b>Total on, month in focus.</b> Jul ’22 emphasised in both the line and the bars.</span></p></div></div><div class="car-nav"><button type="button" class="car-prev" aria-label="Previous view">‹</button><button type="button" class="car-dot" aria-label="Default" aria-current="true"></button><button type="button" class="car-dot" aria-label="July in focus" aria-current="false"></button><button type="button" class="car-dot" aria-label="Total line on" aria-current="false"></button><button type="button" class="car-dot" aria-label="Total line on, July in focus" aria-current="false"></button><button type="button" class="car-next" aria-label="Next view">›</button></div></div></div>
+            <figcaption><span class="num">Fig. 4</span><span><b>Staff widget to pop-up.</b> Clicking the widget opens it. Use the arrows to see each view. <b>One modal, four states.</b> The staff table below the chart and the Export Table action stay constant across all four.</span></figcaption>
           </figure>
         </div>
 
@@ -179,8 +183,7 @@
         <aside class="aside" style="margin-top: var(--s5)">
           <span class="key">In this section</span>
           <a class="link" href="#fig-modals">Fig. 5</a> Modal template<br>
-          <a class="link" href="#fig-modals">Fig. 6</a> Three modals from it<br>
-          <a class="link" href="#fig-states">Fig. 7</a> One modal, four states
+          <a class="link" href="#fig-modals">Fig. 6</a> Three modals from it
         </aside>
 
         <!-- Figs. 5–6 — modal template and instances -->
@@ -214,35 +217,6 @@
             </figure>
           </div>
         </div>
-
-        <!-- Fig. 7 — one modal, four states -->
-        <div class="fig-group" id="fig-states">
-          <div class="gh">
-            <h3>Modal states</h3>
-            <p>Mapped, Unmapped &amp; Multi-Mapped Staff — the modal for the Staff data in Fig. 4, stepped through its toggle and month selection.</p>
-          </div>
-          <figure class="fig span-main" data-fig="Fig. 7">
-            <div class="seq">
-              <div class="state">
-                <p class="state-label"><span class="num">A</span><span><b>Default.</b> Both toggles off; unmapped and multi-mapped staff as paired monthly bars.</span></p>
-                <div class="plate-img matte-sm"><img src="assets/old-site/erma/files/image-15.png" width="2407" height="1295" loading="lazy" alt="Staff modal, default state: paired monthly bars, both toggles off" data-label="7A — Default"></div>
-              </div>
-              <div class="state">
-                <p class="state-label"><span class="num">B</span><span><b>Month in focus.</b> Jul ’22 stays at full strength; other months recede.</span></p>
-                <div class="plate-img matte-sm"><img src="assets/old-site/erma/files/image-16.png" width="2407" height="1295" loading="lazy" alt="Staff modal: July 2022 bars emphasised, other months dimmed" data-label="7B — Month in focus"></div>
-              </div>
-              <div class="state">
-                <p class="state-label"><span class="num">C</span><span><b>View Total Mapped Staff on.</b> Total plotted as a line; the bars drop back as context.</span></p>
-                <div class="plate-img matte-sm"><img src="assets/old-site/erma/files/image-17.png" width="2407" height="1295" loading="lazy" alt="Staff modal with View Total Mapped Staff toggle on: total mapped staff line above dimmed bars" data-label="7C — Total on"></div>
-              </div>
-              <div class="state">
-                <p class="state-label"><span class="num">D</span><span><b>Total on, month in focus.</b> Jul ’22 emphasised in both the line and the bars.</span></p>
-                <div class="plate-img matte-sm"><img src="assets/old-site/erma/files/image-18.png" width="2407" height="1295" loading="lazy" alt="Staff modal with total line on and July 2022 emphasised" data-label="7D — Total on, month in focus"></div>
-              </div>
-            </div>
-            <figcaption><span class="num">Fig. 7</span><span><b>One modal, four states.</b> The staff table below the chart and the Export Table action stay constant across all four.</span></figcaption>
-          </figure>
-        </div>
       </section>
 
       <section class="sec" id="outcome">
@@ -252,7 +226,7 @@
         </div>
         <blockquote class="quote">
           <p>“…I want to shout out Fiona for her work with us this quarter. She's stuck with us for a long duration, and she has helped some very strong personalities find their voice with design… and she delivered a great, high quality product with… care.”</p>
-          <footer><b>Amy Meager</b><span>Executive Director of Technology Product Management, JPMC</span></footer>
+          <footer><b>Amy Mauger</b><span>Executive Director of Technology Product Management, JPMC</span></footer>
         </blockquote>
       </section>
 
@@ -275,5 +249,18 @@
 </footer>
 
 <script src="system.js"></script>
+<script>
+document.querySelectorAll('.car').forEach(function (c) {
+  var panes = c.querySelectorAll('.car-pane'), dots = c.querySelectorAll('.car-dot'), i = 0;
+  function show(n) {
+    i = (n + panes.length) % panes.length;
+    panes.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+    dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+  }
+  c.querySelector('.car-prev').onclick = function () { show(i - 1); };
+  c.querySelector('.car-next').onclick = function () { show(i + 1); };
+  dots.forEach(function (d, k) { d.onclick = function () { show(k); }; });
+});
+</script>
 </body>
 </html>
